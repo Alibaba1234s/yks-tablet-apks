@@ -5,6 +5,7 @@ window.YKS_DATA.push(
   {
     id: "tyt-matematik",
     exam: "TYT",
+    category: "Matematik & Geometri",
     name: "Matematik",
     icon: "📐",
     color: "#8b5cf6",
@@ -87,6 +88,7 @@ window.YKS_DATA.push(
   {
     id: "tyt-geometri",
     exam: "TYT",
+    category: "Matematik & Geometri",
     name: "Geometri",
     icon: "📏",
     color: "#06b6d4",
@@ -95,7 +97,6 @@ window.YKS_DATA.push(
         id: "tyt-geo-1",
         title: "Üçgenler (Açı, Özel Üçgenler, Benzerlik, Açıortay, Kenarortay, Alan)",
         tag: "Görselli · Banko",
-        diagrams: ["geo_triangles_circles"],
         summary: "Doğruda ve üçgende açılar, özel dik üçgenler, Öklid, açıortay/kenarortay teoremleri, Tales benzerliği ve üçgende alan kuralları.",
         sections: [
           {
@@ -133,6 +134,7 @@ window.YKS_DATA.push(
   {
     id: "tyt-turkce",
     exam: "TYT",
+    category: "Türkçe & Sosyal",
     name: "Türkçe",
     icon: "📖",
     color: "#ec4899",
@@ -208,6 +210,7 @@ window.YKS_DATA.push(
   {
     id: "tyt-tarih",
     exam: "TYT",
+    category: "Türkçe & Sosyal",
     name: "Tarih",
     icon: "🏛️",
     color: "#d97706",
@@ -251,6 +254,7 @@ window.YKS_DATA.push(
   {
     id: "tyt-cografya",
     exam: "TYT",
+    category: "Türkçe & Sosyal",
     name: "Coğrafya",
     icon: "🌍",
     color: "#14b8a6",
@@ -302,6 +306,7 @@ window.YKS_DATA.push(
   {
     id: "tyt-felsefe",
     exam: "TYT",
+    category: "Türkçe & Sosyal",
     name: "Felsefe",
     icon: "🧠",
     color: "#a855f7",
@@ -343,6 +348,7 @@ window.YKS_DATA.push(
   {
     id: "tyt-din",
     exam: "TYT",
+    category: "Türkçe & Sosyal",
     name: "Din Kültürü",
     icon: "☪️",
     color: "#22c55e",

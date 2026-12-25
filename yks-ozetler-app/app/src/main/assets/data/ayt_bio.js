@@ -3,6 +3,7 @@ window.YKS_DATA = window.YKS_DATA || [];
 window.YKS_DATA.push({
   id: "ayt-biyoloji",
   exam: "AYT",
+  category: "Fen Bilimleri",
   name: "Biyoloji",
   icon: "🫀",
   color: "#10b981",
@@ -11,7 +12,7 @@ window.YKS_DATA.push({
       id: "ayt-bio-1",
       title: "Sinir Sistemi Anatomisi, İmpuls İletimi ve Beyin",
       tag: "Görselli · 11. Sınıf · Banko",
-      diagrams: ["bio_neuron", "bio_brain"],
+      diagrams: ["bio_neuron", "bio_synapse", "bio_brain"],
       summary: "Nöron ve glia hücreleri, aksiyon potansiyeli (Na⁺/K⁺), kimyasal sinaps, seçici direnç, beynin anatomik bölümleri, omurilik refleks yayı ve çevresel sinir sistemi.",
       sections: [
         {
@@ -76,7 +77,7 @@ window.YKS_DATA.push({
       id: "ayt-bio-3",
       title: "Duyu Organları Anatomisi (Göz, Kulak, Burun, Dil, Deri)",
       tag: "Görselli · 11. Sınıf",
-      diagrams: ["bio_eye_ear"],
+      diagrams: ["bio_eye", "bio_eye_3d", "bio_ear"],
       summary: "Beş duyu organındaki reseptör tipleri, göz tabakaları ve göz uyumu, kulakta işitme-denge mekanizması, koku adaptasyonu ve deri katmanları.",
       sections: [
         {
@@ -144,7 +145,7 @@ window.YKS_DATA.push({
       id: "ayt-bio-6",
       title: "Dolaşım Sistemi, Kalp Anatomisi, Lenf ve Bağışıklık",
       tag: "Görselli · 11. Sınıf · Banko",
-      diagrams: ["bio_heart"],
+      diagrams: ["bio_heart_tr", "bio_heart_3d"],
       summary: "Kalp tabakaları, kapakçıklar, damar türleri, Starling hipotezi (ödem sebepleri), kan hücreleri, lenf dolaşımı ve özgül/özgül olmayan bağışıklık.",
       sections: [
         {
@@ -169,7 +170,7 @@ window.YKS_DATA.push({
       id: "ayt-bio-7",
       title: "Solunum Sistemi ve Gazların Taşınması",
       tag: "Görselli · 11. Sınıf",
-      diagrams: ["bio_respiration"],
+      diagrams: ["bio_respiration", "bio_alveolus"],
       summary: "Solunum yolları (burun→alveol), plevra zarı, diyafram mekaniği, O₂'nin hemoglobinle (HbO₂) ve CO₂'nin bikarbonat (HCO₃⁻) hâlinde taşınması, Bohr etkisi ve vurgun.",
       sections: [
         {
@@ -186,7 +187,7 @@ window.YKS_DATA.push({
       id: "ayt-bio-8",
       title: "Üriner (Boşaltım) Sistem ve Nefron Anatomisi",
       tag: "Görselli · 11. Sınıf · Banko",
-      diagrams: ["bio_nephron"],
+      diagrams: ["bio_kidney", "bio_nephron"],
       summary: "Böbreğin kabuk/öz/havuzcuk yapısı, Malpighi cisimciği, çift katlı glomerulus kılcalı, süzülme-geri emilim-salgılama ve ADH/Aldosteron kontrolü.",
       sections: [
         {
@@ -261,7 +262,7 @@ window.YKS_DATA.push({
       id: "ayt-bio-12",
       title: "Canlılarda Enerji Dönüşümleri (Fotosentez, Kemosentez, Solunum)",
       tag: "Görselli · 12. Sınıf · Banko",
-      diagrams: ["bio_photosynthesis_cellular"],
+      diagrams: ["bio_photosynthesis", "bio_mitochondria"],
       summary: "Fotosentez tepkimeleri, fotosentez hızını etkileyen faktörler (Engelmann deneyi), kemosentez, O₂'li/O₂'siz solunum ve etil alkol/laktik asit fermantasyonu.",
       sections: [
         {
@@ -278,7 +279,7 @@ window.YKS_DATA.push({
       id: "ayt-bio-13",
       title: "Bitki Biyolojisi (Dokular, Hormonlar, Taşınım, Üreme)",
       tag: "Görselli · 12. Sınıf · Banko",
-      diagrams: ["bio_plant"],
+      diagrams: ["bio_stoma"],
       summary: "Meristem/temel/iletim/örtü dokuları, 5 bitki hormonu, tropizma/nasti hareketleri, su-besin taşınımı, fotoperiyodizm ve kapalı tohumlularda çift döllenme.",
       sections: [
         {

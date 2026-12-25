@@ -1,52 +1,27 @@
 <!DOCTYPE html>
-<html lang="tr" data-theme="dark">
+<html lang="tr">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>YKS Özetler — TYT &amp; AYT</title>
 <style>
   :root {
-    --bg: #0b1117;
-    --surface: #111824;
-    --surface-2: #172030;
-    --border: #243044;
-    --text: #eef2f7;
-    --text-muted: #94a3b8;
-    --accent: #14b8a6;
-    --accent-soft: rgba(20, 184, 166, 0.14);
-    --warn-bg: rgba(239, 68, 68, 0.12);
-    --warn-border: #ef4444;
-    --tip-bg: rgba(16, 185, 129, 0.12);
-    --tip-border: #10b981;
-    --info-bg: rgba(56, 189, 248, 0.12);
-    --info-border: #38bdf8;
+    --bg: #000000;
+    --surface: #0a0a0c;
+    --surface-2: #121216;
+    --surface-3: #18181d;
+    --border: #1e1e24;
+    --border-soft: #16161b;
+    --text: #f4f4f5;
+    --text-soft: #d4d4d8;
+    --text-muted: #8a8a96;
+    --accent: #10b981;
+    --accent-soft: rgba(16, 185, 129, 0.13);
+    --warn: #f87171;
+    --warn-bg: rgba(248, 113, 113, 0.08);
+    --info: #38bdf8;
+    --info-bg: rgba(56, 189, 248, 0.08);
     --font-size: 16px;
-  }
-  [data-theme="light"] {
-    --bg: #f4f6f9;
-    --surface: #ffffff;
-    --surface-2: #eef2f6;
-    --border: #dbe2ea;
-    --text: #0f172a;
-    --text-muted: #475569;
-    --accent: #0f766e;
-    --accent-soft: rgba(15, 118, 110, 0.11);
-    --warn-bg: #fef2f2;
-    --tip-bg: #ecfdf5;
-    --info-bg: #f0f9ff;
-  }
-  [data-theme="sepia"] {
-    --bg: #f5efe2;
-    --surface: #fbf7ee;
-    --surface-2: #efe6d5;
-    --border: #dfd2bc;
-    --text: #2b2118;
-    --text-muted: #6b5a49;
-    --accent: #0f766e;
-    --accent-soft: rgba(15, 118, 110, 0.12);
-    --warn-bg: #fceae8;
-    --tip-bg: #e7f6ee;
-    --info-bg: #e9f4fa;
   }
 
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -54,236 +29,292 @@
     margin: 0; padding: 0; height: 100%; overflow: hidden;
     background: var(--bg); color: var(--text);
     font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
   }
 
-  .app-shell { display: flex; height: 100vh; width: 100vw; overflow: hidden; }
+  .app-shell { display: flex; height: 100vh; width: 100vw; overflow: hidden; background: var(--bg); }
 
-  /* Sidebar */
+  /* ===== SIDEBAR: Clean Hierarchical Category Tree ===== */
   .sidebar {
-    width: 330px; min-width: 330px; height: 100%;
+    width: 310px; min-width: 310px; height: 100%;
     background: var(--surface); border-right: 1px solid var(--border);
     display: flex; flex-direction: column;
-    transition: margin-left 0.22s ease, transform 0.22s ease;
+    transition: margin-left 0.2s ease, transform 0.2s ease;
     z-index: 30;
   }
-  .sidebar.collapsed { margin-left: -330px; }
+  .sidebar.collapsed { margin-left: -310px; }
 
-  .sb-header {
-    padding: 16px 16px 12px; border-bottom: 1px solid var(--border);
+  .sb-top {
+    padding: 16px 14px 12px; border-bottom: 1px solid var(--border);
   }
   .brand-row {
-    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;
   }
-  .brand-title { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; display: flex; align-items: center; gap: 8px; }
-  .brand-badge {
-    font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px;
-    background: var(--accent-soft); color: var(--accent);
+  .brand-title { font-size: 16px; font-weight: 800; letter-spacing: -0.02em; color: #fff; }
+  .progress-pill {
+    font-size: 11px; font-weight: 700; color: var(--accent);
+    background: var(--accent-soft); padding: 3px 9px; border-radius: 999px;
   }
-  .progress-wrap { margin-top: 10px; }
-  .progress-meta { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--text-muted); margin-bottom: 5px; }
-  .progress-track { height: 6px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
-  .progress-fill { height: 100%; background: var(--accent); border-radius: 999px; transition: width 0.25s ease; }
 
-  .search-box {
-    margin-top: 10px; width: 100%; padding: 9px 12px; border-radius: 10px;
-    border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
-    font-size: 13.5px; outline: none;
+  /* Clean 2-way Exam Switch */
+  .exam-switch {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4px;
+    background: var(--bg); padding: 3px; border-radius: 10px; border: 1px solid var(--border);
+    margin-bottom: 10px;
   }
-  .search-box:focus { border-color: var(--accent); }
+  .exam-btn {
+    border: none; background: transparent; color: var(--text-muted);
+    padding: 8px 0; border-radius: 7px; font-size: 13px; font-weight: 750; cursor: pointer;
+    transition: all 0.15s;
+  }
+  .exam-btn.active { background: var(--surface-3); color: #fff; }
 
-  .mode-tabs {
-    display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px;
-    padding: 10px 12px 8px; border-bottom: 1px solid var(--border);
+  .search-input {
+    width: 100%; padding: 9px 12px; border-radius: 9px;
+    border: 1px solid var(--border); background: var(--bg); color: var(--text);
+    font-size: 13px; outline: none;
   }
-  .mode-tab {
-    border: 1px solid var(--border); background: var(--surface-2); color: var(--text-muted);
-    padding: 7px 4px; border-radius: 9px; font-size: 12px; font-weight: 700;
+  .search-input:focus { border-color: var(--accent); }
+  .search-input::placeholder { color: #52525b; }
+
+  /* Tree Body */
+  .tree-scroll { flex: 1; overflow-y: auto; padding: 10px 10px 18px; }
+
+  .cat-block { margin-bottom: 16px; }
+  .cat-label {
+    font-size: 10.5px; font-weight: 800; letter-spacing: 0.09em; text-transform: uppercase;
+    color: #5a5a66; padding: 4px 10px 7px; display: flex; align-items: center; gap: 8px;
+  }
+  .cat-label::after { content: ""; flex: 1; height: 1px; background: var(--border-soft); }
+
+  .subj-group { margin-bottom: 4px; }
+  .subj-row {
+    width: 100%; border: none; background: transparent; color: var(--text-soft);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 9px 10px; border-radius: 9px; cursor: pointer; text-align: left;
+    font-size: 13.5px; font-weight: 700; transition: background 0.12s;
+  }
+  .subj-row:hover { background: var(--surface-2); }
+  .subj-row.open { background: var(--surface-2); color: #fff; }
+  .subj-left { display: flex; align-items: center; gap: 9px; }
+  .subj-dot { width: 8px; height: 8px; border-radius: 999px; flex-shrink: 0; }
+  .subj-right { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--text-muted); }
+  .chev { font-size: 11px; transition: transform 0.15s; opacity: 0.7; }
+  .subj-row.open .chev { transform: rotate(90deg); color: var(--accent); opacity: 1; }
+
+  .topic-branch {
+    margin: 4px 0 8px 18px; padding-left: 10px;
+    border-left: 1px solid #24242c;
+    display: flex; flex-direction: column; gap: 3px;
+  }
+  .topic-row {
+    display: flex; align-items: flex-start; gap: 8px;
+    padding: 8px 10px; border-radius: 8px; cursor: pointer;
+    color: var(--text-muted); font-size: 12.8px; line-height: 1.4;
+    transition: background 0.12s, color 0.12s;
+  }
+  .topic-row:hover { background: var(--surface-2); color: var(--text); }
+  .topic-row.active {
+    background: var(--accent-soft); color: #fff; font-weight: 700;
+  }
+  .topic-num { font-size: 11px; font-family: monospace; color: #52525b; margin-top: 2px; flex-shrink: 0; }
+  .topic-row.active .topic-num { color: var(--accent); }
+  .topic-name { flex: 1; }
+  .topic-icons { display: flex; gap: 4px; font-size: 11px; flex-shrink: 0; opacity: 0.85; }
+
+  .sb-footer {
+    padding: 10px 12px; border-top: 1px solid var(--border);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+    background: var(--bg);
+  }
+  .footer-btn {
+    border: 1px solid var(--border); background: var(--surface-2); color: var(--text-soft);
+    padding: 8px 6px; border-radius: 9px; font-size: 12px; font-weight: 700;
     cursor: pointer; text-align: center;
   }
-  .mode-tab.active {
-    background: var(--accent); color: #ffffff; border-color: var(--accent);
-  }
+  .footer-btn.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
 
-  .subject-pills {
-    display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 12px;
-    border-bottom: 1px solid var(--border); max-height: 132px; overflow-y: auto;
-  }
-  .subj-pill {
-    border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
-    padding: 5px 10px; border-radius: 999px; font-size: 12px; font-weight: 600;
-    cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
-  }
-  .subj-pill.active {
-    background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 800;
-  }
-
-  .topic-list {
-    flex: 1; overflow-y: auto; padding: 8px 10px 24px;
-  }
-  .topic-item {
-    padding: 10px 12px; border-radius: 11px; margin-bottom: 6px;
-    cursor: pointer; border: 1px solid transparent; transition: background 0.15s;
-  }
-  .topic-item:hover { background: var(--surface-2); }
-  .topic-item.active {
-    background: var(--accent-soft); border-color: var(--accent);
-  }
-  .topic-item-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 6px; }
-  .topic-item-title { font-size: 13.5px; font-weight: 700; line-height: 1.35; }
-  .topic-item-meta {
-    display: flex; flex-wrap: wrap; gap: 6px; margin-top: 5px;
-    font-size: 11px; color: var(--text-muted); align-items: center;
-  }
-  .mini-badge {
-    padding: 1px 6px; border-radius: 6px; background: var(--surface-2); font-weight: 600;
-  }
-  .mini-badge.diag { background: rgba(16, 185, 129, 0.16); color: #10b981; }
-  .mini-badge.done { background: rgba(56, 189, 248, 0.16); color: #38bdf8; }
-
-  /* Main Reading Area */
-  .main-pane { flex: 1; display: flex; flex-direction: column; min-width: 0; height: 100%; }
+  /* ===== MAIN READER (Pure Black & Spacious) ===== */
+  .main-pane { flex: 1; display: flex; flex-direction: column; min-width: 0; height: 100%; background: var(--bg); }
 
   .topbar {
-    height: 54px; min-height: 54px; padding: 0 14px;
-    background: var(--surface); border-bottom: 1px solid var(--border);
-    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    height: 54px; min-height: 54px; padding: 0 18px;
+    background: var(--bg); border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
   }
-  .tb-left, .tb-right { display: flex; align-items: center; gap: 6px; min-width: 0; }
-  .icon-btn {
-    border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
-    height: 36px; min-width: 36px; padding: 0 10px; border-radius: 9px;
-    font-size: 13px; font-weight: 700; cursor: pointer;
+  .tb-left, .tb-right { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .btn {
+    border: 1px solid var(--border); background: var(--surface-2); color: var(--text-soft);
+    height: 34px; min-width: 34px; padding: 0 11px; border-radius: 8px;
+    font-size: 12.5px; font-weight: 700; cursor: pointer;
     display: inline-flex; align-items: center; justify-content: center; gap: 5px;
   }
-  .icon-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-  .breadcrumb {
-    font-size: 13px; font-weight: 700; color: var(--text-muted);
+  .btn.active { background: var(--accent); color: #000; border-color: var(--accent); }
+  .crumb {
+    font-size: 13px; font-weight: 600; color: var(--text-muted);
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
 
-  .reader-scroll {
-    flex: 1; overflow-y: auto; padding: 24px 28px 64px;
-    scroll-behavior: smooth;
-  }
-  .article {
-    max-width: 880px; margin: 0 auto; font-size: var(--font-size); line-height: 1.72;
-  }
+  .reader-scroll { flex: 1; overflow-y: auto; padding: 30px 36px 80px; }
+  .article { max-width: 820px; margin: 0 auto; font-size: var(--font-size); line-height: 1.85; }
 
-  .topic-hero {
-    padding-bottom: 18px; margin-bottom: 22px; border-bottom: 1px solid var(--border);
+  /* Hero */
+  .hero { margin-bottom: 32px; padding-bottom: 24px; border-bottom: 1px solid var(--border); }
+  .hero-meta {
+    display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px;
+    font-size: 11.5px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
   }
-  .hero-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
-  .hero-pill {
-    font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 999px;
-    background: var(--accent-soft); color: var(--accent);
+  .meta-chip {
+    padding: 4px 10px; border-radius: 6px;
+    background: var(--surface-2); color: var(--accent); border: 1px solid var(--border);
   }
-  .hero-title {
-    margin: 0 0 10px; font-size: 1.65em; line-height: 1.25; font-weight: 850; letter-spacing: -0.02em;
+  .meta-chip.muted { color: var(--text-muted); }
+  .hero h1 {
+    margin: 0 0 12px; font-size: 1.7em; line-height: 1.28; font-weight: 800;
+    letter-spacing: -0.025em; color: #ffffff;
   }
-  .hero-summary { margin: 0; color: var(--text-muted); font-size: 0.98em; }
+  .hero p { margin: 0; color: var(--text-muted); font-size: 0.96em; line-height: 1.7; }
 
-  /* Diagram Card */
-  .diagram-card {
+  /* Real Textbook Image Atlas Card */
+  .atlas-grid { display: flex; flex-direction: column; gap: 24px; margin: 28px 0 36px; }
+  .atlas-card {
     background: var(--surface); border: 1px solid var(--border);
-    border-radius: 16px; padding: 14px; margin: 20px 0 24px;
-    box-shadow: 0 6px 20px rgba(0,0,0,0.16);
+    border-radius: 16px; overflow: hidden;
   }
-  .diagram-head {
-    display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px;
+  .atlas-header {
+    padding: 14px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    border-bottom: 1px solid var(--border);
   }
-  .diagram-title { font-size: 0.92em; font-weight: 800; color: var(--accent); }
-  .zoom-btn {
-    border: 1px solid var(--accent); background: var(--accent-soft); color: var(--accent);
-    padding: 5px 11px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer;
-    white-space: nowrap;
+  .atlas-title-wrap { min-width: 0; }
+  .atlas-title { font-size: 0.94em; font-weight: 750; color: #fff; line-height: 1.35; }
+  .atlas-source { font-size: 11.5px; color: var(--accent); margin-top: 2px; font-weight: 600; }
+  .zoom-pill {
+    border: 1px solid var(--border); background: var(--surface-3); color: #fff;
+    padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 700;
+    cursor: pointer; white-space: nowrap;
   }
-  .diagram-svg-wrap {
-    width: 100%; overflow: hidden; border-radius: 12px; cursor: zoom-in;
+  .atlas-plate {
+    background: #ffffff; padding: 14px; display: flex; justify-content: center; cursor: zoom-in;
   }
-  .diagram-svg-wrap svg { width: 100%; height: auto; display: block; }
-  .diagram-caption {
-    margin: 10px 2px 0; font-size: 0.84em; color: var(--text-muted); line-height: 1.5;
+  .atlas-plate img {
+    max-width: 100%; max-height: 460px; width: auto; height: auto; object-fit: contain; display: block;
+  }
+  .atlas-body { padding: 14px 18px 16px; }
+  .atlas-caption { margin: 0; font-size: 0.88em; color: var(--text-soft); line-height: 1.65; }
+  .glossary-grid {
+    margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border);
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px;
+  }
+  .gloss-item {
+    background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
+    padding: 7px 10px; font-size: 12px; line-height: 1.45;
+  }
+  .gloss-en { color: var(--text-muted); display: block; font-size: 11px; }
+  .gloss-tr { color: #fff; font-weight: 700; }
+
+  /* Spacious Minimalist Sections */
+  .section { margin-bottom: 34px; }
+  .section-title {
+    font-size: 12px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--accent); margin: 0 0 16px; padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
   }
 
-  /* Sections */
-  .section-card {
+  /* Airy Structured Note Items (never cramped!) */
+  .note-stack { display: flex; flex-direction: column; gap: 12px; }
+  .note-item {
     background: var(--surface); border: 1px solid var(--border);
-    border-radius: 14px; padding: 18px 20px; margin-bottom: 16px;
+    border-radius: 12px; padding: 15px 18px;
   }
-  .section-heading {
-    margin: 0 0 12px; font-size: 1.12em; font-weight: 800; color: var(--accent);
+  .note-head {
+    font-weight: 800; color: #ffffff; font-size: 0.98em; margin-bottom: 6px;
     display: flex; align-items: center; gap: 8px;
   }
-  .section-card ul { margin: 0; padding-left: 20px; }
-  .section-card li { margin-bottom: 9px; }
-  .section-card li:last-child { margin-bottom: 0; }
-  .section-card strong { color: var(--text); font-weight: 750; }
-
-  /* Table */
-  .table-wrap { overflow-x: auto; border-radius: 10px; border: 1px solid var(--border); }
-  table { width: 100%; border-collapse: collapse; font-size: 0.9em; }
-  th {
-    background: var(--surface-2); text-align: left; padding: 10px 12px;
-    font-weight: 800; border-bottom: 1px solid var(--border);
+  .note-head::before {
+    content: ""; width: 6px; height: 6px; border-radius: 999px; background: var(--accent); flex-shrink: 0;
   }
-  td { padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .note-text { color: var(--text-soft); font-size: 0.95em; line-height: 1.8; }
+  .note-sublines { display: flex; flex-direction: column; gap: 7px; margin-top: 4px; }
+  .note-subline { padding-left: 12px; border-left: 2px solid #24242c; color: var(--text-soft); }
+  .note-plain { color: var(--text-soft); line-height: 1.8; }
+  .note-item strong { color: #ffffff; font-weight: 750; }
+
+  /* Clean Minimal Tables */
+  .table-box {
+    overflow-x: auto; border-radius: 12px; border: 1px solid var(--border); background: var(--surface);
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 0.88em; line-height: 1.65; }
+  th {
+    background: var(--surface-2); color: #fff; text-align: left;
+    padding: 12px 14px; font-weight: 750; border-bottom: 1px solid var(--border);
+  }
+  td {
+    padding: 12px 14px; border-bottom: 1px solid var(--border-soft);
+    color: var(--text-soft); vertical-align: top;
+  }
+  td:first-child { color: #fff; font-weight: 700; }
   tr:last-child td { border-bottom: none; }
 
-  /* Callout */
+  /* Minimal Callout Strip */
   .callout {
-    border-radius: 13px; padding: 14px 18px; margin: 18px 0;
-    border-left: 4px solid var(--accent); background: var(--accent-soft);
+    margin: 28px 0; padding: 16px 20px; border-radius: 12px;
+    background: var(--surface); border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
   }
-  .callout.warn { background: var(--warn-bg); border-left-color: var(--warn-border); }
-  .callout.tip { background: var(--tip-bg); border-left-color: var(--tip-border); }
-  .callout.info { background: var(--info-bg); border-left-color: var(--info-border); }
-  .callout-title { font-weight: 800; margin-bottom: 5px; font-size: 0.96em; }
+  .callout.warn { border-left-color: var(--warn); background: var(--warn-bg); }
+  .callout.info { border-left-color: var(--info); background: var(--info-bg); }
+  .callout-title { font-size: 0.92em; font-weight: 800; color: #fff; margin-bottom: 6px; }
+  .callout-body { font-size: 0.92em; color: var(--text-soft); line-height: 1.75; }
 
   /* Prev / Next */
-  .nav-footer {
-    display: flex; justify-content: space-between; gap: 12px; margin-top: 28px;
-    padding-top: 18px; border-top: 1px solid var(--border);
+  .pager {
+    display: flex; justify-content: space-between; gap: 14px;
+    margin-top: 40px; padding-top: 22px; border-top: 1px solid var(--border);
   }
-  .nav-btn {
-    flex: 1; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border);
+  .pager-btn {
+    flex: 1; padding: 14px 16px; border-radius: 12px; border: 1px solid var(--border);
     background: var(--surface); color: var(--text); cursor: pointer; text-align: left;
   }
-  .nav-btn.next { text-align: right; }
-  .nav-btn small { display: block; font-size: 11px; color: var(--text-muted); }
-  .nav-btn span { font-size: 13.5px; font-weight: 750; }
+  .pager-btn.next { text-align: right; }
+  .pager-btn small { display: block; font-size: 11px; color: var(--text-muted); margin-bottom: 4px; }
+  .pager-btn span { font-size: 13.5px; font-weight: 700; color: #fff; }
 
-  /* Diagram Gallery */
+  /* Gallery Mode */
   .gallery-grid {
-    display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 16px;
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 18px;
   }
 
-  /* Lightbox Modal */
+  /* Lightbox */
   .lightbox {
-    position: fixed; inset: 0; background: rgba(4, 8, 15, 0.94);
-    z-index: 100; display: none; flex-direction: column;
+    position: fixed; inset: 0; background: #000000; z-index: 100;
+    display: none; flex-direction: column;
   }
   .lightbox.open { display: flex; }
   .lb-bar {
     padding: 12px 16px; display: flex; align-items: center; justify-content: space-between;
-    border-bottom: 1px solid #1e293b; color: #f8fafc; gap: 10px;
+    border-bottom: 1px solid var(--border); gap: 10px; background: var(--surface);
   }
-  .lb-title { font-size: 14px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .lb-controls { display: flex; gap: 6px; }
+  .lb-title { font-size: 14px; font-weight: 700; color: #fff; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .lb-ctrls { display: flex; gap: 6px; }
   .lb-btn {
-    border: 1px solid #334155; background: #1e293b; color: #fff;
+    border: 1px solid var(--border); background: var(--surface-3); color: #fff;
     padding: 6px 12px; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer;
   }
   .lb-stage {
-    flex: 1; overflow: auto; padding: 16px; display: flex; align-items: flex-start; justify-content: center;
+    flex: 1; overflow: auto; padding: 20px; display: flex; align-items: flex-start; justify-content: center;
+    background: #000;
   }
-  .lb-inner { transform-origin: top center; transition: width 0.15s ease; width: 100%; max-width: 1100px; }
-  .lb-inner svg { width: 100%; height: auto; display: block; }
-  .lb-caption { padding: 10px 18px; color: #cbd5e1; font-size: 13px; border-top: 1px solid #1e293b; text-align: center; }
+  .lb-plate {
+    background: #ffffff; padding: 14px; border-radius: 14px; transition: width 0.15s ease;
+    width: 100%; max-width: 1100px;
+  }
+  .lb-plate img { width: 100%; height: auto; display: block; }
+  .lb-foot {
+    padding: 12px 18px; color: var(--text-soft); font-size: 13px; text-align: center;
+    border-top: 1px solid var(--border); background: var(--surface);
+  }
 
-  /* Mobile Drawer Backdrop */
-  .backdrop {
-    display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 25;
-  }
+  .backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.75); z-index: 25; }
   @media (max-width: 820px) {
     .sidebar {
       position: fixed; left: 0; top: 0; bottom: 0; margin-left: 0 !important;
@@ -291,7 +322,7 @@
     }
     .sidebar.mobile-open { transform: translateX(0); }
     .backdrop.show { display: block; }
-    .reader-scroll { padding: 16px 14px 54px; }
+    .reader-scroll { padding: 18px 16px 64px; }
     .gallery-grid { grid-template-columns: 1fr; }
   }
 </style>
@@ -300,44 +331,37 @@
 <div class="app-shell">
   <div id="backdrop" class="backdrop"></div>
   <aside id="sidebar" class="sidebar">
-    <div class="sb-header">
+    <div class="sb-top">
       <div class="brand-row">
-        <div class="brand-title">📚 YKS Özetler</div>
-        <span class="brand-badge">TYT + AYT</span>
+        <div class="brand-title">YKS Özetler</div>
+        <div id="progressPill" class="progress-pill">0 / 0</div>
       </div>
-      <div class="progress-wrap">
-        <div class="progress-meta">
-          <span>Çalışma İlerlemesi</span>
-          <span id="progressText">0 / 0</span>
-        </div>
-        <div class="progress-track"><div id="progressFill" class="progress-fill" style="width:0%"></div></div>
+      <div class="exam-switch">
+        <button class="exam-btn active" data-exam="AYT">AYT</button>
+        <button class="exam-btn" data-exam="TYT">TYT</button>
       </div>
-      <input id="searchInput" class="search-box" type="search" placeholder="Konu, hormon, formül, yazar ara..." />
+      <input id="searchInput" class="search-input" type="search" placeholder="Konu, organ, formül ara..." />
     </div>
 
-    <div class="mode-tabs">
-      <button class="mode-tab active" data-mode="AYT">AYT</button>
-      <button class="mode-tab" data-mode="TYT">TYT</button>
-      <button class="mode-tab" data-mode="FAV">⭐ Fav</button>
-      <button class="mode-tab" data-mode="DIAG">🧬 Şema</button>
-    </div>
+    <div id="treeScroll" class="tree-scroll"></div>
 
-    <div id="subjectPills" class="subject-pills"></div>
-    <div id="topicList" class="topic-list"></div>
+    <div class="sb-footer">
+      <button id="atlasModeBtn" class="footer-btn">🖼️ Görsel Atlas</button>
+      <button id="favModeBtn" class="footer-btn">⭐ Favoriler</button>
+    </div>
   </aside>
 
   <main class="main-pane">
     <header class="topbar">
       <div class="tb-left">
-        <button id="toggleSidebarBtn" class="icon-btn" title="Menü">☰</button>
-        <div id="breadcrumb" class="breadcrumb">AYT › Biyoloji</div>
+        <button id="menuBtn" class="btn" title="Menü">☰</button>
+        <div id="crumb" class="crumb">AYT › Biyoloji</div>
       </div>
       <div class="tb-right">
-        <button id="doneBtn" class="icon-btn" title="Okundu işaretle">✓ Okudum</button>
-        <button id="favBtn" class="icon-btn" title="Favorilere ekle">☆</button>
-        <button id="fontMinusBtn" class="icon-btn" title="Yazıyı küçült">A−</button>
-        <button id="fontPlusBtn" class="icon-btn" title="Yazıyı büyüt">A+</button>
-        <button id="themeBtn" class="icon-btn" title="Tema değiştir">🌙</button>
+        <button id="doneBtn" class="btn">✓ Okudum</button>
+        <button id="favBtn" class="btn">☆</button>
+        <button id="fontMinusBtn" class="btn">A−</button>
+        <button id="fontPlusBtn" class="btn">A+</button>
       </div>
     </header>
     <div id="readerScroll" class="reader-scroll">
@@ -349,21 +373,18 @@
 <div id="lightbox" class="lightbox">
   <div class="lb-bar">
     <div id="lbTitle" class="lb-title"></div>
-    <div class="lb-controls">
-      <button class="lb-btn" id="lbZoomOut">−</button>
-      <button class="lb-btn" id="lbZoomReset">100%</button>
-      <button class="lb-btn" id="lbZoomIn">+</button>
-      <button class="lb-btn" id="lbClose">✕ Kapat</button>
+    <div class="lb-ctrls">
+      <button class="lb-btn" id="lbOut">−</button>
+      <button class="lb-btn" id="lbReset">100%</button>
+      <button class="lb-btn" id="lbIn">+</button>
+      <button class="lb-btn" id="lbClose">✕</button>
     </div>
   </div>
-  <div class="lb-stage"><div id="lbInner" class="lb-inner"></div></div>
-  <div id="lbCaption" class="lb-caption"></div>
+  <div class="lb-stage"><div id="lbPlate" class="lb-plate"><img id="lbImg" alt="" /></div></div>
+  <div id="lbFoot" class="lb-foot"></div>
 </div>
 
-<!-- Offline Data & Diagrams -->
-<script src="data/diagrams_bio_1.js"></script>
-<script src="data/diagrams_bio_2.js"></script>
-<script src="data/diagrams_stem.js"></script>
+<script src="data/atlas_media.js"></script>
 <script src="data/tyt_fen.js"></script>
 <script src="data/tyt_mat_tr_sos.js"></script>
 <script src="data/ayt_bio.js"></script>
@@ -374,31 +395,32 @@
 <script>
 (function() {
   const DATA = window.YKS_DATA || [];
-  const DIAGRAMS = window.YKS_DIAGRAMS || {};
+  const MEDIA = window.YKS_MEDIA || {};
 
-  // Build flat index of all topics
   const ALL_TOPICS = [];
   DATA.forEach(subj => {
-    subj.topics.forEach(t => {
+    subj.topics.forEach((t, i) => {
       ALL_TOPICS.push({
         ...t,
+        indexNum: String(i + 1).padStart(2, '0'),
         subjectId: subj.id,
         subjectName: subj.name,
         subjectIcon: subj.icon,
         subjectColor: subj.color,
+        category: subj.category || 'Dersler',
         exam: subj.exam
       });
     });
   });
 
-  const STORAGE_KEY = 'yks_ozetler_state_v1';
+  const STORAGE_KEY = 'yks_ozetler_v2_state';
   let state = {
-    mode: 'AYT',
-    subjectId: 'ayt-biyoloji',
+    exam: 'AYT',
+    view: 'TOPIC', // 'TOPIC' | 'ATLAS' | 'FAV'
+    openSubject: 'ayt-biyoloji',
     topicId: 'ayt-bio-1',
     done: {},
     fav: {},
-    theme: 'dark',
     fontSize: 16
   };
   try {
@@ -412,173 +434,264 @@
 
   const sidebar = document.getElementById('sidebar');
   const backdrop = document.getElementById('backdrop');
-  const subjectPills = document.getElementById('subjectPills');
-  const topicList = document.getElementById('topicList');
+  const treeScroll = document.getElementById('treeScroll');
   const articleRoot = document.getElementById('articleRoot');
   const readerScroll = document.getElementById('readerScroll');
-  const breadcrumb = document.getElementById('breadcrumb');
+  const crumb = document.getElementById('crumb');
   const searchInput = document.getElementById('searchInput');
   const doneBtn = document.getElementById('doneBtn');
   const favBtn = document.getElementById('favBtn');
-  const themeBtn = document.getElementById('themeBtn');
+  const atlasModeBtn = document.getElementById('atlasModeBtn');
+  const favModeBtn = document.getElementById('favModeBtn');
   const lightbox = document.getElementById('lightbox');
   const lbTitle = document.getElementById('lbTitle');
-  const lbInner = document.getElementById('lbInner');
-  const lbCaption = document.getElementById('lbCaption');
-  const lbZoomReset = document.getElementById('lbZoomReset');
+  const lbImg = document.getElementById('lbImg');
+  const lbPlate = document.getElementById('lbPlate');
+  const lbFoot = document.getElementById('lbFoot');
+  const lbReset = document.getElementById('lbReset');
 
   let lbScale = 100;
 
-  function applyThemeAndFont() {
-    document.documentElement.setAttribute('data-theme', state.theme);
+  function applyFont() {
     document.documentElement.style.setProperty('--font-size', state.fontSize + 'px');
-    themeBtn.textContent = state.theme === 'dark' ? '🌙' : (state.theme === 'sepia' ? '📜' : '☀️');
   }
 
   function updateProgress() {
     const doneCount = Object.values(state.done).filter(Boolean).length;
-    const total = ALL_TOPICS.length;
-    document.getElementById('progressText').textContent = `${doneCount} / ${total}`;
-    document.getElementById('progressFill').style.width = total ? `${Math.round((doneCount / total) * 100)}%` : '0%';
+    document.getElementById('progressPill').textContent = `${doneCount} / ${ALL_TOPICS.length}`;
   }
 
-  function getFilteredTopics() {
-    const q = searchInput.value.trim().toLocaleLowerCase('tr');
-    if (q) {
-      return ALL_TOPICS.filter(t => {
-        const hay = [t.exam, t.subjectName, t.title, t.tag, t.summary,
-          ...(t.sections || []).map(s => (s.heading || '') + ' ' + (s.bullets || []).join(' ') + ' ' + (s.table ? s.table.rows.flat().join(' ') : ''))
-        ].join(' ').toLocaleLowerCase('tr');
-        return hay.includes(q);
-      });
+  // Convert dense bullet HTML into clean, breathable structured cards
+  function renderAiryBullet(html) {
+    const m = html.match(/^<strong>([^<]+?):<\/strong>\s*(.*)$/i);
+    if (m) {
+      const heading = m[1].trim();
+      const rest = m[2].trim();
+      const parts = rest.split(/\s+·\s+/).filter(Boolean);
+      if (parts.length > 1) {
+        return `
+          <div class="note-item">
+            <div class="note-head">${heading}</div>
+            <div class="note-sublines">
+              ${parts.map(p => `<div class="note-subline">${p}</div>`).join('')}
+            </div>
+          </div>`;
+      }
+      return `
+        <div class="note-item">
+          <div class="note-head">${heading}</div>
+          <div class="note-text">${rest}</div>
+        </div>`;
     }
-    if (state.mode === 'FAV') {
-      return ALL_TOPICS.filter(t => state.fav[t.id]);
-    }
-    if (state.mode === 'DIAG') {
-      return ALL_TOPICS.filter(t => t.diagrams && t.diagrams.length > 0);
-    }
-    return ALL_TOPICS.filter(t => t.exam === state.mode && (!state.subjectId || t.subjectId === state.subjectId));
+    return `<div class="note-item"><div class="note-plain">${html}</div></div>`;
+  }
+
+  function renderAtlasCard(key) {
+    const m = MEDIA[key];
+    if (!m) return '';
+    const glossHtml = (m.glossary && m.glossary.length) ? `
+      <div class="glossary-grid">
+        ${m.glossary.map(([en, tr]) => `
+          <div class="gloss-item">
+            <span class="gloss-en">${en}</span>
+            <span class="gloss-tr">${tr}</span>
+          </div>
+        `).join('')}
+      </div>
+    ` : '';
+    return `
+      <div class="atlas-card">
+        <div class="atlas-header">
+          <div class="atlas-title-wrap">
+            <div class="atlas-title">${m.title}</div>
+            <div class="atlas-source">${m.source}</div>
+          </div>
+          <button class="zoom-pill" data-zoom="${key}">🔍 Büyüt</button>
+        </div>
+        <div class="atlas-plate" data-zoom="${key}">
+          <img src="${m.src}" alt="${m.title}" loading="lazy" />
+        </div>
+        <div class="atlas-body">
+          <p class="atlas-caption">${m.caption}</p>
+          ${glossHtml}
+        </div>
+      </div>
+    `;
   }
 
   function renderSidebar() {
-    document.querySelectorAll('.mode-tab').forEach(btn => {
-      btn.classList.toggle('active', btn.dataset.mode === state.mode);
+    document.querySelectorAll('.exam-btn').forEach(b => {
+      b.classList.toggle('active', state.view === 'TOPIC' && b.dataset.exam === state.exam);
     });
+    atlasModeBtn.classList.toggle('active', state.view === 'ATLAS');
+    favModeBtn.classList.toggle('active', state.view === 'FAV');
 
-    const q = searchInput.value.trim();
-    if (!q && (state.mode === 'TYT' || state.mode === 'AYT')) {
-      subjectPills.style.display = 'flex';
-      const subjs = DATA.filter(s => s.exam === state.mode);
-      if (!subjs.some(s => s.id === state.subjectId)) {
-        state.subjectId = subjs[0]?.id || '';
-      }
-      subjectPills.innerHTML = subjs.map(s => `
-        <button class="subj-pill ${s.id === state.subjectId ? 'active' : ''}" data-subj="${s.id}">
-          <span>${s.icon}</span><span>${s.name}</span>
-        </button>
-      `).join('');
-      subjectPills.querySelectorAll('.subj-pill').forEach(b => {
-        b.onclick = () => {
-          state.subjectId = b.dataset.subj;
-          const first = ALL_TOPICS.find(t => t.subjectId === state.subjectId);
-          if (first) state.topicId = first.id;
-          saveState();
-          renderAll();
-        };
+    const q = searchInput.value.trim().toLocaleLowerCase('tr');
+
+    if (q) {
+      const hits = ALL_TOPICS.filter(t => {
+        const hay = [t.exam, t.subjectName, t.title, t.summary,
+          ...(t.sections || []).map(s => (s.heading || '') + ' ' + (s.bullets || []).join(' '))
+        ].join(' ').toLocaleLowerCase('tr');
+        return hay.includes(q);
       });
-    } else {
-      subjectPills.style.display = 'none';
-    }
-
-    const topics = getFilteredTopics();
-    if (!topics.length) {
-      topicList.innerHTML = `<div style="padding:20px;color:var(--text-muted);font-size:13px;text-align:center;">
-        ${state.mode === 'FAV' ? 'Henüz favori konu eklemedin. Sağ üstteki ☆ ile ekleyebilirsin.' : 'Eşleşen konu bulunamadı.'}
-      </div>`;
+      if (!hits.length) {
+        treeScroll.innerHTML = `<div style="padding:24px 12px;color:var(--text-muted);font-size:13px;text-align:center;">Sonuç bulunamadı.</div>`;
+        return;
+      }
+      treeScroll.innerHTML = `<div class="cat-label">ARAMA SONUÇLARI (${hits.length})</div>` +
+        hits.map(t => `
+          <div class="topic-row ${t.id === state.topicId ? 'active' : ''}" data-pick="${t.id}">
+            <span class="topic-num">${t.exam}</span>
+            <span class="topic-name">${t.subjectName} · ${t.title}</span>
+          </div>
+        `).join('');
+      bindTopicClicks();
       return;
     }
 
-    topicList.innerHTML = topics.map(t => {
-      const hasDiag = t.diagrams && t.diagrams.length > 0;
-      const isDone = !!state.done[t.id];
-      const isFav = !!state.fav[t.id];
-      return `
-        <div class="topic-item ${t.id === state.topicId ? 'active' : ''}" data-topic="${t.id}">
-          <div class="topic-item-top">
-            <div class="topic-item-title">${t.title}</div>
-            <span>${isFav ? '⭐' : ''}</span>
+    if (state.view === 'FAV') {
+      const favs = ALL_TOPICS.filter(t => state.fav[t.id]);
+      if (!favs.length) {
+        treeScroll.innerHTML = `<div style="padding:24px 12px;color:var(--text-muted);font-size:13px;text-align:center;">Henüz favori konu eklemedin.<br/>Sağ üstteki ☆ ile kaydedebilirsin.</div>`;
+        return;
+      }
+      treeScroll.innerHTML = `<div class="cat-label">FAVORİ KONULAR (${favs.length})</div>` +
+        favs.map(t => `
+          <div class="topic-row ${t.id === state.topicId ? 'active' : ''}" data-pick="${t.id}">
+            <span class="topic-num">${t.exam}</span>
+            <span class="topic-name">${t.subjectName} · ${t.title}</span>
           </div>
-          <div class="topic-item-meta">
-            <span class="mini-badge">${t.exam} · ${t.subjectName}</span>
-            ${hasDiag ? '<span class="mini-badge diag">🖼️ Şemalı</span>' : ''}
-            ${isDone ? '<span class="mini-badge done">✓ Okundu</span>' : ''}
-          </div>
-        </div>
-      `;
-    }).join('');
+        `).join('');
+      bindTopicClicks();
+      return;
+    }
 
-    topicList.querySelectorAll('.topic-item').forEach(el => {
-      el.onclick = () => {
-        state.topicId = el.dataset.topic;
-        if (state.mode === 'DIAG') state.mode = ALL_TOPICS.find(x => x.id === state.topicId)?.exam || 'AYT';
-        const picked = ALL_TOPICS.find(x => x.id === state.topicId);
-        if (picked) state.subjectId = picked.subjectId;
+    // Hierarchical Category -> Subject -> Numbered Topics Tree
+    const examSubjects = DATA.filter(s => s.exam === state.exam);
+    const categories = [];
+    examSubjects.forEach(s => {
+      let cat = categories.find(c => c.name === s.category);
+      if (!cat) { cat = { name: s.category, subjects: [] }; categories.push(cat); }
+      cat.subjects.push(s);
+    });
+
+    treeScroll.innerHTML = categories.map(cat => `
+      <div class="cat-block">
+        <div class="cat-label">${cat.name}</div>
+        ${cat.subjects.map(subj => {
+          const isOpen = state.openSubject === subj.id;
+          return `
+            <div class="subj-group">
+              <button class="subj-row ${isOpen ? 'open' : ''}" data-subj="${subj.id}">
+                <span class="subj-left">
+                  <span class="subj-dot" style="background:${subj.color}"></span>
+                  <span>${subj.name}</span>
+                </span>
+                <span class="subj-right">
+                  <span>${subj.topics.length}</span>
+                  <span class="chev">›</span>
+                </span>
+              </button>
+              ${isOpen ? `
+                <div class="topic-branch">
+                  ${subj.topics.map((t, idx) => {
+                    const isAct = state.view === 'TOPIC' && state.topicId === t.id;
+                    const hasImg = t.diagrams && t.diagrams.length > 0;
+                    const isDone = !!state.done[t.id];
+                    return `
+                      <div class="topic-row ${isAct ? 'active' : ''}" data-pick="${t.id}">
+                        <span class="topic-num">${String(idx + 1).padStart(2, '0')}</span>
+                        <span class="topic-name">${t.title}</span>
+                        <span class="topic-icons">${hasImg ? '🖼️' : ''}${isDone ? '✓' : ''}</span>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }).join('')}
+      </div>
+    `).join('');
+
+    treeScroll.querySelectorAll('.subj-row').forEach(btn => {
+      btn.onclick = () => {
+        const sid = btn.dataset.subj;
+        state.openSubject = (state.openSubject === sid) ? '' : sid;
+        if (state.openSubject) {
+          const first = ALL_TOPICS.find(t => t.subjectId === sid);
+          if (first && state.view !== 'TOPIC') {
+            state.view = 'TOPIC';
+            state.topicId = first.id;
+          }
+        }
         saveState();
-        closeMobileDrawer();
+        renderAll();
+      };
+    });
+    bindTopicClicks();
+  }
+
+  function bindTopicClicks() {
+    treeScroll.querySelectorAll('[data-pick]').forEach(el => {
+      el.onclick = () => {
+        const t = ALL_TOPICS.find(x => x.id === el.dataset.pick);
+        if (!t) return;
+        state.view = 'TOPIC';
+        state.exam = t.exam;
+        state.openSubject = t.subjectId;
+        state.topicId = t.id;
+        saveState();
+        closeDrawer();
         renderAll();
         readerScroll.scrollTop = 0;
       };
     });
   }
 
-  function openLightbox(diagKey) {
-    const d = DIAGRAMS[diagKey];
-    if (!d) return;
+  function openLightbox(key) {
+    const m = MEDIA[key];
+    if (!m) return;
     lbScale = 100;
-    lbTitle.textContent = d.title;
-    lbInner.innerHTML = d.svg;
-    lbInner.style.width = '100%';
-    lbCaption.textContent = d.caption;
-    lbZoomReset.textContent = '100%';
+    lbTitle.textContent = `${m.title} — ${m.source}`;
+    lbImg.src = m.src;
+    lbPlate.style.width = '100%';
+    lbReset.textContent = '100%';
+    lbFoot.textContent = m.caption;
     lightbox.classList.add('open');
   }
 
-  function renderDiagramsGallery() {
-    breadcrumb.textContent = '🧬 Tüm Anatomi & Ders Şemaları (Yakınlaştırılabilir)';
-    doneBtn.style.display = 'none';
-    favBtn.style.display = 'none';
-    const keys = Object.keys(DIAGRAMS);
-    articleRoot.innerHTML = `
-      <div class="topic-hero">
-        <div class="hero-pills"><span class="hero-pill">🧬 ${keys.length} Yüksek Netlikli Vektör Şema</span><span class="hero-pill">%100 Çevrimdışı</span></div>
-        <h1 class="hero-title">Anatomi, Biyoloji ve Fen Şemaları Galerisi</h1>
-        <p class="hero-summary">Her şemaya dokunarak tam ekranda %250'ye kadar yakınlaştırıp tüm etiketleri rahatça inceleyebilirsin.</p>
-      </div>
-      <div class="gallery-grid">
-        ${keys.map(k => {
-          const d = DIAGRAMS[k];
-          return `
-            <div class="diagram-card" style="margin:0">
-              <div class="diagram-head">
-                <div class="diagram-title">${d.title}</div>
-                <button class="zoom-btn" data-zoom="${k}">🔍 Büyüt</button>
-              </div>
-              <div class="diagram-svg-wrap" data-zoom="${k}">${d.svg}</div>
-              <p class="diagram-caption">${d.caption}</p>
-            </div>
-          `;
-        }).join('')}
-      </div>
-    `;
+  function bindZooms() {
     articleRoot.querySelectorAll('[data-zoom]').forEach(el => {
       el.onclick = () => openLightbox(el.dataset.zoom);
     });
   }
 
+  function renderAtlasGallery() {
+    crumb.textContent = `🖼️ Görsel Atlas (${Object.keys(MEDIA).length} Gerçek Kaynak Çizimi)`;
+    doneBtn.style.display = 'none';
+    favBtn.style.display = 'none';
+    const keys = Object.keys(MEDIA);
+    articleRoot.innerHTML = `
+      <div class="hero">
+        <div class="hero-meta">
+          <span class="meta-chip">${keys.length} Gerçek Tıbbi &amp; Üniversite Görseli</span>
+          <span class="meta-chip muted">Blausen 3D · OpenStax · Campbell · Wikimedia</span>
+        </div>
+        <h1>Anatomi ve Fen Görsel Atlası</h1>
+        <p>Herhangi bir görsele dokunarak tam ekranda %300'e kadar yakınlaştırabilir, alttaki Türkçe terim anahtarıyla inceleyebilirsin.</p>
+      </div>
+      <div class="atlas-grid">
+        ${keys.map(renderAtlasCard).join('')}
+      </div>
+    `;
+    bindZooms();
+  }
+
   function renderArticle() {
-    if (state.mode === 'DIAG' && !searchInput.value.trim()) {
-      renderDiagramsGallery();
+    if (state.view === 'ATLAS') {
+      renderAtlasGallery();
       return;
     }
     doneBtn.style.display = 'inline-flex';
@@ -588,39 +701,29 @@
     if (!topic) return;
     state.topicId = topic.id;
 
-    breadcrumb.textContent = `${topic.exam} › ${topic.subjectIcon} ${topic.subjectName}`;
+    crumb.textContent = `${topic.exam} › ${topic.category} › ${topic.subjectName}`;
     doneBtn.classList.toggle('active', !!state.done[topic.id]);
     doneBtn.textContent = state.done[topic.id] ? '✓ Okundu' : '✓ Okudum';
     favBtn.classList.toggle('active', !!state.fav[topic.id]);
     favBtn.textContent = state.fav[topic.id] ? '★' : '☆';
 
-    const idx = ALL_TOPICS.findIndex(t => t.id === topic.id);
-    const prev = idx > 0 ? ALL_TOPICS[idx - 1] : null;
-    const next = idx < ALL_TOPICS.length - 1 ? ALL_TOPICS[idx + 1] : null;
+    const sameSubj = ALL_TOPICS.filter(t => t.subjectId === topic.subjectId);
+    const idx = sameSubj.findIndex(t => t.id === topic.id);
+    const prev = idx > 0 ? sameSubj[idx - 1] : null;
+    const next = idx < sameSubj.length - 1 ? sameSubj[idx + 1] : null;
 
-    const diagramsHtml = (topic.diagrams || []).map(k => {
-      const d = DIAGRAMS[k];
-      if (!d) return '';
-      return `
-        <div class="diagram-card">
-          <div class="diagram-head">
-            <div class="diagram-title">🧬 ${d.title}</div>
-            <button class="zoom-btn" data-zoom="${k}">🔍 Tam Ekran Yakınlaştır</button>
-          </div>
-          <div class="diagram-svg-wrap" data-zoom="${k}">${d.svg}</div>
-          <p class="diagram-caption">${d.caption}</p>
-        </div>
-      `;
-    }).join('');
+    const mediaHtml = (topic.diagrams && topic.diagrams.length)
+      ? `<div class="atlas-grid">${topic.diagrams.map(renderAtlasCard).join('')}</div>`
+      : '';
 
     const sectionsHtml = (topic.sections || []).map(sec => {
       let body = '';
       if (sec.bullets) {
-        body += `<ul>${sec.bullets.map(b => `<li>${b}</li>`).join('')}</ul>`;
+        body += `<div class="note-stack">${sec.bullets.map(renderAiryBullet).join('')}</div>`;
       }
       if (sec.table) {
         body += `
-          <div class="table-wrap">
+          <div class="table-box">
             <table>
               <thead><tr>${sec.table.headers.map(h => `<th>${h}</th>`).join('')}</tr></thead>
               <tbody>${sec.table.rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody>
@@ -629,79 +732,67 @@
         `;
       }
       return `
-        <section class="section-card">
-          <h2 class="section-heading">${sec.heading}</h2>
+        <section class="section">
+          <h2 class="section-title">${sec.heading}</h2>
           ${body}
         </section>
       `;
     }).join('');
 
     const calloutHtml = topic.callout ? `
-      <div class="callout ${topic.callout.type || 'info'}">
-        <div class="callout-title">${topic.callout.type === 'warn' ? '⚠️ ' : (topic.callout.type === 'tip' ? '💡 ' : '📌 ')}${topic.callout.title}</div>
-        <div>${topic.callout.text}</div>
+      <div class="callout ${topic.callout.type || ''}">
+        <div class="callout-title">${topic.callout.title}</div>
+        <div class="callout-body">${topic.callout.text}</div>
       </div>
     ` : '';
 
     articleRoot.innerHTML = `
-      <div class="topic-hero">
-        <div class="hero-pills">
-          <span class="hero-pill">${topic.exam} · ${topic.subjectName}</span>
-          ${topic.tag ? `<span class="hero-pill">${topic.tag}</span>` : ''}
+      <div class="hero">
+        <div class="hero-meta">
+          <span class="meta-chip">${topic.exam} · ${topic.subjectName}</span>
+          ${topic.tag ? `<span class="meta-chip muted">${topic.tag}</span>` : ''}
         </div>
-        <h1 class="hero-title">${topic.title}</h1>
-        <p class="hero-summary">${topic.summary}</p>
+        <h1>${topic.title}</h1>
+        <p>${topic.summary}</p>
       </div>
-      ${diagramsHtml}
+      ${mediaHtml}
       ${sectionsHtml}
       ${calloutHtml}
-      <div class="nav-footer">
-        ${prev ? `<button class="nav-btn" id="prevTopicBtn"><small>← Önceki Konu</small><span>${prev.subjectName}: ${prev.title}</span></button>` : '<div></div>'}
-        ${next ? `<button class="nav-btn next" id="nextTopicBtn"><small>Sonraki Konu →</small><span>${next.subjectName}: ${next.title}</span></button>` : '<div></div>'}
+      <div class="pager">
+        ${prev ? `<button class="pager-btn" id="prevBtn"><small>← Önceki Konu</small><span>${prev.title}</span></button>` : '<div></div>'}
+        ${next ? `<button class="pager-btn next" id="nextBtn"><small>Sonraki Konu →</small><span>${next.title}</span></button>` : '<div></div>'}
       </div>
     `;
 
-    articleRoot.querySelectorAll('[data-zoom]').forEach(el => {
-      el.onclick = () => openLightbox(el.dataset.zoom);
-    });
-    const prevBtn = document.getElementById('prevTopicBtn');
-    const nextBtn = document.getElementById('nextTopicBtn');
-    if (prevBtn && prev) prevBtn.onclick = () => jumpToTopic(prev);
-    if (nextBtn && next) nextBtn.onclick = () => jumpToTopic(next);
-  }
-
-  function jumpToTopic(t) {
-    state.mode = t.exam;
-    state.subjectId = t.subjectId;
-    state.topicId = t.id;
-    saveState();
-    renderAll();
-    readerScroll.scrollTop = 0;
+    bindZooms();
+    const pb = document.getElementById('prevBtn');
+    const nb = document.getElementById('nextBtn');
+    if (pb && prev) pb.onclick = () => { state.topicId = prev.id; saveState(); renderAll(); readerScroll.scrollTop = 0; };
+    if (nb && next) nb.onclick = () => { state.topicId = next.id; saveState(); renderAll(); readerScroll.scrollTop = 0; };
   }
 
   function renderAll() {
-    applyThemeAndFont();
+    applyFont();
     updateProgress();
     renderSidebar();
     renderArticle();
   }
 
-  function closeMobileDrawer() {
+  function closeDrawer() {
     sidebar.classList.remove('mobile-open');
     backdrop.classList.remove('show');
   }
 
-  // Event Listeners
-  document.querySelectorAll('.mode-tab').forEach(btn => {
+  // Bind controls
+  document.querySelectorAll('.exam-btn').forEach(btn => {
     btn.onclick = () => {
-      state.mode = btn.dataset.mode;
+      state.exam = btn.dataset.exam;
+      state.view = 'TOPIC';
       searchInput.value = '';
-      if (state.mode === 'TYT' || state.mode === 'AYT') {
-        const firstSubj = DATA.find(s => s.exam === state.mode);
-        if (firstSubj) {
-          state.subjectId = firstSubj.id;
-          state.topicId = firstSubj.topics[0]?.id || state.topicId;
-        }
+      const firstSubj = DATA.find(s => s.exam === state.exam);
+      if (firstSubj) {
+        state.openSubject = firstSubj.id;
+        state.topicId = firstSubj.topics[0]?.id || state.topicId;
       }
       saveState();
       renderAll();
@@ -709,9 +800,22 @@
     };
   });
 
+  atlasModeBtn.onclick = () => {
+    state.view = state.view === 'ATLAS' ? 'TOPIC' : 'ATLAS';
+    saveState();
+    closeDrawer();
+    renderAll();
+    readerScroll.scrollTop = 0;
+  };
+  favModeBtn.onclick = () => {
+    state.view = state.view === 'FAV' ? 'TOPIC' : 'FAV';
+    saveState();
+    renderSidebar();
+  };
+
   searchInput.addEventListener('input', () => renderSidebar());
 
-  document.getElementById('toggleSidebarBtn').onclick = () => {
+  document.getElementById('menuBtn').onclick = () => {
     if (window.innerWidth <= 820) {
       sidebar.classList.toggle('mobile-open');
       backdrop.classList.toggle('show');
@@ -719,52 +823,27 @@
       sidebar.classList.toggle('collapsed');
     }
   };
-  backdrop.onclick = closeMobileDrawer;
+  backdrop.onclick = closeDrawer;
 
-  doneBtn.onclick = () => {
-    state.done[state.topicId] = !state.done[state.topicId];
-    saveState();
-    renderAll();
-  };
-  favBtn.onclick = () => {
-    state.fav[state.topicId] = !state.fav[state.topicId];
-    saveState();
-    renderAll();
-  };
-  document.getElementById('fontMinusBtn').onclick = () => {
-    state.fontSize = Math.max(13, state.fontSize - 1);
-    saveState(); applyThemeAndFont();
-  };
-  document.getElementById('fontPlusBtn').onclick = () => {
-    state.fontSize = Math.min(22, state.fontSize + 1);
-    saveState(); applyThemeAndFont();
-  };
-  themeBtn.onclick = () => {
-    const order = ['dark', 'sepia', 'light'];
-    state.theme = order[(order.indexOf(state.theme) + 1) % order.length];
-    saveState(); applyThemeAndFont();
-  };
+  doneBtn.onclick = () => { state.done[state.topicId] = !state.done[state.topicId]; saveState(); renderAll(); };
+  favBtn.onclick = () => { state.fav[state.topicId] = !state.fav[state.topicId]; saveState(); renderAll(); };
+  document.getElementById('fontMinusBtn').onclick = () => { state.fontSize = Math.max(13, state.fontSize - 1); saveState(); applyFont(); };
+  document.getElementById('fontPlusBtn').onclick = () => { state.fontSize = Math.min(22, state.fontSize + 1); saveState(); applyFont(); };
 
-  // Lightbox Zoom
-  function setLbScale(val) {
-    lbScale = Math.max(80, Math.min(260, val));
-    lbInner.style.width = lbScale + '%';
-    lbZoomReset.textContent = lbScale + '%';
+  function setScale(v) {
+    lbScale = Math.max(80, Math.min(300, v));
+    lbPlate.style.width = lbScale + '%';
+    lbReset.textContent = lbScale + '%';
   }
-  document.getElementById('lbZoomIn').onclick = () => setLbScale(lbScale + 30);
-  document.getElementById('lbZoomOut').onclick = () => setLbScale(lbScale - 30);
-  lbZoomReset.onclick = () => setLbScale(100);
+  document.getElementById('lbIn').onclick = () => setScale(lbScale + 35);
+  document.getElementById('lbOut').onclick = () => setScale(lbScale - 35);
+  lbReset.onclick = () => setScale(100);
   document.getElementById('lbClose').onclick = () => lightbox.classList.remove('open');
 
   window.__handleAndroidBack = function() {
-    if (lightbox.classList.contains('open')) {
-      lightbox.classList.remove('open');
-      return true;
-    }
-    if (sidebar.classList.contains('mobile-open')) {
-      closeMobileDrawer();
-      return true;
-    }
+    if (lightbox.classList.contains('open')) { lightbox.classList.remove('open'); return true; }
+    if (sidebar.classList.contains('mobile-open')) { closeDrawer(); return true; }
+    if (state.view === 'ATLAS') { state.view = 'TOPIC'; saveState(); renderAll(); return true; }
     return false;
   };
 

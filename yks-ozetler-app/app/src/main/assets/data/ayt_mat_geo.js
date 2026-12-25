@@ -5,6 +5,7 @@ window.YKS_DATA.push(
   {
     id: "ayt-matematik",
     exam: "AYT",
+    category: "Matematik & Geometri",
     name: "Matematik",
     icon: "∫",
     color: "#8b5cf6",
@@ -124,6 +125,7 @@ window.YKS_DATA.push(
   {
     id: "ayt-geometri",
     exam: "AYT",
+    category: "Matematik & Geometri",
     name: "Geometri",
     icon: "🧭",
     color: "#06b6d4",
@@ -132,7 +134,6 @@ window.YKS_DATA.push(
         id: "ayt-geo-1",
         title: "Analitik Geometri, Çemberin Analitiği ve Dönüşümler",
         tag: "Görselli · AYT Banko",
-        diagrams: ["geo_triangles_circles"],
         summary: "Nokta-doğru analitiği, eğim, noktanın doğruya uzaklığı, çember denklemi (standart ve genel) ile öteleme-simetri-döndürme.",
         sections: [
           {

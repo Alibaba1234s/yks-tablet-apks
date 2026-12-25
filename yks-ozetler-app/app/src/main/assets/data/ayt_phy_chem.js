@@ -5,6 +5,7 @@ window.YKS_DATA.push(
   {
     id: "ayt-fizik",
     exam: "AYT",
+    category: "Fen Bilimleri",
     name: "Fizik",
     icon: "⚛️",
     color: "#3b82f6",
@@ -13,7 +14,7 @@ window.YKS_DATA.push(
         id: "ayt-fiz-1",
         title: "Vektörler, Bağıl Hareket, Newton, Atışlar ve İtme-Momentum",
         tag: "Görselli · 11. Sınıf",
-        diagrams: ["phy_mechanics"],
+        diagrams: ["phy_projectile"],
         summary: "Bağıl hız (V_gözlenen − V_gözlemci), nehir problemleri, eylemsizlik & asansör, serbest düşme/atışlar ve esnek/esnek olmayan çarpışmalarda momentum korunumu.",
         sections: [
           {
@@ -46,7 +47,6 @@ window.YKS_DATA.push(
         id: "ayt-fiz-3",
         title: "Elektrik Alan, Potansiyel, Sığaç, Manyetizma ve AC/Transformatör",
         tag: "Görselli · 11. Sınıf · Banko",
-        diagrams: ["phy_em"],
         summary: "Coulomb yasası, paralel levhalar (q·V = ΔEk), sığaç (C=εA/d), manyetik alan/kuvvet, Faraday-Lenz indüksiyonu, alternatif akım (XL, XC, rezonans) ve transformatör.",
         sections: [
           {
@@ -108,6 +108,7 @@ window.YKS_DATA.push(
   {
     id: "ayt-kimya",
     exam: "AYT",
+    category: "Fen Bilimleri",
     name: "Kimya",
     icon: "🧪",
     color: "#f59e0b",
@@ -116,7 +117,7 @@ window.YKS_DATA.push(
         id: "ayt-kim-1",
         title: "Modern Atom Teorisi (Kuantum Sayıları & Periyodik Özellikler)",
         tag: "11. Sınıf · Kesin Soru",
-        diagrams: ["chem_atom_periodic"],
+        diagrams: ["chem_periodic"],
         summary: "Kuantum sayıları (n, l, ml, ms), Aufbau-Pauli-Hund kuralları, küresel simetri (Cr 24, Cu 29 istisnaları) ve yükseltgenme basamakları.",
         sections: [
           {
@@ -165,7 +166,7 @@ window.YKS_DATA.push(
         id: "ayt-kim-4",
         title: "Kimya ve Elektrik (Galvanik Pil, Nernst, Elektroliz)",
         tag: "Görselli · 12. Sınıf · Banko",
-        diagrams: ["chem_electro"],
+        diagrams: ["chem_galvanic"],
         summary: "Redoks denkleştirme, aktiflik sırası, standart pil potansiyeli, derişim pili, Nernst eşitliği ve Faraday elektroliz yasaları.",
         sections: [
           {

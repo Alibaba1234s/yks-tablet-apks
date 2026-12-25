@@ -5,6 +5,7 @@ window.YKS_DATA.push(
   {
     id: "ayt-edebiyat",
     exam: "AYT",
+    category: "Edebiyat & Sosyal",
     name: "Edebiyat",
     icon: "🪶",
     color: "#ec4899",
@@ -66,6 +67,7 @@ window.YKS_DATA.push(
   {
     id: "ayt-tarih",
     exam: "AYT",
+    category: "Edebiyat & Sosyal",
     name: "Tarih 1-2",
     icon: "📜",
     color: "#d97706",
@@ -110,6 +112,7 @@ window.YKS_DATA.push(
   {
     id: "ayt-cografya",
     exam: "AYT",
+    category: "Edebiyat & Sosyal",
     name: "Coğrafya 1-2",
     icon: "🗺️",
     color: "#14b8a6",
@@ -138,6 +141,7 @@ window.YKS_DATA.push(
   {
     id: "ayt-felsefe-grubu",
     exam: "AYT",
+    category: "Edebiyat & Sosyal",
     name: "Felsefe Grubu",
     icon: "⚖️",
     color: "#a855f7",

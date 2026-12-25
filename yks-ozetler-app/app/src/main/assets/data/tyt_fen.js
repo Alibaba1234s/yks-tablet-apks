@@ -5,6 +5,7 @@ window.YKS_DATA.push(
   {
     id: "tyt-biyoloji",
     exam: "TYT",
+    category: "Fen Bilimleri",
     name: "Biyoloji",
     icon: "🧬",
     color: "#10b981",
@@ -54,7 +55,7 @@ window.YKS_DATA.push(
         id: "tyt-bio-2",
         title: "Hücre, Organeller ve Zardan Madde Geçişleri",
         tag: "Görselli · Banko Soru",
-        diagrams: ["bio_cell", "bio_membrane"],
+        diagrams: ["bio_animal_cell", "bio_plant_cell", "bio_membrane"],
         summary: "Ökaryot hücre organellerinin görevleri, zar sayıları, akıcı mozaik hücre zarı ve pasif/aktif taşıma ile ozmotik basınç–turgor ilişkisi.",
         sections: [
           {
@@ -119,7 +120,7 @@ window.YKS_DATA.push(
         id: "tyt-bio-4",
         title: "Hücre Bölünmeleri (Mitoz, Mayoz) ve Üreme",
         tag: "Görselli · 10. Sınıf",
-        diagrams: ["bio_mitosis_meiosis"],
+        diagrams: ["bio_mitosis", "bio_meiosis"],
         summary: "Hücre döngüsü kontrol noktaları, mitoz/mayoz evreleri, eşeysiz üreme çeşitleri ve mayozda genetik çeşitlilik kaynakları.",
         sections: [
           {
@@ -195,6 +196,7 @@ window.YKS_DATA.push(
   {
     id: "tyt-fizik",
     exam: "TYT",
+    category: "Fen Bilimleri",
     name: "Fizik",
     icon: "⚡",
     color: "#3b82f6",
@@ -220,7 +222,7 @@ window.YKS_DATA.push(
         id: "tyt-fiz-2",
         title: "Hareket, Newton Yasaları ve İş-Güç-Enerji",
         tag: "Görselli · Banko",
-        diagrams: ["phy_mechanics"],
+        diagrams: ["phy_projectile"],
         summary: "Konum-zaman ve hız-zaman grafikleri, Newton'un 3 hareket yasası, sürtünme kuvveti, kinetik/potansiyel enerji ve mekanik enerji korunumu.",
         sections: [
           {
@@ -269,7 +271,7 @@ window.YKS_DATA.push(
         id: "tyt-fiz-4",
         title: "Elektrik, Manyetizma, Dalgalar ve Optik",
         tag: "Görselli · Banko",
-        diagrams: ["phy_em", "phy_optics_waves"],
+        diagrams: ["phy_lens"],
         summary: "Ohm yasası, lamba parlaklığı, mıknatıslar, yay-su-ses-deprem dalgaları, gölge, düzlem/küresel aynalar, kırılma ve mercekler.",
         sections: [
           {
@@ -296,6 +298,7 @@ window.YKS_DATA.push(
   {
     id: "tyt-kimya",
     exam: "TYT",
+    category: "Fen Bilimleri",
     name: "Kimya",
     icon: "⚗️",
     color: "#f59e0b",
@@ -304,7 +307,7 @@ window.YKS_DATA.push(
         id: "tyt-kim-1",
         title: "Kimya Bilimi, Atom ve Periyodik Sistem",
         tag: "Görselli · Banko",
-        diagrams: ["chem_atom_periodic"],
+        diagrams: ["chem_periodic"],
         summary: "Simyadan kimyaya, laboratuvar güvenlik işaretleri, atom modelleri (Dalton→Bohr), izotop/izoton/izobar/izoelektronik ve periyodik özellik değişimleri.",
         sections: [
           {
