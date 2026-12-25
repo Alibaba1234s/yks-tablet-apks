@@ -1,0 +1,9 @@
+# Build artifacts & local signing keystore (never commit keystore)
+keystore/
+releases/
+**/build/
+**/.gradle/
+**/local.properties
+*.jks
+*.keystore
+.DS_Store
