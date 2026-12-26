@@ -11,37 +11,32 @@ window.YKS_DATA.push({
     {
       id: "ayt-bio-1",
       title: "Sinir Sistemi Anatomisi, İmpuls İletimi ve Beyin",
-      tag: "Görselli · 11. Sınıf · Banko",
+      tag: "Görselli · 3 Atlas · 11. Sınıf",
       diagrams: ["bio_neuron", "bio_synapse", "bio_brain"],
       summary: "Nöron ve glia hücreleri, aksiyon potansiyeli (Na⁺/K⁺), kimyasal sinaps, seçici direnç, beynin anatomik bölümleri, omurilik refleks yayı ve çevresel sinir sistemi.",
       sections: [
         {
-          heading: "Nöron Çeşitleri & Destek Hücreleri (Glia)",
+          heading: "1. Nöron Çeşitleri, Glia Hücreleri ve Aksiyon Potansiyeli",
           bullets: [
-            "<strong>Görevine Göre 3 Nöron:</strong> <strong>Duyu nöronu</strong> (reseptör → MSS; zarar görürse uyarı hissedilmez ama el oynatılabilir — lokal anestezi!), <strong>Ara nöron</strong> (MSS'de değerlendirme; zarar görürse felç), <strong>Motor nöron</strong> (MSS → kas/bez efektörü; zarar görürse hissedilir ama tepki verilemez — botoks!).",
-            "<strong>Glia (Nöroglia) Hücreleri:</strong> <strong>Schwann</strong> (ÇSS'de miyelin üretir), <strong>Oligodendrosit</strong> (MSS'de miyelin üretir), <strong>Astrosit</strong> (kan-beyin bariyeri + besleme), <strong>Mikroglia</strong> (fagositoz / savunma), <strong>Ependim</strong> (BOS üretimi). Olgun nöronlarda sentrozom yoktur, bölünmezler!"
+            "<strong>Görevine Göre 3 Nöron:</strong> <strong>Duyu nöronu</strong> (reseptör → MSS; zarar görürse uyarı hissedilmez ama el oynatılabilir — lokal anestezi!) · <strong>Ara nöron</strong> (MSS'de değerlendirme; zarar görürse felç!) · <strong>Motor nöron</strong> (MSS → kas/bez efektörü; zarar görürse hissedilir ama tepki verilemez — botoks!).",
+            "<strong>Glia (Nöroglia) Hücreleri:</strong> <strong>Schwann</strong> (ÇSS'de miyelin), <strong>Oligodendrosit</strong> (MSS'de miyelin), <strong>Astrosit</strong> (kan-beyin bariyeri + besleme), <strong>Mikroglia</strong> (fagositoz / savunma), <strong>Ependim</strong> (BOS üretimi). Olgun nöronlarda sentrozom yoktur, bölünmezler!",
+            "<strong>Polarizasyon → Depolarizasyon → Repolarizasyon:</strong> Dinlenmede dış (+), iç (−) [Na⁺/K⁺ pompası — ATP harcar!]. Uyarı gelince <strong>Na⁺ kanalları açılır</strong>, Na⁺ içeri difüzyonla girer → <strong>Depolarizasyon</strong> (iç +, dış −). Ardından Na⁺ kapanır, <strong>K⁺ kanalları açılır</strong>, K⁺ dışarı çıkar → <strong>Repolarizasyon</strong>. İmpuls iletimi sırasında ATP, O₂ ve glikoz harcanır; CO₂ ve ısı artar!"
           ]
         },
         {
-          heading: "İmpuls İletimi — Anatomik & Fizyolojik Kurallar",
+          heading: "2. İmpuls Kuralları, Beyin Bölümleri ve Omurilik",
           bullets: [
-            "<strong>Ya Hep Ya Hiç Prensibi:</strong> Tek bir nöron eşik değer altındaki uyarılara hiç tepki vermez; eşik değer ve üstüne daima <strong>aynı şiddet ve hızda</strong> impuls oluşturur. (Uyarı şiddeti artarsa tek nöronda impuls hızı ve genliği DEĞİŞMEZ — sadece <strong>impuls frekansı / sayısı</strong> ve uyarılan nöron sayısı artar!)",
-            "<strong>İmpuls Hızını Artıranlar:</strong> 1) Miyelin kılıf (atlamalı iletim ~120 m/s vs miyelinsiz ~12 m/s), 2) Akson çapının geniş olması (iç direnç düşer), 3) Ranvier boğum sayısının az olması.",
-            "<strong>Meninges (Beyin Zarları — Dıştan İçe):</strong> <strong>Sert Zar</strong> (kafatasına yapışık, mekanik koruma) → <strong>Örümceksi Zar</strong> → <strong>İnce Zar</strong> (kan damarlarınca zengin, beyni besler). Örümceksi ile İnce zar arasında <strong>BOS (Beyin-Omurilik Sıvısı)</strong> bulunur."
-          ]
-        },
-        {
-          heading: "Omurilik Refleks Yayı (El İğneye Batınca Sıralama)",
-          bullets: [
-            "<strong>Reseptör → Duyu Nöronu (Arka / Dorsal Kök) → Ara Nöron (Boz Madde) → Motor Nöron (Ön / Ventral Kök) → Efektör Kas.</strong>",
-            "Diz kapağı refleksinde ara nöron YOKTUR (sadece duyu + motor — 2 nöronlu!). Beyin ve beyincikte <strong>dışta BOZ, içte AK madde</strong>; omurilik ve omurilik soğanında <strong>dışta AK, içte BOZ madde</strong> bulunur!"
+            "<strong>Ya Hep Ya Hiç Prensibi:</strong> Tek nöron eşik değer altındaki uyarılara hiç tepki vermez; eşik değer ve üstüne daima <strong>aynı şiddet ve hızda</strong> impuls oluşturur. (Uyarı şiddeti artarsa hız/genlik DEĞİŞMEZ — yalnız <strong>impuls frekansı / sayısı</strong> ve uyarılan nöron sayısı artar!)",
+            "<strong>İmpuls Hızını Artıranlar:</strong> 1) Miyelin kılıf (atlamalı iletim ~120 m/s vs miyelinsiz ~12 m/s), 2) Akson çapının geniş olması, 3) Ranvier boğum sayısının az olması.",
+            "<strong>Merkezi Sinir Sistemi Merkezleri:</strong> <strong>Uç Beyin</strong> (istemli hareket, hafıza, öğrenme, 5 duyu) · <strong>Talamus</strong> (koku hariç tüm duyuların dağıtım merkezi, uykuda pasif!) · <strong>Hipotalamus</strong> (homeostazi: ısı, açlık, susuzluk, biyolojik saat, hipofiz kontrolü!) · <strong>Orta Beyin</strong> (göz bebeği ve işitme refleksi, kas tonusu!) · <strong>Beyincik</strong> (denge ve kas koordinasyonu) · <strong>Omurilik Soğanı</strong> (hayat düğümü: solunum, dolaşım, yutma, hapşırma, öksürme!).",
+            "<strong>Omurilik Refleks Yayı:</strong> <strong>Reseptör → Duyu Nöronu (Arka / Dorsal Kök) → Ara Nöron (Boz Madde) → Motor Nöron (Ön / Ventral Kök) → Efektör Kas.</strong> Diz kapağı refleksinde ara nöron YOKTUR! Beyin-beyincikte <strong>dışta BOZ, içte AK</strong>; omurilik ve omurilik soğanında <strong>dışta AK, içte BOZ</strong> madde bulunur!"
           ]
         }
       ],
       callout: {
         type: "warn",
         title: "ÖSYM'nin Sevdiği İnce Detay",
-        text: "Sıcak bir cisme dokunulduğunda el ÖNCE omurilik refleksiyle çekilir, sıcaklık ve acı SONRA beyin kabuğunda (uç beyinde) algılanır! Sağ elden gelen sinirler omurilikte çapraz yapıp sol beyin yarım küresine gider."
+        text: "Sıcak bir cisme dokunulduğunda el ÖNCE omurilik refleksiyle çekilir, sıcaklık ve acı SONRA beyin kabuğunda (uç beyinde) algılanır! Sinapslarda impuls iletimi kimyasal (nörotransmitter difüzyonu) olduğu için aksondaki elektrokimyasal iletimden DAHA YAVAŞTIR."
       }
     },
     {
@@ -49,44 +44,51 @@ window.YKS_DATA.push({
       title: "Endokrin Sistem (Hormonlar ve Geri Bildirim)",
       tag: "Görselli · 11. Sınıf · Kesin Soru",
       diagrams: ["bio_endocrine"],
-      summary: "Hormonların etki mekanizması, hipofiz ön/arka lob hormonları, tiroid-paratiroid, böbrek üstü bezleri, pankreas ve eşeysel bezlerin eksiklik/fazlalık hastalıkları.",
+      summary: "Hormonların etki mekanizması, negatif geri bildirim, hipofiz ön/arka lob hormonları, tiroid-paratiroid, böbrek üstü bezleri, pankreas ve eşeysel bez hastalıkları.",
       sections: [
         {
-          heading: "Tüm Endokrin Bezler & Hastalıklar Tablosu",
+          heading: "Tüm Endokrin Bezler, Görevler ve Hastalıklar Tablosu",
           table: {
             headers: ["Bez", "Hormon", "Hedef & Görev", "Bozukluk (Eksik / Fazla)"],
             rows: [
               ["Hipofiz (Ön)", "STH (Büyüme)", "Kemik ve kaslarda protein sentezi, mitoz artışı", "Çocukta az: Cücelik · Çok: Devlik · Yetişkinde çok: Akromegali"],
-              ["Hipofiz (Ön)", "TSH / ACTH / FSH / LH / LTH", "Tiroidi, adrenal kabuğu, yumurtalık/testisi uyarır; LTH (Prolaktin) süt bezlerini ve annelik içgüdüsünü geliştirir", "Hedef bezlerin salgı düzenini belirler"],
-              ["Hipofiz (Arka — Depo!)", "ADH (Vazopressin) & Oksitosin", "ADH: Nefrondan su geri emilimi · Oksitosin: Rahim kasılması + süt salınımı", "ADH eksikliği: Şekersiz Şeker Hastalığı (çok sulu idrar, kan şekeri normal!)"],
-              ["Tiroid", "Tiroksin (İyotlu) & Kalsitonin", "Tiroksin: Tüm vücut hücrelerinde O₂'li solunum/metabolizma · Kalsitonin: Kandan kemiğe Ca²⁺", "İyot eksik: Basit guatr · Çocukta az: Kretenizm · Çok: Graves (İç guatr)"],
-              ["Paratiroid", "Parathormon (PTH)", "Kemikten kana Ca²⁺ geçirir, böbrekte Ca²⁺ emilimini ve D vit. aktivasyonunu artırır", "Eksik: Tetani (ağrılı kas kasılması) · Fazla: Böbrek taşı & kemik erimesi"],
-              ["Pankreas", "İnsülin (β) & Glukagon (α)", "İnsülin kan şekerini düşürür (hücreye glikoz girişi); Glukagon artırır (karaciğerde glikojen yıkımı)", "Tip-1 Diyabet (otoimmün insülin yok) · Tip-2 Diyabet (reseptör direnci)"],
-              ["Böbrek Üstü", "Kortizol, Aldosteron (Kabuk) · Adrenalin (Öz)", "Kortizol: Stres, kan şekeri ↑ · Aldosteron: Na⁺/Cl⁻ tutar, K⁺ atar · Adrenalin: Sempatik etki", "Aldosteron eksikliği: Addison (Tunç) Hastalığı"]
+              ["Hipofiz (Ön)", "TSH / ACTH / FSH / LH / LTH", "Tiroidi, adrenal kabuğu, gonadları uyarır; LTH (Prolaktin) süt bezleri & annelik içgüdüsü", "Negatif geri bildirimle kan hormon düzeyini dengeler"],
+              ["Hipofiz (Arka — Depo!)", "ADH (Vazopressin) & Oksitosin", "Hipotalamusta üretilip burada depolanır! ADH: su geri emilimi · Oksitosin: doğum kasılması + süt akışı", "ADH eksikliği: <strong>Şekersiz Şeker Hastalığı</strong> (çok sulu idrar, kan şekeri normal!)"],
+              ["Tiroid", "Tiroksin (İyotlu) & Kalsitonin", "Tiroksin: Tüm hücrelerde O₂'li solunum/metabolizma · Kalsitonin: <strong>Kandan kemiğe Ca²⁺</strong>", "İyot eksik: Basit guatr · Çocukta az: Kretenizm · Çok: Graves (İç guatr)"],
+              ["Paratiroid", "Parathormon (PTH)", "<strong>Kemikten kana Ca²⁺</strong> geçirir, böbrek Ca²⁺ emilimini & D vit. aktivasyonunu artırır (Kalsitoninle antagonist!)", "Eksik: Tetani (ağrılı kas kasılması) · Fazla: Böbrek taşı & kemik erimesi"],
+              ["Pankreas (Karma Bez)", "İnsülin (β) & Glukagon (α)", "İnsülin kan şekerini düşürür (hücreye glikoz girişi); Glukagon artırır (karaciğerde glikojen yıkımı)", "Tip-1 Diyabet (otoimmün insülin yok) · Tip-2 (reseptör direnci)"],
+              ["Böbrek Üstü", "Kortizol, Aldosteron (Kabuk) · Adrenalin (Öz)", "Kortizol: protein/yağdan glikoz, stres · Aldosteron: Na⁺/Cl⁻ tutar, K⁺ atar · Adrenalin: sempatik etki", "Aldosteron eksikliği: Addison (Tunç) Hastalığı"]
             ]
           }
         }
       ],
       callout: {
         type: "tip",
-        title: "Hormonların Taşınma Kuralı",
-        text: "Hormonlar kanla tüm vücuda taşınır ama SADECE kendilerine özgü reseptörü olan hedef organ hücrelerini etkiler. Protein yapılı hormonların reseptörü hücre ZARINDA; steroit yapılıların reseptörü hücre İÇİNDE bulunur."
+        title: "Hormon Taşınma & Reseptör Kuralı",
+        text: "Hormonlar kanla tüm vücuda dağılır ama SADECE özgül reseptörü olan hedef hücreleri etkiler. Protein yapılı hormonların reseptörü hücre ZARINDA; steroit yapılıların (kortizol, östrojen, testosteron) reseptörü hücre İÇİNDE bulunur!"
       }
     },
     {
       id: "ayt-bio-3",
       title: "Duyu Organları Anatomisi (Göz, Kulak, Burun, Dil, Deri)",
-      tag: "Görselli · 11. Sınıf",
+      tag: "Görselli · 3 Atlas · 11. Sınıf",
       diagrams: ["bio_eye", "bio_eye_3d", "bio_ear"],
-      summary: "Beş duyu organındaki reseptör tipleri, göz tabakaları ve göz uyumu, kulakta işitme-denge mekanizması, koku adaptasyonu ve deri katmanları.",
+      summary: "Reseptör tipleri, göz tabakaları, göz uyumu ve göz kusurları (miyop, hipermetrop, astigmat, presbitlik), kulakta işitme-denge yolu, koku adaptasyonu ve deri katmanları.",
       sections: [
         {
-          heading: "Reseptör Tipleri & Göz Uyumu",
+          heading: "1. Göz Anatomisi, Göz Uyumu ve Göz Kusurları",
           bullets: [
-            "<strong>Reseptörler:</strong> Fotoreseptör (Göz: <em>Çubuk</em> = siyah-beyaz/loş ışık, <em>Koni</em> = renkli/aydınlık), Mekanoreseptör (Kulak & Deri), Kemoreseptör (Burun & Dil — mukus/tükürükte çözünme şart!), Termoreseptör (Deri).",
-            "<strong>Yakına Bakarken Göz Uyumu:</strong> Kirpiksi kaslar kasılır → Mercek bağları gevşer → <strong>Mercek şişkinleşir (kırıcılığı ARTAR)</strong> → Göz bebeği küçülür. (Uzağa bakarken tam tersi!)",
-            "<strong>Koku Adaptasyonu:</strong> Aynı kokuya uzun süre maruz kalınca koku reseptörleri çabuk yorulur; ancak farklı bir koku anında algılanır. Koku impulsları <strong>talamusa uğramadan</strong> doğrudan uç beyne gider!",
-            "<strong>Deri (Epidermis + Dermis):</strong> Üst deride (epidermis) kan damarı ve sinir YOKTUR (en üstte ölü keratinli korun tabakası, altta renk veren melaninli Malpighi tabakası). Kan damarları, ter/yağ bezleri, kıl kökleri ve dokunma cisimcikleri (Meissner, Pacini) <strong>alt deride (dermis)</strong> yer alır."
+            "<strong>Reseptörler & Işık Yolu:</strong> Gözde <em>Çubuk</em> (siyah-beyaz/loş ışık, sarı benek çevresi — önce şekil görülür!) ve <em>Koni</em> (renkli/aydınlık, sarı benek merkezi!). Işık yolu: <strong>Kornea (1. kırılma) → Ön oda → Göz bebeği → Mercek (2. kırılma) → Camsı cisim → Retina (Sarı benek — ters görüntü!) → Optik sinir → Uç beyin (düz!)</strong>.",
+            "<strong>Yakına Bakarken Göz Uyumu:</strong> Kirpiksi kaslar kasılır → Mercek bağları gevşer → <strong>Mercek şişkinleşir (kırıcılığı ARTAR)</strong> → Göz bebeği küçülür! (Uzağa bakarken tam tersi!)",
+            "<strong>Göz Kusurları (Banko!):</strong> <strong>Miyop:</strong> Göz küresi önden arkaya uzun → görüntü retina <strong>önüne</strong> düşer → uzağı net göremez → <strong>Kalın kenarlı mercek!</strong> · <strong>Hipermetrop:</strong> Göz kısa → görüntü retina <strong>arkasına</strong> düşer → yakını net göremez → <strong>İnce kenarlı mercek!</strong> · <strong>Astigmat:</strong> Kornea/mercek kavis bozukluğu → bulanık → <strong>Silindirik mercek</strong> · <strong>Presbitlik:</strong> Yaşla mercek esnekliği azalır → ince kenarlı mercek!"
+          ]
+        },
+        {
+          heading: "2. Kulak (İşitme & Denge), Burun, Dil ve Deri",
+          bullets: [
+            "<strong>İşitme Yolu:</strong> Kulak kepçesi → Kulak yolu → Kulak zarı → <strong>Çekiç–Örs–Üzengi</strong> (titreşimi kuvvetlendirir!) → Oval pencere → Vestibular kanal → Timpanik kanal → Kohlear kanaldaki <strong>Corti Organı</strong> (mekanoreseptör!) → İşitme siniri → Talamus → Şakak lobu!",
+            "<strong>Denge Merkezi (İç Kulak):</strong> <strong>Yarım daire kanalları</strong> (dönme/dinamik denge — endolenf sıvısı) · <strong>Tulumcuk & Kesecik</strong> (yer çekimi/doğrusal statik denge — CaCO₃'lı <em>otolit taşları</em>!). <strong>Östaki borusu</strong> orta kulak ile yutağı bağlayıp basıncı dengeler (işitme organı DEĞİL!).",
+            "<strong>Koku & Deri:</strong> Koku impulsları <strong>talamusa uğramadan</strong> doğrudan uç beyne gider; aynı kokuda çabuk yorulur (adaptasyon!). Üst deride (epidermis) <strong>kan damarı ve sinir YOKTUR</strong>; reseptörler (Meissner, Pacini), kıl kökleri ve ter/yağ bezleri <strong>alt deride (dermis)</strong> yer alır!"
           ]
         }
       ]
@@ -96,23 +98,27 @@ window.YKS_DATA.push({
       title: "Destek ve Hareket Sistemi (Kemik, Kıkırdak, Kas Sarkomeri)",
       tag: "Görselli · 11. Sınıf",
       diagrams: ["bio_muscle"],
-      summary: "Kemik dokusu anatomisi (periost, Havers-Volkmann, kırmızı/sarı ilik), eklem türleri, düz/kalp/çizgili kas farkları ve Huxley kayan iplikler hipotezi.",
+      summary: "Uzun kemik anatomisi, kemik gelişimini etkileyenler, kıkırdak & eklem çeşitleri, 3 kas tipi, Huxley kayan iplikler hipotezi ve kas enerjisi sırası.",
       sections: [
         {
-          heading: "Kemik Anatomisi & Kıkırdak Çeşitleri",
+          heading: "1. Kemik Anatomisi, Kıkırdak ve Eklemler",
           bullets: [
-            "<strong>Uzun Kemik Yapısı:</strong> Dışta <strong>Periost</strong> (kemik zarı: enine büyüme, beslenme, kırık onarımı), uçlarda <strong>Epifiz Plağı</strong> (kıkırdak — boyuna uzamayı sağlar!), baş kısımda <strong>Süngerimsi Kemik</strong> (kırmızı kemik iliği → kan hücresi üretir), gövdede <strong>Sıkı (Sert) Kemik</strong> (Havers boyuna + Volkmann enine kanalları; merkezinde sadece uzun kemikte bulunan <strong>sarı kemik iliği</strong>!).",
-            "<strong>Kıkırdak Dokusu:</strong> Kan damarı ve sinir YOKTUR (bağ dokudan difüzyonla beslenir!). 3 tip: <em>Hiyalin</em> (soluk borusu, kaburga uçları, eklem başı), <em>Elastik</em> (kulak kepçesi, östaki, epiglottis), <em>Fibröz</em> (omurlar arası diskler — basınca en dayanıklı!)."
+            "<strong>Uzun Kemik Yapısı:</strong> <strong>Periost</strong> (enine kalınlaşma, beslenme, kırık onarımı), <strong>Epifiz Plağı</strong> (kıkırdak — boyuna uzama!), uçlarda <strong>Süngerimsi Kemik</strong> (kırmızı ilik → kan hücresi üretimi!), gövdede <strong>Sıkı Kemik</strong> (Havers boyuna + Volkmann enine kanalları + yalnızca uzun kemikte bulunan <strong>sarı kemik iliği</strong>!).",
+            "<strong>Kıkırdak Dokusu:</strong> Kan damarı ve sinir YOKTUR (difüzyonla beslenir!). <em>Hiyalin</em> (embriyo iskeleti, soluk borusu, kaburga uçları, eklem başı), <em>Elastik</em> (kulak kepçesi, östaki, epiglottis), <em>Fibröz</em> (omurlar arası diskler — basınca en dayanıklı!)."
           ]
         },
         {
-          heading: "3 Kas Tipi Karşılaştırma",
+          heading: "2. Huxley Kayan İplikler Hipotezi & Kas Enerji Sırası (Banko!)",
+          bullets: [
+            "<strong>Kasılma Sırasında Değişenler:</strong> Z çizgileri birbirine yaklaşır → <strong>Sarkomer kısalır</strong>, <strong>I bandı daralır</strong>, <strong>H bandı daralır/kaybolur</strong>! <strong>DEĞİŞMEYENLER:</strong> <strong>A bandı boyu</strong>, <strong>aktin ve miyozin boyları</strong> ve <strong>kasın hacmi/kütlesi ASLA DEĞİŞMEZ!</strong> (Ca²⁺ sarkoplazmik retikulumdan sitoplazmaya çıkar; hem kasılma hem gevşemede <strong>ATP harcanır!</strong>)",
+            "<strong>Kasın Enerji Kullanım Sırası:</strong> 1) Hazır <strong>ATP</strong> → 2) <strong>Kreatin Fosfat + ADP → Kreatin + ATP</strong> → 3) Glikoz (O₂'li solunum) → 4) Yetersiz O₂'de <strong>Laktik Asit Fermantasyonu</strong> → 5) Kas glikojeni → 6) Yağ & Protein!"
+          ],
           table: {
             headers: ["Özellik", "Çizgili (İskelet) Kası", "Düz Kas", "Kalp Kası"],
             rows: [
               ["Hücre & Çekirdek", "Uzun silindirik, ÇOK çekirdekli (kenarda)", "Mekik şeklinde, TEK çekirdekli (ortada)", "Dallanmış silindirik, 1-2 çekirdekli (ortada)"],
-              ["Bantlaşma & Kontrol", "Enine bantlaşma VAR · İstemli (Somatik)", "Bantlaşma YOK · İstemsiz (Otonom)", "Bantlaşma VAR · İstemsiz (Otonom, kendi ritmi)"],
-              ["Çalışma & Yorulma", "Hızlı kasılır, çabuk yorulur (Laktik asit yapabilir!)", "Yavaş, düzenli, yorulmaz", "Hızlı, ritmik, ömür boyu yorulmaz (bol mitokondri!)"]
+              ["Bantlaşma & Kontrol", "Bantlaşma VAR · İstemli (Somatik)", "Bantlaşma YOK · İstemsiz (Otonom)", "Bantlaşma VAR · İstemsiz (Otonom, kendi ritmi)"],
+              ["Çalışma & Yorulma", "Hızlı kasılır, çabuk yorulur (Laktik asit ✓)", "Yavaş, düzenli, yorulmaz", "Hızlı, ritmik, ömür boyu yorulmaz (bol mitokondri!)"]
             ]
           }
         }
@@ -120,23 +126,31 @@ window.YKS_DATA.push({
     },
     {
       id: "ayt-bio-5",
-      title: "Sindirim Sistemi Anatomisi ve Enzimleri",
+      title: "Sindirim Sistemi Anatomisi, Hormonlar ve Emilim",
       tag: "Görselli · 11. Sınıf · Banko",
       diagrams: ["bio_digestion"],
-      summary: "Sindirim kanalı organları, hormonlar (Gastrin, Sekretin, Kolesistokinin), karaciğer-pankreas salgıları ve ince bağırsak villuslarından kan/lenf emilimi.",
+      summary: "Organ bazlı mekanik/kimyasal sindirim tablosu, Gastrin-Sekretin-Kolesistokinin hormonları, karaciğer görevleri ve kan vs lenf emilim yolları.",
       sections: [
         {
-          heading: "Sindirim Hormonları (Karıştırma!)",
+          heading: "1. Kimyasal Sindirim Özet Tablosu & Hormonlar",
+          table: {
+            headers: ["Besin", "Ağız (Nötr)", "Mide (Asidik pH 2)", "İnce Bağırsak (Bazik pH 8)"],
+            rows: [
+              ["Karbonhidrat", "Amilaz (Pityalin): Nişasta → Maltoz + Dekstrin", "Sindirim YOK!", "Pankreas Amilazı + Bağırsak Maltaz, Sükraz, Laktaz → <strong>Glikoz, Fruktoz, Galaktoz</strong>"],
+              ["Protein", "Sindirim YOK!", "Pepsin (HCl ile aktif): Protein → Polipeptit", "Pankreas Tripsin/Kimotripsin/Karboksipeptidaz + Bağırsak Aminopeptidaz/Dipeptidaz → <strong>Amino Asit</strong>"],
+              ["Yağ (Lipit)", "Sindirim YOK!", "Sindirim YOK!", "Safra (<strong>Mekanik! Enzim yok!</strong>) + Pankreas <strong>Lipazı</strong> → <strong>Yağ Asidi + Gliserol</strong>"]
+            ]
+          },
           bullets: [
-            "<strong>Gastrin (Mide → Kan → Mide):</strong> Mide özsuyu (HCl + pepsinojen) salgılanmasını uyarır. (Mide kendini mukus, pepsinojenin pasif salgılanması ve enterogastrin ile korur!)",
-            "<strong>Sekretin (Onikiparmak Bağırsağı):</strong> 1) Pankreastan <strong>HCO₃⁻ (bikarbonat)</strong> salgılatarak asidik kimusu nötralize eder, 2) Karaciğerde <strong>safra üretimini</strong> uyarır.",
-            "<strong>Kolesistokinin (Onikiparmak Bağırsağı):</strong> 1) Safra kesesini kasarak <strong>safrayı Koledok kanalından</strong> döker, 2) Pankreastan <strong>sindirim enzimlerini</strong> (amilaz, lipaz, tripsinojen) Wirsung kanalından döker!"
+            "<strong>Sindirim Hormonları:</strong> <strong>Gastrin</strong> (mide → mide özsuyu) · <strong>Sekretin</strong> (onikiparmak → pankreastan <strong>HCO₃⁻</strong> + karaciğerde <strong>safra üretimi</strong>!) · <strong>Kolesistokinin</strong> (onikiparmak → safra kesesini kasarak safrayı <strong>Koledok</strong> kanalından + pankreastan enzimleri <strong>Wirsung</strong> kanalından <strong>Water kabarcığına</strong> döker!)."
           ]
         },
         {
-          heading: "Karaciğerin Hayati Görevleri",
+          heading: "2. Karaciğer Görevleri ve Emilim Yolları (Kan vs Lenf!)",
           bullets: [
-            "Safra üretimi (yağların mekanik sindirimi + A,D,E,K emilimi — <strong>ENZİM İÇERMEZ!</strong>), zehirli amonyağı (NH₃) üreye çevirme (Ornitin döngüsü), glikoz↔glikojen depolama, A-D-E-K ve demir depolama, plazma proteinleri (albümin, fibrinojen, protrombin, heparin) sentezi, yaşlı alyuvarları Kupffer hücreleriyle parçalama."
+            "<strong>Kan Kılcalı Yolu (Glikoz, Amino Asit, B-C Vit., Su, Mineral):</strong> İnce bağırsak villusu → <strong>Kapı Toplardamarı</strong> → Karaciğer → Karaciğer Üstü Toplardamarı → Alt Ana Toplardamar → <strong>Sağ Kulakçık!</strong>",
+            "<strong>Lenf Yolu (Yağ Asidi, Gliserol [Şilomikron!], A-D-E-K Vit.):</strong> İnce bağırsak lenf kılcalı → Peke Sarnıcı → Göğüs Lenf Kanalı → <strong>Sol Köprücük Altı Toplardamarı</strong> → Üst Ana Toplardamar → <strong>Sağ Kulakçık!</strong> (İki yol ilk kez <strong>Sağ Kulakçıkta</strong> birleşir!)",
+            "<strong>Karaciğerin Hayati Görevleri:</strong> Safra üretimi (enzimsiz!), NH₃ → Üre (Ornitin döngüsü), glikoz↔glikojen, A-D-E-K ve Fe deposu, plazma proteinleri (albümin, fibrinojen, protrombin, heparin) sentezi, Kupffer ile yaşlı alyuvar yıkımı, katalaz ile H₂O₂ yıkımı!"
           ]
         }
       ]
@@ -144,24 +158,24 @@ window.YKS_DATA.push({
     {
       id: "ayt-bio-6",
       title: "Dolaşım Sistemi, Kalp Anatomisi, Lenf ve Bağışıklık",
-      tag: "Görselli · 11. Sınıf · Banko",
+      tag: "Görselli · 2 Atlas · 2020–2026: Her Yıl 1 Banko Soru!",
       diagrams: ["bio_heart_tr", "bio_heart_3d"],
-      summary: "Kalp tabakaları, kapakçıklar, damar türleri, Starling hipotezi (ödem sebepleri), kan hücreleri, lenf dolaşımı ve özgül/özgül olmayan bağışıklık.",
+      summary: "Kalbin çalışması (SA→AV→His→Purkinje), küçük/büyük dolaşım, damar kıyası, Starling hipotezi (ödem), lenf dolaşımı ve bağışıklığın 3 hattı (Aşı vs Serum).",
       sections: [
         {
-          heading: "Atardamar · Kılcal Damar · Toplardamar Farkları",
+          heading: "1. Kalp İletim Sistemi, Damarlar ve Starling Hipotezi",
           bullets: [
-            "<strong>Kan Basıncı Sırası:</strong> Atardamar &gt; Kılcal &gt; Toplardamar. <strong>Kan Akış Hızı:</strong> Atardamar &gt; Toplardamar &gt; Kılcal (kılcalların toplam kesit alanı en geniş olduğu için akış en yavaştır → madde alışverişine zaman tanır!).",
-            "<strong>Toplardamarda Kanı Kalbe Taşıyanlar:</strong> İskelet kaslarının sıkıştırması, tek yönlü açılan kapakçıklar (kalbin altındaki toplardamarlarda!), kulakçık gevşemesindeki emme kuvveti ve soluk alma sırasında göğüs içi negatif basınç.",
-            "<strong>Ödem (Doku Sıvısı Birikimi) Sebepleri:</strong> Kılcal kan basıncının artması (tansiyon/tuz), kan protein ozmotik basıncının düşmesi, lenf damarlarının tıkanması, histamin artışı (kılcal geçirgenlik artışı)."
+            "<strong>Kalp Atım İletim Sırası:</strong> <strong>SA Düğümü</strong> (sağ kulakçık duvarı — kulakçıklar kasılır) → <strong>AV Düğümü</strong> → <strong>His Demetleri</strong> → <strong>Purkinje Lifleri</strong> (karıncıklar alttan yukarı kasılır!). Kalp kasını besleyen damar <strong>Koroner Damarlar</strong>dır (aorttan ayrılır, kalp içindeki kandan beslenmez!).",
+            "<strong>Damar Karşılaştırması:</strong> <strong>Kan Basıncı:</strong> Atar > Kılcal > Toplar · <strong>Akış Hızı:</strong> Atar > Toplar > Kılcal (kılcalların toplam kesit alanı en geniş olduğu için akış en yavaş → madde alışverişi!) · <strong>Toplam Çap:</strong> Kılcal > Toplar > Atar!",
+            "<strong>Starling Hipotezi & Ödem:</strong> Atardamar ucunda Kan Basıncı (40 mmHg) > Ozmotik Basınç (25 mmHg) ⇒ madde dokuya geçer (süzülme). Toplardamar ucunda OB (25) > KB (15) ⇒ atıklar kana döner (emilim). <strong>Ödem Sebepleri:</strong> KB artışı (tansiyon/tuz), kan protein OB düşüşü, lenf tıkanıklığı, histamin artışı!"
           ]
         },
         {
-          heading: "Bağışıklık (Savunmanın 3 Hattı) & Aşı–Serum Farkı",
+          heading: "2. Lenf Sistemi ve Bağışıklık (Aşı vs Serum)",
           bullets: [
-            "<strong>1. Hat (Özgül değil):</strong> Deri, mukus, HCl, gözyaşı (lizozim). <strong>2. Hat (Özgül değil):</strong> Fagositoz (nötrofil/makrofaj), doğal katil hücreler, interferon (virüse karşı!), ateş ve yangısal tepki (histamin).",
-            "<strong>3. Hat (Özgül Bağışıklık — Lenfositler):</strong> <strong>B Lenfositleri</strong> → Antikor üretir (Sıvısal / Humoral bağışıklık) + Hafıza hücreleri. <strong>T Lenfositleri</strong> → Doğrudan enfekte/kanserli hücreye saldırır (Hücresel bağışıklık).",
-            "<strong>Aşı (Aktif Bağışıklık):</strong> Sağlıklı kişiye zayıflatılmış antijen verilir → uzun süreli, koruyucu, hafıza hücresi oluşur! <strong>Serum (Pasif Bağışıklık):</strong> Hasta kişiye hazır antikor verilir → kısa süreli, tedavi edici, hafıza hücresi OLUŞMAZ!"
+            "<strong>Lenf Dolaşımı:</strong> Lenf sıvısında <strong>alyuvar ve trombosit YOKTUR</strong> (ak kan — akyuvar/lenfosit boldur!). Lenf atardamarı yoktur, yalnız kılcal ve toplar + lenf düğümleri vardır!",
+            "<strong>Savunmanın 3 Hattı:</strong> <strong>1. Hat (Özgül değil):</strong> Deri, mukus, HCl, lizozim · <strong>2. Hat (Özgül değil):</strong> Fagositoz (nötrofil/makrofaj), doğal katil hücre, <strong>interferon</strong> (virüse karşı!), ateş ve yangısal tepki (histamin!) · <strong>3. Hat (Özgül):</strong> <strong>B Lenfosit</strong> → Antikor (Sıvısal/Humoral bağışıklık) + hafıza · <strong>T Lenfosit</strong> → Doğrudan enfekte/kanserli hücreye saldırı (Hücresel bağışıklık!).",
+            "<strong>Aşı vs Serum:</strong> <strong>Aşı (Aktif):</strong> Sağlıklıya antijen → uzun süreli, koruyucu, hafıza hücresi OLUŞUR! <strong>Serum (Pasif):</strong> Hastaya hazır antikor → kısa süreli, tedavi edici, hafıza OLUŞMAZ!"
           ]
         }
       ]
@@ -169,16 +183,23 @@ window.YKS_DATA.push({
     {
       id: "ayt-bio-7",
       title: "Solunum Sistemi ve Gazların Taşınması",
-      tag: "Görselli · 11. Sınıf",
+      tag: "Görselli · 2 Atlas · 11. Sınıf",
       diagrams: ["bio_respiration", "bio_alveolus"],
-      summary: "Solunum yolları (burun→alveol), plevra zarı, diyafram mekaniği, O₂'nin hemoglobinle (HbO₂) ve CO₂'nin bikarbonat (HCO₃⁻) hâlinde taşınması, Bohr etkisi ve vurgun.",
+      summary: "Solunum organları, soluk alma-verme mekaniği, O₂ (HbO₂) ve CO₂ (HCO₃⁻) taşınma tepkimeleri, Bohr etkisi, CO zehirlenmesi ve yüksek irtifa adaptasyonu.",
       sections: [
         {
-          heading: "Kritik Sınav Bilgileri",
+          heading: "1. Soluk Alma–Verme ve Solunumun Kontrolü",
           bullets: [
-            "<strong>O₂ Taşınımı:</strong> %98 alyuvarda <strong>Oksihemoglobin (HbO₂)</strong>, %2 plazmada çözünmüş. <strong>CO₂ Taşınımı:</strong> ~%70 plazmada <strong>HCO₃⁻ (bikarbonat)</strong>, %23 alyuvarda <strong>Karbominohemoglobin (HbCO₂)</strong>, %7 plazmada çözünmüş.",
-            "<strong>CO (Karbonmonoksit) Zehirlenmesi:</strong> CO, hemoglobine O₂'den ~200 kat daha sıkı bağlanır ve kolay ayrılmaz → dokular oksijensiz kalır!",
-            "<strong>Yükseklere Çıkıldıkça:</strong> O₂ kısmi basıncı düşer → soluk alışverişi ve nabız hızlanır → böbrekten salınan <strong>eritropoietin</strong> hormonuyla kemik iliğinde <strong>alyuvar sayısı artar</strong>."
+            "<strong>Soluk Alma (Aktif — ATP Harcanır):</strong> Diyafram kasılır ve <strong>düzleşir</strong>, kaburgalar arası kaslar kasılır → göğüs hacmi <strong>ARTAR</strong>, iç basınç <strong>DÜŞER</strong> (karın hacmi azalır, karın basıncı artar!) → hava akciğere dolar!",
+            "<strong>Soluk Verme:</strong> Kaslar gevşer, diyafram kubbeleşir, akciğerin <strong>geri yaylanma basıncı</strong> (elastik lif + plevra sıvı gerilimi) havayı dışarı iter. <strong>Kontrol:</strong> Kanda <strong>CO₂ artınca pH DÜŞER</strong> → omurilik soğanı ve pons uyarılır → soluk alışverişi hızlanır! (Alveollerde yüzey gerilimini düşürüp yapışmayı önleyen lipoproteine <strong>Sürfaktan</strong> denir!)"
+          ]
+        },
+        {
+          heading: "2. O₂ ve CO₂ Taşınma Tepkimeleri (AYT Banko!)",
+          bullets: [
+            "<strong>O₂ Taşınması:</strong> %98 alyuvarda <strong>Hb + O₂ ⇄ HbO₂ (Oksihemoglobin)</strong>, %2 plazmada çözünmüş. <strong>Bohr Etkisi:</strong> Aktif dokularda CO₂ artıp pH düşünce hemoglobinin O₂'ye ilgisi azalır ve O₂'yi dokuya daha kolay bırakır!",
+            "<strong>CO₂ Taşınması (~%70 Bikarbonat HCO₃⁻!):</strong> Doku kılcalında alyuvar içine giren CO₂, <strong>Karbonik Anhidraz</strong> enzimiyle: <strong>CO₂ + H₂O → H₂CO₃ → H⁺ + HCO₃⁻</strong>. H⁺ hemoglobine bağlanır (HbH), <strong>HCO₃⁻ plazmaya çıkıp akciğere taşınır!</strong> Akciğer kılcalında tepkime tersine döner ve CO₂ alveolden dışarı atılır! (%23 HbCO₂, %7 plazmada çözünmüş).",
+            "<strong>Yükseklere Çıkıldıkça:</strong> O₂ kısmi basıncı düşer → soluk ve nabız hızlanır → böbrek <strong>eritropoietin</strong> salgılar → kemik iliğinde <strong>alyuvar üretimi ARTAR!</strong>"
           ]
         }
       ]
@@ -186,17 +207,24 @@ window.YKS_DATA.push({
     {
       id: "ayt-bio-8",
       title: "Üriner (Boşaltım) Sistem ve Nefron Anatomisi",
-      tag: "Görselli · 11. Sınıf · Banko",
+      tag: "Görselli · 2 Atlas · 11. Sınıf",
       diagrams: ["bio_kidney", "bio_nephron"],
-      summary: "Böbreğin kabuk/öz/havuzcuk yapısı, Malpighi cisimciği, çift katlı glomerulus kılcalı, süzülme-geri emilim-salgılama ve ADH/Aldosteron kontrolü.",
+      summary: "Böbrek katmanları, glomerulusun 3 özgün özelliği, süzülme-geri emilim-salgılama, nefron kanallarında madde taşınımı ve ADH/Aldosteron kontrolü.",
       sections: [
         {
-          heading: "Glomerulus Kılcalını Vücut Kılcalından Ayıran 3 Özellik",
+          heading: "1. Glomerulus ve İdrar Oluşumunun 3 Aşaması",
           bullets: [
-            "1) İki <strong>atardamar</strong> (getirici & götürücü) arasında yer alır → kan basıncı çok yüksek (~70 mmHg) ve damar boyunca <strong>sabit</strong> kalır.",
-            "2) Yüksek basınca dayanmak için <strong>çift katlı yassı epitel</strong> (endotel + podosit) ile çevrilidir.",
-            "3) Yalnızca tek yönlü <strong>süzülme</strong> gerçekleşir, geri emilim olmaz! Süzülmede <strong>ATP harcanmaz</strong> (kan basıncıyla pasif!).",
-            "<strong>Böbrek Atardamarı vs Böbrek Toplardamarı:</strong> Toplardamarda üre, su, tuz ve O₂ DAHA AZ; CO₂ DAHA FAZLA; plazma proteini ve alyuvar EŞİT; glikoz ise böbrek hücreleri solunumda tükettiği için toplardamarda biraz daha azdır!"
+            "<strong>Glomerulusun 3 Farkı:</strong> 1) İki <strong>atardamar</strong> (getirici & götürücü) arasındadır → kan basıncı çok yüksek (~70 mmHg) ve damar boyunca <strong>sabit</strong> kalır · 2) Çift katlı yassı epitel (endotel + podosit) · 3) Yalnız tek yönlü <strong>süzülme</strong> olur (geri emilim YOK!).",
+            "<strong>1) Süzülme (Glomerulus → Bowman):</strong> Kan basıncıyla pasif (<strong>ATP HARCANMAZ!</strong>). Su, glikoz, amino asit, üre, mineral, vitamin geçer; <strong>kan hücreleri, büyük plazma proteinleri ve yağ molekülleri GEÇMEZ!</strong>",
+            "<strong>2) Geri Emilim (Nefron Kanalı → Kılcal):</strong> <strong>Proksimal tüp:</strong> Sağlıklı insanda glikoz ve amino asidin <strong>%100'ü</strong> geri emilir! <strong>Henle İnen Kol:</strong> Suya geçirgen (su emilir), tuza geçirimsiz! <strong>Henle Çıkan Kol:</strong> Tuza geçirgen (NaCl emilir), <strong>SUYA GEÇİRİMSİZ!</strong> <strong>Distal Tüp & Toplama Kanalı:</strong> <strong>ADH</strong> su emilimini, <strong>Aldosteron</strong> Na⁺/Cl⁻ emilimini (K⁺ atılımını) artırır; <strong>distal tüp üreye geçirimsizdir</strong> (üre toplama kanalından %50 pasif emilir!).",
+            "<strong>3) Salgılama (Aktif Boşaltım — ATP Harcanır!):</strong> İlaç (penisilin), boya, amonyak, H⁺, K⁺ kılcallardan aktif taşımayla özellikle <strong>distal tüpe</strong> verilir."
+          ]
+        },
+        {
+          heading: "2. Böbrek Atardamarı vs Böbrek Toplardamarı (Klasik Soru!)",
+          bullets: [
+            "<strong>Toplardamarda DAHA AZ olanlar:</strong> Üre (en belirgin fark!), su, tuz, O₂ ve <strong>glikoz</strong> (böbrek hücreleri solunumda tükettiği için biraz azalır!).",
+            "<strong>Toplardamarda DAHA FAZLA olan:</strong> CO₂! <strong>EŞİT olanlar:</strong> Alyuvar ve büyük plazma proteinleri! (Böbrek ayrıca uzun süreli açlıkta amino asit/gliserolden glikoz sentezler ve <strong>eritropoietin</strong> üretir!)"
           ]
         }
       ]
@@ -204,22 +232,22 @@ window.YKS_DATA.push({
     {
       id: "ayt-bio-9",
       title: "İnsanda Üreme Sistemi ve Embriyonik Gelişim",
-      tag: "11. Sınıf · Menstrual Döngü!",
-      summary: "Spermatogenez/Oogenez farkları, menstrual döngünün 4 evresi (FSH, LH, Östrojen, Progesteron grafikleri), döllenme ve segmentasyon→gastrulasyon.",
+      tag: "Görselli · Hormon Grafiği · 11. Sınıf",
+      diagrams: ["bio_menstrual"],
+      summary: "Spermatogenez/Oogenez farkları, 28 günlük menstrual döngü hormon grafikleri (FSH, LH, Östrojen, Progesteron), döllenme, plasenta ve segmentasyon→gastrulasyon.",
       sections: [
         {
-          heading: "Menstrual Döngü (28 Gün) — 4 Evre",
+          heading: "1. Spermatogenez vs Oogenez & Menstrual Döngü",
           bullets: [
-            "<strong>1. Folikül Evresi (1-14. gün):</strong> Hipofizden <strong>FSH</strong> artar → folikül gelişir, <strong>Östrojen</strong> salgılanır (rahim duvarı/endometriyum kalınlaşır).",
-            "<strong>2. Ovulasyon (~14. gün):</strong> <strong>LH</strong> zirve yapar → folikül yırtılır ve ikincil oosit <strong>Fallopi tüpüne (yumurta kanalı)</strong> atılır. Döllenme Fallopi tüpünde gerçekleşir!",
-            "<strong>3. Korpus Luteum (14-28. gün):</strong> Yırtılan folikül sarı cisme dönüşür; bol <strong>Progesteron</strong> + az Östrojen salgılar → endometriyum embriyonun tutunmasına hazır hâle gelir.",
-            "<strong>4. Menstruasyon:</strong> Döllenme olmazsa korpus luteum bozulur, progesteron düşer ve endometriyum parçalanarak atılır. (Döllenme olursa embriyo <strong>hCG</strong> salgılar, korpus luteum bozulmaz!)"
+            "<strong>Spermatogenez vs Oogenez:</strong> Erkekte 1 spermatogonyumdan (2n) mayozla <strong>4 eşit aktif sperm (n)</strong> oluşur (epididimiste hareket yeteneği kazanır!). Dişide 1 oogonyumdan (2n) sitoplazmanın eşitsiz bölünmesiyle <strong>1 büyük yumurta (ovum) + 3 küçük kutup hücresi</strong> (eriyip kaybolur!) oluşur.",
+            "<strong>Menstrual Döngü 4 Evre (28 Gün):</strong> <strong>1) Folikül Evresi (1-14):</strong> FSH folikülü geliştirir → folikül Östrojen salgılar → rahim duvarı (endometriyum) kalınlaşır · <strong>2) Ovulasyon (~14. gün):</strong> <strong>LH zirve yapar</strong> → folikül yırtılır, ikincil oosit <strong>Fallopi tüpüne</strong> atılır (döllenme burada olur!) · <strong>3) Korpus Luteum (14-28):</strong> Yırtılan folikül sarı cisme dönüşür, bol <strong>Progesteron</strong> + az Östrojen salgılar → rahim embriyoya hazırlanır · <strong>4) Menstruasyon:</strong> Döllenme yoksa korpus luteum bozulur, progesteron düşer, endometriyum atılır! (Döllenme olursa embriyo <strong>hCG</strong> salgılar → korpus luteum bozulmaz!)"
           ]
         },
         {
-          heading: "Embriyonik Gelişim Basamakları",
+          heading: "2. Embriyonik Gelişim ve Plasenta",
           bullets: [
-            "<strong>Zigot → Segmentasyon</strong> (hızlı mitoz, hücre büyümeye vakit bulamaz → <strong>Morula</strong> → içi boş <strong>Blastula</strong> — toplam ağırlık azalır, hücre sayısı artar!) → <strong>Gastrulasyon</strong> (hücre göçüyle ektoderm/mezoderm/endoderm tabakaları oluşur) → <strong>Organogenez</strong> (aktif genlerin farklılaşmasıyla organlar!)."
+            "<strong>Gelişim Sırası:</strong> <strong>Zigot → Segmentasyon</strong> (hızlı mitoz, hücre büyümez → <strong>Morula</strong> → içi boş <strong>Blastula</strong> — hücre sayısı ARTAR, toplam ağırlık AZALIR!) → <strong>Gastrulasyon</strong> (hücre göçüyle ektoderm, mezoderm, endoderm tabakaları!) → <strong>Organogenez</strong> (aktif genlerin farklılaşmasıyla doku/organlar!).",
+            "<strong>Plasenta & Göbek Bağı:</strong> Anne ve bebeğin kanı <strong>ASLA KARIŞMAZ</strong> (madde alışverişi difüzyon/aktif taşımayla!). Göbek bağı atardamarı bebekten anneye <strong>kirli (CO₂/üre)</strong>, göbek bağı toplardamarı anneden bebeğe <strong>temiz (O₂/besin)</strong> kan taşır!"
           ]
         }
       ]
@@ -227,15 +255,23 @@ window.YKS_DATA.push({
     {
       id: "ayt-bio-10",
       title: "Komünite ve Popülasyon Ekolojisi",
-      tag: "11. Sınıf · Kesin Soru",
-      summary: "Simbiyotik ilişkiler (mutualizm, kommensalizm, parazitizm), süksesyon, ekoton, J ve S büyüme eğrileri ile hayatta kalma eğrileri.",
+      tag: "Görselli · 2020–2026: Her Yıl 1-2 Banko Soru!",
+      diagrams: ["bio_ecology_pyramid"],
+      summary: "Komünite etkileşimleri (simbiyoz, rekabet, av-avcı), kilit taşı & istilacı tür, süksesyon, ekoton, popülasyon yoğunluğu, J ve S büyüme eğrileri ve hayatta kalma eğrileri.",
       sections: [
         {
-          heading: "Simbiyoz, Süksesyon ve Popülasyon Dinamiği",
+          heading: "1. Komünite Ekolojisi & Simbiyotik İlişkiler",
           bullets: [
-            "<strong>Mutualizm (+/+):</strong> Her iki tür yarar görür (liken: alg+mantar; baklagil+Rhizobium; insan bağırsağı+B,K bakterisi). <strong>Kommensalizm (+/0):</strong> Köpekbalığı + vantuzlu balık. <strong>Parazitizm (+/−):</strong> Ökse otu (yarı parazit — fotosentez yapar, ksilemden su+mineral alır) vs Cinsaçı/Canavar otu (tam parazit — klorofilsiz, ksilem+floemden emer!). <strong>Amensalizm (−/0):</strong> Ceviz ağacının altında ot bitmemesi.",
-            "<strong>Ekoton (Geçiş Bölgesi):</strong> İki komünitenin kesişimi → <strong>tür çeşitliliği FAZLA</strong>, birey sayısı az, rekabet yüksek!",
-            "<strong>S Tipi Büyüme:</strong> Çevre direnci arttıkça büyüme yavaşlar ve <strong>Taşıma Kapasitesinde (K)</strong> dengelenir. (J tipinde çevre direnci başta yok, sonra ani çöküş!)"
+            "<strong>Simbiyoz Türleri:</strong> <strong>Mutualizm (+/+):</strong> Liken (alg+mantar), baklagil+Rhizobium, insan bağırsağı+B/K bakterisi · <strong>Kommensalizm (+/0):</strong> Köpekbalığı + vantuzlu balık · <strong>Parazitizm (+/−):</strong> <strong>Ökse otu</strong> (yarı parazit — klorofilli, ksilemden su+mineral alır) vs <strong>Cinsaçı/Canavar otu</strong> (tam parazit — klorofilsiz, ksilem+floemden emer!) · <strong>Amensalizm (−/0):</strong> Ceviz ağacının altında ot bitmemesi!",
+            "<strong>Kritik Kavramlar:</strong> <strong>Kilit Taşı Tür</strong> (sayısı az olsa bile yok olursa tüm ekosistem çöker: su samuru!) · <strong>Ekoton</strong> (iki komünite geçiş alanı — <strong>tür çeşitliliği FAZLA</strong>, birey sayısı az, rekabet yüksek!) · <strong>Süksesyon</strong> (sıralı değişim: Birincil → çıplak kaya/buzul sonrası sıfırdan; İkincil → yangın/kesim sonrası toprağı duran alanda!)."
+          ]
+        },
+        {
+          heading: "2. Popülasyon Dinamiği, Büyüme ve Hayatta Kalma Eğrileri",
+          bullets: [
+            "<strong>Popülasyon Büyüklüğü:</strong> ΔN = (Doğum + İç Göç) − (Ölüm + Dış Göç). <strong>Çevre Direnci</strong> (besin kıtlığı, alan darlığı, salgın, avcı) popülasyon büyüdükçe ARTAR!",
+            "<strong>S Tipi vs J Tipi Büyüme:</strong> <strong>S tipi</strong> doğada en yaygındır (kuruluş → logaritmik artış → çevre direnciyle yavaşlama → <strong>Taşıma Kapasitesinde [K] denge!</strong>). <strong>J tipi</strong> çevre direnci yokmuş gibi üssel patlar ve ani çöküş yaşar (bakteri/böcek).",
+            "<strong>Hayatta Kalma Eğrileri:</strong> <strong>Tip I</strong> (İnsan/büyük memeli: yavru bakımı yüksek, ileri yaşta ölüm) · <strong>Tip II</strong> (Kuş/kemirgen: her yaşta eşit ölüm riski) · <strong>Tip III</strong> (Midye/balık/böcek: çok yavru, erken yaşta yoğun ölüm!)."
           ]
         }
       ]
@@ -243,17 +279,24 @@ window.YKS_DATA.push({
     {
       id: "ayt-bio-11",
       title: "Genden Proteine, Nükleik Asitler ve Biyoteknoloji",
-      tag: "Görselli · 12. Sınıf · Banko",
+      tag: "Görselli · 2020–2026: Her Yıl 2 Banko Soru!",
       diagrams: ["bio_dna_protein"],
-      summary: "DNA keşif deneyleri (Griffith, Avery, Hershey-Chase), yarı korunumlu replikasyon (Meselson-Stahl), protein sentezi, genetik mühendisliği, PCR, CRISPR ve klonlama.",
+      summary: "DNA keşif deneyleri, yarı korunumlu replikasyon (Meselson-Stahl), enzimler (Helikaz, DNA Polimeraz, Ligaz), genetik şifre, santral dogma, polizom ve biyoteknoloji (PCR, CRISPR, klonlama).",
       sections: [
         {
-          heading: "Replikasyon, Kodon Hesapları ve Biyoteknoloji",
+          heading: "1. DNA Replikasyonu ve Enzimler",
           bullets: [
-            "<strong>Meselson–Stahl (N¹⁵ / N¹⁴):</strong> Ağır DNA (N¹⁵N¹⁵) normal (N¹⁴) ortamda 1 kez eşlenirse %100 melez (N¹⁵N¹⁴); 2. eşlenmede %50 melez + %50 normal oluşur (her zaman sadece 2 zincir N¹⁵ kalır!).",
-            "<strong>Ökaryot vs Prokaryot Replikasyon:</strong> Prokaryotta halkasal DNA'da <strong>tek replikasyon orijini</strong>; ökaryotta doğrusal uzun DNA'da <strong>çok sayıda replikasyon orijini</strong> vardır (hız kazandırır!).",
-            "<strong>Protein Sentezi Hesabı:</strong> n amino asitlik bir polipeptit için mRNA'da <strong>en az (n+1) kodon</strong> (1'i stop kodonu!) = 3(n+1) nükleotit gerekir; <strong>(n−1) peptit bağı ve (n−1) su</strong> oluşur!",
-            "<strong>Biyoteknoloji:</strong> <strong>Rekombinant DNA</strong> (restriksiyon enzimi keser, DNA ligaz yapıştırır → bakteride insan insülini!), <strong>PCR</strong> (DNA'yı kısa sürede milyonlarca kopyalama), <strong>Klonlama (Dolly)</strong> (çekirdeği alınan yumurtaya vücut hücresi çekirdeği aktarılır — kuzu çekirdek vericinin genetik kopyasıdır, ama mitokondriyal DNA'sı yumurta vericiden gelir!)."
+            "<strong>Replikasyon Enzimleri (Banko!):</strong> <strong>DNA Helikaz</strong> (hidrojen bağlarını kırıp sarmalı açar — ATP harcar!) · <strong>DNA Polimeraz</strong> (yeni zinciri 5' → 3' yönünde sentezler, hataları denetler!) · <strong>DNA Ligaz</strong> (kesintili sentezlenen Okazaki parçalarını fosfodiester bağıyla birleştirir!).",
+            "<strong>Meselson–Stahl (N¹⁵ / N¹⁴):</strong> Ağır DNA (N¹⁵N¹⁵) normal (N¹⁴) ortamda 1. eşlenmede <strong>%100 melez</strong> (N¹⁵N¹⁴); 2. eşlenmede <strong>%50 melez + %50 normal</strong>; n. eşlenmede daima <strong>yalnız 2 adet melez</strong>, geri kalan (2ⁿ − 2) adet normal DNA olur!",
+            "<strong>Prokaryot vs Ökaryot Replikasyon:</strong> Prokaryotta halkasal DNA'da <strong>1 replikasyon orijini</strong>; ökaryotta doğrusal uzun DNA'da <strong>çok sayıda replikasyon orijini</strong> vardır (süreyi kısaltır!)."
+          ]
+        },
+        {
+          heading: "2. Genetik Şifre, Protein Sentezi ve Biyoteknoloji",
+          bullets: [
+            "<strong>Kodon & Hesap Kuralları:</strong> 64 çeşit kodon vardır: <strong>AUG</strong> (Başlama — Metiyonin), <strong>UAA, UAG, UGA</strong> (3 Durdurma/Stop kodonu — <strong>amino asit şifrelemez, tRNA karşılığı YOKTUR!</strong> → 61 çeşit antikodon!). n amino asitlik polipeptit için mRNA'da <strong>en az (n+1) kodon</strong> = 3(n+1) nükleotit; <strong>(n−1) peptit bağı ve (n−1) su</strong> oluşur! <strong>Polizom (Poliribozom):</strong> Tek mRNA'ya birden çok ribozom bağlanarak aynı proteinden çok sayıda hızla üretir!",
+            "<strong>Santral Dogma Yönü:</strong> DNA → (Replikasyon) → DNA → (Transkripsiyon) → mRNA → (Translasyon) → Protein! (Protein sentezi sırasında replikasyon ZORUNLU DEĞİLDİR; bölünmeyen sinir hücresi de protein sentezler!)",
+            "<strong>Biyoteknoloji:</strong> <strong>Rekombinant DNA</strong> (Restriksiyon enzimi keser + DNA Ligaz plazmite yapıştırır → bakteride insan insülini!), <strong>PCR</strong> (DNA'yı tüpte milyonlarca kopyalama), <strong>DNA Parmak İzi</strong> (jel elektroforezi — akrabalık/suçlu tespiti), <strong>Klonlama (Dolly)</strong> (vücut hücresi çekirdeği çekirdeksiz yumurtaya aktarılır → kuzu çekirdek vericinin genetik kopyası, ama <strong>mitokondriyal DNA'sı yumurta vericiden</strong> gelir!)."
           ]
         }
       ]
@@ -261,43 +304,50 @@ window.YKS_DATA.push({
     {
       id: "ayt-bio-12",
       title: "Canlılarda Enerji Dönüşümleri (Fotosentez, Kemosentez, Solunum)",
-      tag: "Görselli · 12. Sınıf · Banko",
+      tag: "Görselli · 2 Atlas · 2020–2026: Her Yıl 2 Banko Soru!",
       diagrams: ["bio_photosynthesis", "bio_mitochondria"],
-      summary: "Fotosentez tepkimeleri, fotosentez hızını etkileyen faktörler (Engelmann deneyi), kemosentez, O₂'li/O₂'siz solunum ve etil alkol/laktik asit fermantasyonu.",
+      summary: "Işığa bağımlı ve ışıktan bağımsız (Calvin) fotosentez evreleri, hız faktörleri (Engelmann), kemosentez, O₂'li solunumun 4 evresi (Glikoliz→Krebs→ETS) ve fermantasyon.",
       sections: [
         {
-          heading: "Fotosentez vs Kemosentez & Fermantasyon Farkları",
+          heading: "1. Fotosentez ve Kemosentez (Karşılaştırma!)",
           bullets: [
-            "<strong>Fotosentezde H₂O vs H₂S:</strong> Bitki, alg ve siyanobakteriler H kaynağı olarak H₂O kullanır ve <strong>O₂ üretir</strong>; kükürt bakterileri H₂S kullanır, <strong>S (kükürt)</strong> açığa çıkarır (O₂ çıkmaz!).",
-            "<strong>Kemosentez (Sadece Prokaryot: Bakteri & Arke!):</strong> Işık ve klorofil KULLANMAZ; inorganik maddeleri (NH₃, H₂S, Fe²⁺) oksitleyerek elde ettiği kimyasal enerjiyle gece-gündüz CO₂'den organik besin sentezler! (Ürettiği O₂'yi atmosfere vermez, kendisi tüketir.)",
-            "<strong>Fermantasyon (Son Elektron Alıcısı Organiktir, ETS YOKTUR!):</strong> Sitoplazmada gerçekleşir, glikoliz sonrası son ürün evresinde <strong>NADH yükseltgenip NAD⁺ yenilenir</strong> (glikolizin devamı için şart!). Etil alkolde (maya/şarap) CO₂ çıkar (hamur kabarır!); laktik asitte (çizgili kas/yoğurt bakterisi) <strong>CO₂ ÇIKMAZ</strong>!"
+            "<strong>Işığa Bağımlı Evre (Tilakoit Zar / Grana):</strong> Işık + Klorofil + H₂O (fotoliz) kullanılır → <strong>O₂ atmosfere verilir</strong> (O₂'nin kaynağı CO₂ DEĞİL, <strong>SU'dur!</strong>), <strong>ATP ve NADPH</strong> üretilip stromaya gönderilir!",
+            "<strong>Işıktan Bağımsız Evre — Calvin (Stroma):</strong> <strong>CO₂</strong> tüketilir, ışığa bağımlı evreden gelen <strong>ATP ve NADPH</strong> harcanır → PGAL → Glikoz, amino asit (N eklenir!), yağ asidi, vitamin sentezlenir! (Işık doğrudan gerekmez ama ATP/NADPH gerektiği için karanlıkta durur; sıcaklık enzimleri etkilediği için burayı etkiler!)",
+            "<strong>Engelmann Deneyi & Hız Faktörleri:</strong> Klorofil en çok <strong>Mor ve Kırmızı</strong> ışığı soğurur (fotosentez hızı en yüksek!), <strong>Yeşil</strong> ışığı yansıtır (en düşük!). Hızı sınırlayan <em>minimum kuralı</em> geçerlidir.",
+            "<strong>Kemosentez (Sadece Prokaryot: Bakteri & Arke!):</strong> Işık ve klorofil KULLANMAZ; NH₃, NO₂⁻, H₂S, Fe²⁺ gibi inorganikleri oksitleyerek elde ettiği kimyasal enerjiyle gece-gündüz CO₂'den organik besin yapar (ürettiği O₂'yi atmosfere vermez, kendisi kullanır!)."
+          ]
+        },
+        {
+          heading: "2. O₂'li Solunum, O₂'siz Solunum ve Fermantasyon",
+          bullets: [
+            "<strong>O₂'li Solunum 4 Aşama (Ökaryotta):</strong> 1) <strong>Glikoliz (Sitoplazma — TÜM canlılarda ortak!):</strong> Glikoz → 2 Pirüvat + 2 net ATP + 2 NADH · 2) <strong>Pirüvat Oksidasyonu (Mitokondri Matriks):</strong> 2 Pirüvat → 2 Asetil-CoA + 2 CO₂ + 2 NADH · 3) <strong>Krebs Döngüsü (Matriks):</strong> 4 CO₂ + 2 ATP + 6 NADH + 2 FADH₂ · 4) <strong>ETS / Oksidatif Fosforilasyon (Krista — En Çok ATP Burada!):</strong> NADH/FADH₂ elektronları ETS'den geçer, <strong>son elektron alıcısı O₂</strong> olup H₂O oluşur (~30-32 net ATP!).",
+            "<strong>Fermantasyon (ETS ve O₂ YOK, Sitoplazmada!):</strong> Yalnız glikolizde 2 net ATP üretilir! Son ürün evresinde <strong>ATP üretilmez/harcanmaz</strong> — tek amacı NADH'ı yükseltgeyip <strong>NAD⁺'yi yenilemektir</strong>! <strong>Etil Alkol</strong> (maya/şarap): <strong>CO₂ ÇIKAR</strong> (hamur kabarır!) · <strong>Laktik Asit</strong> (çizgili kas/yoğurt): <strong>CO₂ ÇIKMAZ!</strong>",
+            "<strong>O₂'siz Solunum vs Fermantasyon:</strong> O₂'siz solunumda (bazı prokaryotlar) <strong>ETS VARDIR</strong> ve son elektron alıcısı O₂ dışındaki inorganiklerdir (NO₃⁻, SO₄²⁻, Fe³⁺ → fermantasyondan daha çok ATP üretir!)."
           ]
         }
       ]
     },
     {
       id: "ayt-bio-13",
-      title: "Bitki Biyolojisi (Dokular, Hormonlar, Taşınım, Üreme)",
-      tag: "Görselli · 12. Sınıf · Banko",
+      title: "Bitki Biyolojisi (Dokular, Hormonlar, Taşınım ve Üreme)",
+      tag: "Görselli · 2020–2026: 1-2 Banko Soru!",
       diagrams: ["bio_stoma"],
-      summary: "Meristem/temel/iletim/örtü dokuları, 5 bitki hormonu, tropizma/nasti hareketleri, su-besin taşınımı, fotoperiyodizm ve kapalı tohumlularda çift döllenme.",
+      summary: "Meristem/temel/iletim/örtü dokuları, 5 bitki hormonu, tropizma/nasti hareketleri, ksilem (kohezyon-gerilim) vs floem (basınç-akış), fotoperiyodizm ve çift döllenme.",
       sections: [
         {
-          heading: "Bitki Hormonları — 5'li Hap Liste",
+          heading: "1. Bitkisel Dokular, Hormonlar ve Hareketler",
           bullets: [
-            "<strong>Oksin:</strong> Boyuna uzama, fototropizma (ışığın GELMEDİĞİ gölge tarafta birikip orayı uzatarak bitkiyi ışığa büker!), köklenme.",
-            "<strong>Giberellin:</strong> Gövde uzaması, <strong>tohumun çimlenmesi</strong> (uykuyu kırar!), iri meyve.",
-            "<strong>Sitokinin:</strong> Hücre bölünmesi (mitoz), yaprak yaşlanmasını geciktirir, yan tomurcuk gelişimi.",
-            "<strong>Etilen (GAZ hâlinde!):</strong> Meyve olgunlaşması, yaprak dökümü, yaşlanma.",
-            "<strong>Absisik Asit (ABA):</strong> Stres hormonu — <strong>tohum dormansisini (uykusunu) korur</strong>, kuraklıkta stomaları kapatır!"
+            "<strong>4 Ana Doku:</strong> <strong>Meristem</strong> (bölünür: uç/primer boyuna; kambiyum/sekonder enine büyüme & yaş halkası!) · <strong>Temel</strong> (Parankima: özümleme/depo; Kollenkima: canlı destek; Sklerankima: ölü sert destek!) · <strong>Örtü</strong> (Epidermis: canlı, kloroplastsız, kütikula + stoma/tüy/hidatot; Peridermis: yaşlı gövde mantar doku + lentisel!) · <strong>İletim</strong> (<strong>Ksilem/Odun:</strong> ÖLÜ, tek yönlü kökten yaprağa su+mineral; <strong>Floem/Soymuk:</strong> CANLI, çift yönlü organik besin!).",
+            "<strong>5 Bitki Hormonu:</strong> <strong>Oksin</strong> (boyuna uzama, fototropizma — ışığın GELMEDİĞİ gölge tarafta birikip orayı uzatarak ışığa büker!) · <strong>Giberellin</strong> (gövde uzaması, <strong>tohum çimlenmesi</strong> — uykuyu kırar!) · <strong>Sitokinin</strong> (mitoz, yaprak yaşlanmasını geciktirir!) · <strong>Etilen (GAZ!)</strong> (meyve olgunlaşması, yaprak dökümü!) · <strong>Absisik Asit — ABA</strong> (stres hormonu — <strong>tohum dormansisini korur</strong>, kuraklıkta stomayı kapatır!).",
+            "<strong>Tropizma vs Nasti:</strong> Tropizma uyaranın <strong>yönüne bağlıdır</strong> (oksinle asimetrik büyüme). Nasti <strong>yöne bağlı DEĞİLDİR</strong> (turgor basıncı değişimi — küstüm otu!)."
           ]
         },
         {
-          heading: "Kapalı Tohumlularda Çift Döllenme (ÖSYM Klasik!)",
+          heading: "2. Madde Taşınımı ve Kapalı Tohumlularda Çift Döllenme",
           bullets: [
-            "1) <strong>1. Sperm (n) + Yumurta (n) → Zigot (2n) → Embriyo</strong>",
-            "2) <strong>2. Sperm (n) + 2 Polar Çekirdek (n+n) → Triploit Çekirdek (3n) → Endosperm (Besi Doku)</strong>!",
-            "<strong>Tropizma vs Nasti:</strong> Tropizma uyaranın <strong>yönüne bağlıdır</strong> (oksinle asimetrik büyüme — fototropizma, geotropizma). Nasti uyaranın <strong>yönüne bağlı DEĞİLDİR</strong> (turgor basıncı değişimi — küstüm otunun dokununca kapanması, akşamsefası!)."
+            "<strong>Ksilemde Su Taşınımı (Etkiliden Etkisize):</strong> 1) <strong>Terleme–Kohezyon–Gerilim</strong> (en etkili — ATP harcanmaz!) · 2) Kılcallık · 3) Kök Basıncı (gece nemli havada hidatotlardan <strong>gutasyon/damlama</strong>!). <strong>Floemde Besin Taşınımı (Basınç–Akış Teorisi):</strong> Kaynaktan (yaprak) kalburlu boruya aktif yükleme → su girer (turgor artar) → havuza (kök/meyve) basınçla akış!",
+            "<strong>Kapalı Tohumlularda Çift Döllenme (ÖSYM Banko!):</strong> Polendeki generatif çekirdek mitozla 2 sperm (n) üretir: <strong>1) 1. Sperm (n) + Yumurta (n) → Zigot (2n) → Embriyo</strong> · <strong>2) 2. Sperm (n) + 2 Polar Çekirdek (n+n) → Triploit Çekirdek (3n) → Endosperm (Besi Doku)!</strong>",
+            "<strong>Tohum Çimlenmesi Şartları (SOS!):</strong> <strong>S</strong>u + <strong>O</strong>ksijen + Uygun <strong>S</strong>ıcaklık! Çimlenmede <strong>ışık ve toprak ŞART DEĞİLDİR</strong> (fotosentez yapmaz, kuru ağırlık azalır!)."
           ]
         }
       ]

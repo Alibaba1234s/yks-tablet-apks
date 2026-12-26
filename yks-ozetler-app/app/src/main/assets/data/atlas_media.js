@@ -1,4 +1,86 @@
 window.YKS_MEDIA = {
+  // === GEOMETRİ (ŞEKİL + FORMÜL KARTI ATLASI) ===
+  geo_triangles_angles: {
+    src: "images/geo_triangles_angles.webp",
+    title: "Üçgende Açılar, Özel Dik Üçgenler ve Öklid",
+    source: "Geometri Formül Atlası · TYT & AYT",
+    caption: "Z-U-M paralellik kuralları, dış açı, 30-60-90 ve 45-45-90 özel üçgenleri ile dikten dik inildiğinde geçerli 4 Öklid bağıntısı."
+  },
+  geo_bisector_median: {
+    src: "images/geo_bisector_median.webp",
+    title: "İç/Dış Açıortay, Ağırlık Merkezi (G) ve Muhteşem Üçlü",
+    source: "Geometri Formül Atlası · TYT & AYT",
+    caption: "İç ve dış açıortay oranları, ağırlık merkezi 2k:k / 6 eşit alan paylaşımı, DAKİ kuralı ve dik üçgende Muhteşem Üçlü."
+  },
+  geo_similarity_area: {
+    src: "images/geo_similarity_area.webp",
+    title: "Üçgende Benzerlik (Tales · Kelebek) ve Alan Formülleri",
+    source: "Geometri Formül Atlası · TYT & AYT",
+    caption: "Tales S-3S-5S alan katları, kelebek benzerliği, benzerlik oranının karesi (k²), taban-alan paylaşımı ve sinüslü/Heron alan formülleri."
+  },
+  geo_quadrilaterals: {
+    src: "images/geo_quadrilaterals.webp",
+    title: "Çokgenler ve Özel Dörtgenler Formül Atlası",
+    source: "Geometri Formül Atlası · TYT & AYT",
+    caption: "Düzgün çokgen iç/dış açıları, yamuk orta taban ve alanı, paralelkenar, dik köşegenli eşkenar dörtgen/deltoid, kare ve düzgün altıgen."
+  },
+  geo_circle_angles: {
+    src: "images/geo_circle_angles.webp",
+    title: "Çemberde Açı, Uzunluk, Kuvvet ve Dairede Alan",
+    source: "Geometri Formül Atlası · AYT Banko",
+    caption: "Merkez/çevre/iç/dış açılar, çapı gören 90°, merkezden kirişe dikme, dıştan teğet, kuvvet bağıntısı, daire dilimi ve daire halkası."
+  },
+  geo_solids: {
+    src: "images/geo_solids.webp",
+    title: "Katı Cisimler (Prizma, Silindir, Koni, Piramit, Küre)",
+    source: "Uzay Geometri Atlası · TYT & AYT",
+    caption: "Cismin köşegeni, silindir yanal açınımı (en kısa yol!), koni açınım kuralı (r/ℓ = α/360°), piramit ve küre hacim/alan formülleri."
+  },
+  geo_analytic_line: {
+    src: "images/geo_analytic_line.webp",
+    title: "Analitik Geometri — Nokta, Doğru, Eğim ve Uzaklık",
+    source: "Analitik Geometri Atlası · AYT Banko",
+    caption: "İki nokta arası uzaklık, orta nokta, eğim (m = tanα), dik doğrular (m₁·m₂ = −1), noktanın doğruya uzaklığı ve eksen kesim denklemi."
+  },
+  geo_analytic_circle_transform: {
+    src: "images/geo_analytic_circle_transform.webp",
+    title: "Çemberin Analitiği, Simetri ve Dönüşümler",
+    source: "Analitik Geometri Atlası · AYT Banko",
+    caption: "Standart ve genel çember denklemi, eksenlere teğet olma şartları ile x/y/orijin/y=x simetrileri ve +90° döndürme haritası."
+  },
+
+  // === MATEMATİK (GRAFİK & FORMÜL ATLASI) ===
+  math_parabola_inequality: {
+    src: "images/math_parabola_inequality.webp",
+    title: "Parabol, Diskriminant (Δ) ve Eşitsizlik Tablosu",
+    source: "AYT Matematik Grafik Atlası",
+    caption: "Tepe noktası T(r, k), Δ > 0 / Δ = 0 / Δ < 0 durumları, Vieta kök bağıntıları ve eşitsizlik tablosunda çift katlı kök / payda kuralları."
+  },
+  math_unit_circle_trig: {
+    src: "images/math_unit_circle_trig.webp",
+    title: "Birim Çember, İşaretler ve Trigonometri Kartı",
+    source: "AYT Matematik Grafik Atlası",
+    caption: "cos, sin, tan, cot eksenleri, dört bölgede işaret kuralları, özel açı tablosu, toplam-fark ve yarım açı formülleri."
+  },
+  math_log_exp_graphs: {
+    src: "images/math_log_exp_graphs.webp",
+    title: "Üstel, Logaritma Grafikleri ve Diziler Şeması",
+    source: "AYT Matematik Grafik Atlası",
+    caption: "a > 1 (artan) ve 0 < a < 1 (azalan — eşitsizlik yön değiştirir!) y = x simetrisi ile aritmetik ve geometrik dizi formülleri."
+  },
+  math_limit_derivative: {
+    src: "images/math_limit_derivative.webp",
+    title: "Limit, Süreklilik, Teğet Eğimi ve Türev Grafiği",
+    source: "AYT Matematik Grafik Atlası",
+    caption: "İçi boş nokta, sıçrama ve sivri uç farkları; yerel maksimum/minimum ve f'(x) grafiği okuma kuralları."
+  },
+  math_integral_area: {
+    src: "images/math_integral_area.webp",
+    title: "Belirli İntegral, Alan ve Parabol S–2S Kısayolu",
+    source: "AYT Matematik Grafik Atlası",
+    caption: "İki eğri arası alan, x-ekseni altı negatif integral farkı, parabolde 1/3 – 2/3 (S ve 2S) kısayolu ve simetrik aralıkta tek/çift fonksiyon."
+  },
+
   // === HÜCRE & BÖLÜNME & GENETİK ===
   bio_animal_cell: {
     src: "images/bio_animal_cell.webp",
@@ -37,7 +119,7 @@ window.YKS_MEDIA = {
     caption: "Çekirdekte DNA'dan mRNA sentezi (Transkripsiyon), sitoplazmada ribozom üzerinde mRNA–tRNA eşleşmesiyle protein sentezi (Translasyon)."
   },
 
-  // === İNSAN ANATOMİSİ & SİSTEMLER ===
+  // === İNSAN ANATOMİSİ, EKOLOJİ & SİSTEMLER ===
   bio_neuron: {
     src: "images/bio_neuron.webp",
     title: "Çok Kutuplu (Multipolar) Nöron Anatomisi",
@@ -128,6 +210,18 @@ window.YKS_MEDIA = {
     source: "Blausen Medical 3D Atlas · Türkçe",
     caption: "Kas lifi → miyofibriller → sarkomer (aktin + miyozin) ve Ca²⁺ depolayan sarkoplazmik retikulum ağı."
   },
+  bio_menstrual: {
+    src: "images/bio_menstrual.webp",
+    title: "Menstrual Döngü Hormon Grafiği (28 Gün)",
+    source: "Üreme Fizyolojisi Atlası · AYT Biyoloji",
+    caption: "FSH, LH (14. gün ovulasyon zirvesi!), Östrojen ve Progesteron (Korpus Luteum) eğrileri ile embriyonik gelişim aşamaları."
+  },
+  bio_ecology_pyramid: {
+    src: "images/bio_ecology_pyramid.webp",
+    title: "Besin Piramidi (%10 Enerji) ve Azot Döngüsü",
+    source: "Ekoloji Atlası · TYT & AYT Biyoloji",
+    caption: "Trofik basamaklarda enerji azalması, biyolojik birikim artışı, Rhizobium–Saprofit–Nitrifikasyon–Denitrifikasyon döngüsü ve simbiyoz."
+  },
   bio_mitochondria: {
     src: "images/bio_mitochondria.webp",
     title: "Mitokondri 3B Anatomisi",
@@ -147,7 +241,25 @@ window.YKS_MEDIA = {
     caption: "Gündüz bekçi hücrelere K⁺ ve su girince turgor artar ve stoma açılır; gece su kaybıyla büzüşüp kapanır."
   },
 
-  // === FİZİK, KİMYA, COĞRAFYA ===
+  // === FİZİK (TYT + AYT GÖRSEL & FORMÜL ATLASI) ===
+  phy_motion_graphs: {
+    src: "images/phy_motion_graphs.webp",
+    title: "Hareket Grafikleri (x–t, v–t, a–t) ve Eğik Düzlem",
+    source: "Fizik Formül Atlası · TYT & AYT",
+    caption: "Eğim–Alan dönüşüm köprüsü, Newton yasaları, eğik düzlem kuvvet bileşenleri (mg·sinα, mg·cosα) ve sürtünme/enerji formülleri."
+  },
+  phy_pressure_buoyancy: {
+    src: "images/phy_pressure_buoyancy.webp",
+    title: "Basınç (Pascal · Bernoulli) ve Kaldırma Kuvveti",
+    source: "Fizik Formül Atlası · TYT Banko",
+    caption: "Yüzen, askıda kalan ve batan cisim kuvvet dengesi, su cenderesi ve daralan boruda Bernoulli hız–basınç ilişkisi."
+  },
+  phy_circuits_mirrors: {
+    src: "images/phy_circuits_mirrors.webp",
+    title: "Elektrik Devreleri, Dalgalar ve Küresel Aynalar",
+    source: "Fizik Formül Atlası · TYT Banko",
+    caption: "Seri vs paralel devrelerde lamba parlaklığı ve pil ömrü ile çukur/tümsek aynada özel ışınlar ve görüntü bölgeleri."
+  },
   phy_projectile: {
     src: "images/phy_projectile.webp",
     title: "Eğik Atış Yörüngesi ve Bileşenler",
@@ -160,11 +272,49 @@ window.YKS_MEDIA = {
     source: "Optik Ders Atlası · Türkçe",
     caption: "Asal eksene paralel ışın odaktan (f), optik merkezden gelen kırılmadan geçer; 2f dışındaki cismin gerçek ve ters görüntüsü oluşur."
   },
+  phy_torque_machines: {
+    src: "images/phy_torque_machines.webp",
+    title: "Tork, Denge, Makaralar ve Basit Makineler",
+    source: "Fizik Formül Atlası · AYT Banko",
+    caption: "Kaldıraç dengesi, sabit vs hareketli makara, dişli/kasnak tur sayısı (n₁r₁ = n₂r₂), çıkrık, eğik düzlem ve vida."
+  },
+  phy_em_circular_shm: {
+    src: "images/phy_em_circular_shm.webp",
+    title: "Elektromanyetizma, Çembersel Hareket ve BHH",
+    source: "Fizik Formül Atlası · AYT Banko",
+    caption: "Paralel levhalar, transformatör, çembersel hız/merkezcil vektörleri, BHH T/6–T/12 süreleri ile yay ve basit sarkaç."
+  },
+  phy_waves_modern: {
+    src: "images/phy_waves_modern.webp",
+    title: "Young Girişimi, EM Spektrum ve Fotoelektrik Olay",
+    source: "Modern Fizik Atlası · AYT Banko",
+    caption: "Çift yarıkta saçak aralığı Δx, elektromanyetik spektrum enerji sırası, fotoelektrik E_k–f grafiği (eğim = h) ve radyoaktif bozunmalar."
+  },
+
+  // === KİMYA (TYT + AYT GÖRSEL & FORMÜL ATLASI) ===
   chem_periodic: {
     src: "images/chem_periodic.webp",
     title: "Periyodik Sistemde Özellik Değişimleri",
     source: "Genel Kimya Atlası · Türkçe",
     caption: "Soldan sağa iyonlaşma enerjisi ve elektron ilgisi artar, atom yarıçapı küçülür. Aşağı indikçe atom yarıçapı ve metalik özellik artar."
+  },
+  chem_bonds_phase: {
+    src: "images/chem_bonds_phase.webp",
+    title: "Kimyasal Bağlar ve Isınma – Hâl Değişimi Grafiği",
+    source: "Kimya Atlası · TYT Banko",
+    caption: "Güçlü (iyonik, kovalent, metalik) ve zayıf (H bağı, dipol-dipol, London) etkileşimler ile saf maddenin ısınma eğrisi."
+  },
+  chem_vsepr_hybrid: {
+    src: "images/chem_vsepr_hybrid.webp",
+    title: "VSEPR Molekül Geometrisi ve Hibritleşme",
+    source: "Kimya Atlası · AYT Banko",
+    caption: "Doğrusal (sp, 180°), düzlem üçgen (sp², 120°), düzgün dörtyüzlü (sp³, 109,5°), üçgen piramit (NH₃, 107°) ve kırık doğru (H₂O, 104,5°)."
+  },
+  chem_enthalpy_kinetics: {
+    src: "images/chem_enthalpy_kinetics.webp",
+    title: "Entalpi, Hız, Katalizör ve Denge Grafikleri",
+    source: "Kimya Atlası · AYT Banko",
+    caption: "Ekzotermik/endotermik PE eğrileri, katalizörün E_a düşürmesi (ΔH değişmez!), yavaş basamak ve Le Chatelier denge kuralları."
   },
   chem_galvanic: {
     src: "images/chem_galvanic.webp",
@@ -172,10 +322,30 @@ window.YKS_MEDIA = {
     source: "Elektrokimya Ders Atlası · Türkçe",
     caption: "Elektronlar dış devrede daima Anot (Çinko — yükseltgenme) → Katot (Bakır — indirgenme) yönüne akar."
   },
+  chem_organic_map: {
+    src: "images/chem_organic_map.webp",
+    title: "Organik Kimya Tepkime ve İzomer Haritası",
+    source: "Organik Kimya Atlası · AYT Banko",
+    caption: "Alkol→Aldehit/Keton→Karboksilik asit yükseltgenme zinciri, esterleşme, alkin→alken→alkan katılma ve fonksiyonel grup izomerleri."
+  },
+
+  // === COĞRAFYA (TYT + AYT HARİTA & ŞEMA ATLASI) ===
   cog_earth: {
     src: "images/cog_earth.webp",
     title: "Küresel Basınç Kuşakları ve Sürekli Rüzgârlar",
     source: "Klimatoloji & Coğrafya Atlası · Türkçe",
     caption: "0° Ekvatoral Alçak Basınç, 30° Dinamik Yüksek Basınç (çöller), 60° Dinamik Alçak Basınç ve Alize / Batı rüzgârları."
+  },
+  cog_isohips_rain_pyramids: {
+    src: "images/cog_isohips_rain_pyramids.webp",
+    title: "İzohips, 3 Yağış Türü ve Nüfus Piramitleri",
+    source: "Coğrafya Atlası · TYT Banko",
+    caption: "Vadi/sırt/çukur/zirve izohips okuma, yamaç-konveksiyonel-cephe yağışları ve 4 temel nüfus piramidi gelişmişlik yorumu."
+  },
+  cog_turkey_map_projects: {
+    src: "images/cog_turkey_map_projects.webp",
+    title: "Türkiye Ekonomi, Tarım, Maden ve Projeler Haritası",
+    source: "Coğrafya Atlası · AYT 1-2 Banko",
+    caption: "GAP, KOP, DOKAP, DAP, ZBK bölgesel kalkınma projeleri, bölge lideri tarım ürünleri ve Türkiye'nin stratejik maden dağılışı."
   }
 };
