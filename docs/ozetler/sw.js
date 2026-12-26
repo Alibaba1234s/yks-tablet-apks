@@ -1,10 +1,18 @@
-const CACHE = 'yks-ozetler-v4-1';
+const CACHE = 'yks-ozetler-v4-2';
 const CORE = [
   "./",
   "./index.html",
   "./manifest.json",
   "./icon-192.png",
   "./icon-512.png",
+  "./fonts/inter-400.woff2",
+  "./fonts/inter-500.woff2",
+  "./fonts/inter-600.woff2",
+  "./fonts/inter-700.woff2",
+  "./fonts/literata-400.woff2",
+  "./fonts/literata-500.woff2",
+  "./fonts/literata-600.woff2",
+  "./fonts/literata-700.woff2",
   "./data/atlas_media.js",
   "./data/ayt_bio.js",
   "./data/ayt_ea_sozel.js",
