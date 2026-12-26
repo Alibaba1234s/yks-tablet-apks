@@ -63,17 +63,28 @@ class TimerService : Service() {
         }
         val expiredItem = timer ?: TimerItem(timerId, "Zamanlayıcı", 60_000L, 0L, false)
 
-        // Math Alarm always takes priority: post silent finished notification without interrupting
+        // Math Alarm always takes priority: fulfill foreground contract cleanly before stopping
         if (AlarmService.isRingingActive) {
-            val nm = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-            val silent = NotificationCompat.Builder(this, AlarmContract.CHANNEL_ALARM_INFO)
+            val transientNotif = NotificationCompat.Builder(this, AlarmContract.CHANNEL_ALARM_INFO)
                 .setSmallIcon(android.R.drawable.ic_lock_idle_alarm)
                 .setContentTitle("Zamanlayıcı Bitti")
                 .setContentText(expiredItem.label.ifBlank { "Süre doldu" })
-                .setAutoCancel(true)
                 .build()
-            nm.notify(AlarmContract.NOTIF_ID_INFO_BASE + 800 + timerId, silent)
-            if (_expiredTimers.value.isEmpty()) stopSelf()
+            if (_expiredTimers.value.isEmpty()) {
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                    startForeground(
+                        AlarmContract.NOTIF_ID_TIMER_RINGING,
+                        transientNotif,
+                        ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK
+                    )
+                } else {
+                    startForeground(AlarmContract.NOTIF_ID_TIMER_RINGING, transientNotif)
+                }
+                stopForeground(STOP_FOREGROUND_REMOVE)
+                stopSelf()
+            }
+            val nm = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+            nm.notify(AlarmContract.NOTIF_ID_INFO_BASE + 800 + timerId, transientNotif)
             return
         }
 

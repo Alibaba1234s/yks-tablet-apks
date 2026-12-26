@@ -103,6 +103,7 @@ object JsonCodec {
         obj.put("isTestMode", session.isTestMode)
         obj.put("isSnoozeTrigger", session.isSnoozeTrigger)
         obj.put("queuedAlarmIds", JSONArray(session.queuedAlarmIds))
+        obj.put("coalescedAlarmIds", JSONArray(session.coalescedAlarmIds))
         return obj.toString()
     }
 
@@ -126,6 +127,14 @@ object JsonCodec {
                 }
             }
         }
+        val cArr = obj.optJSONArray("coalescedAlarmIds")
+        val coalesced = buildList {
+            if (cArr != null) {
+                for (i in 0 until cArr.length()) {
+                    add(cArr.getInt(i))
+                }
+            }
+        }
         ActiveRingingSession(
             alarmId = obj.getInt("alarmId"),
             triggerMillis = obj.getLong("triggerMillis"),
@@ -136,7 +145,8 @@ object JsonCodec {
             currentProblem = problem,
             isTestMode = obj.optBoolean("isTestMode", false),
             isSnoozeTrigger = obj.optBoolean("isSnoozeTrigger", false),
-            queuedAlarmIds = queued
+            queuedAlarmIds = queued,
+            coalescedAlarmIds = coalesced
         )
     }.getOrNull()
 

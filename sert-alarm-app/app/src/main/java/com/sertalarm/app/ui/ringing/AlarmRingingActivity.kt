@@ -196,6 +196,14 @@ class AlarmRingingActivity : ComponentActivity() {
         super.onResume()
         isForegroundVisible = true
         hideSystemBars()
+        val app = SertAlarmApp.from(this)
+        val restartId = com.sertalarm.app.domain.ServiceRecoveryPolicy.alarmIdToRestartForUi(
+            activeSession = app.alarmRepository.activeSession.value,
+            isServiceRunning = AlarmService.isRingingActive
+        )
+        if (restartId != null) {
+            AlarmService.resurrectActiveAlarm(this, restartId)
+        }
     }
 
     override fun onPause() {

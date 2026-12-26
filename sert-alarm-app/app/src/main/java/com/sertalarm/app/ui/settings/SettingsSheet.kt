@@ -74,7 +74,21 @@ fun SettingsSheet(onDismiss: () -> Unit) {
 
     val notifLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestPermission()
-    ) { health = PermissionHelper.checkHealth(context) }
+    ) { granted ->
+        health = PermissionHelper.checkHealth(context)
+        if (!granted && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            val activity = context as? android.app.Activity
+            val showRationale = activity?.let {
+                androidx.core.app.ActivityCompat.shouldShowRequestPermissionRationale(
+                    it,
+                    Manifest.permission.POST_NOTIFICATIONS
+                )
+            } ?: false
+            if (!showRationale) {
+                PermissionHelper.safeLaunchSettings(context, PermissionHelper.notificationSettingsIntent(context))
+            }
+        }
+    }
 
     ModalBottomSheet(
         onDismissRequest = onDismiss,
@@ -194,20 +208,20 @@ fun SettingsSheet(onDismiss: () -> Unit) {
                         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                             notifLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
                         } else {
-                            runCatching { context.startActivity(PermissionHelper.notificationSettingsIntent(context)) }
+                            PermissionHelper.safeLaunchSettings(context, PermissionHelper.notificationSettingsIntent(context))
                         }
                     }
                     PermissionRow("Kilit Ekranında Tam Ekran", health.fullScreenIntentGranted) {
-                        runCatching { context.startActivity(PermissionHelper.fullScreenIntentSettingsIntent(context)) }
+                        PermissionHelper.safeLaunchSettings(context, PermissionHelper.fullScreenIntentSettingsIntent(context))
                     }
                     PermissionRow("Kesin Alarm Zamanlama", health.exactAlarmGranted) {
-                        runCatching { context.startActivity(PermissionHelper.exactAlarmSettingsIntent(context)) }
+                        PermissionHelper.safeLaunchSettings(context, PermissionHelper.exactAlarmSettingsIntent(context))
                     }
                     PermissionRow("Üzerinde Göster (Home Kilidi)", health.overlayGranted) {
-                        runCatching { context.startActivity(PermissionHelper.overlaySettingsIntent(context)) }
+                        PermissionHelper.safeLaunchSettings(context, PermissionHelper.overlaySettingsIntent(context))
                     }
                     PermissionRow("Pil Kısıtlamasını Kaldır", health.batteryOptimizationIgnored) {
-                        runCatching { context.startActivity(PermissionHelper.batteryOptimizationIntent(context)) }
+                        PermissionHelper.safeLaunchSettings(context, PermissionHelper.batteryOptimizationIntent(context))
                     }
                 }
                 Spacer(modifier = Modifier.height(8.dp))

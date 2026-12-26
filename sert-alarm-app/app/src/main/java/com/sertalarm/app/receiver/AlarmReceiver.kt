@@ -1,6 +1,5 @@
 package com.sertalarm.app.receiver
 
-import android.app.NotificationManager
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
@@ -19,10 +18,7 @@ class AlarmReceiver : BroadcastReceiver() {
         val app = SertAlarmApp.from(context)
 
         if (action == AlarmContract.ACTION_CANCEL_SNOOZE) {
-            app.alarmScheduler.cancelSnooze(alarmId)
-            app.alarmRepository.clearSnooze(alarmId)
-            val nm = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-            nm.cancel(AlarmContract.NOTIF_ID_SNOOZE_BASE + alarmId)
+            app.cancelSnoozeEarly(alarmId)
             return
         }
 

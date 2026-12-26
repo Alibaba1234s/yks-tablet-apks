@@ -103,14 +103,28 @@ object PermissionHelper {
     }
 
     fun notificationSettingsIntent(context: Context): Intent {
-        return Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).apply {
-            putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)
+        return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).apply {
+                putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)
+            }
+        } else {
+            appDetailsIntent(context)
         }
     }
 
     fun appDetailsIntent(context: Context): Intent {
         return Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS).apply {
             data = Uri.parse("package:${context.packageName}")
+        }
+    }
+
+    fun safeLaunchSettings(context: Context, primaryIntent: Intent) {
+        runCatching {
+            context.startActivity(primaryIntent)
+        }.onFailure {
+            runCatching {
+                context.startActivity(appDetailsIntent(context))
+            }
         }
     }
 }

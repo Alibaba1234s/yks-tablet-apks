@@ -1,5 +1,6 @@
 package com.sertalarm.app.ui.navigation
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Row
@@ -64,6 +65,7 @@ fun MainShell(
             Row(
                 modifier = Modifier
                     .fillMaxSize()
+                    .background(MaterialTheme.colorScheme.background)
                     .safeDrawingPadding()
             ) {
                 NavigationRail(

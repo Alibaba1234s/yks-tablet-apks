@@ -139,8 +139,20 @@ fun AlarmsTab(
 
     val notifPermLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestPermission()
-    ) {
+    ) { granted ->
         health = PermissionHelper.checkHealth(context)
+        if (!granted && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            val activity = context as? android.app.Activity
+            val showRationale = activity?.let {
+                androidx.core.app.ActivityCompat.shouldShowRequestPermissionRationale(
+                    it,
+                    Manifest.permission.POST_NOTIFICATIONS
+                )
+            } ?: false
+            if (!showRationale) {
+                PermissionHelper.safeLaunchSettings(context, PermissionHelper.notificationSettingsIntent(context))
+            }
+        }
     }
 
     var editingAlarm by remember { mutableStateOf<AlarmItem?>(null) }
@@ -331,20 +343,20 @@ fun AlarmsTab(
                             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                                 notifPermLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
                             } else {
-                                runCatching { context.startActivity(PermissionHelper.notificationSettingsIntent(context)) }
+                                PermissionHelper.safeLaunchSettings(context, PermissionHelper.notificationSettingsIntent(context))
                             }
                         },
                         onRequestFullScreen = {
-                            runCatching { context.startActivity(PermissionHelper.fullScreenIntentSettingsIntent(context)) }
+                            PermissionHelper.safeLaunchSettings(context, PermissionHelper.fullScreenIntentSettingsIntent(context))
                         },
                         onRequestExactAlarm = {
-                            runCatching { context.startActivity(PermissionHelper.exactAlarmSettingsIntent(context)) }
+                            PermissionHelper.safeLaunchSettings(context, PermissionHelper.exactAlarmSettingsIntent(context))
                         },
                         onRequestOverlay = {
-                            runCatching { context.startActivity(PermissionHelper.overlaySettingsIntent(context)) }
+                            PermissionHelper.safeLaunchSettings(context, PermissionHelper.overlaySettingsIntent(context))
                         },
                         onRequestBattery = {
-                            runCatching { context.startActivity(PermissionHelper.batteryOptimizationIntent(context)) }
+                            PermissionHelper.safeLaunchSettings(context, PermissionHelper.batteryOptimizationIntent(context))
                         }
                     )
                 }
@@ -404,22 +416,19 @@ fun AlarmsTab(
                                 }
                             } else {
                                 app.alarmScheduler.cancelAlarm(alarm.id)
-                                app.alarmScheduler.cancelSnooze(alarm.id)
+                                app.clearSnoozeTriggerAndNotification(alarm.id)
                             }
                         },
                         onTest = {
                             AlarmService.startTestAlarm(context, alarm.id)
                         },
                         onCancelSnooze = {
-                            app.alarmScheduler.cancelSnooze(alarm.id)
-                            app.alarmRepository.clearSnooze(alarm.id)
-                            val nm = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-                            nm.cancel(AlarmContract.NOTIF_ID_SNOOZE_BASE + alarm.id)
+                            app.cancelSnoozeEarly(alarm.id)
                             scope.launch { snackbarHostState.showSnackbar("Erteleme iptal edildi") }
                         },
                         onDelete = {
                             app.alarmScheduler.cancelAlarm(alarm.id)
-                            app.alarmScheduler.cancelSnooze(alarm.id)
+                            app.clearSnoozeTriggerAndNotification(alarm.id)
                             app.alarmRepository.deleteAlarm(alarm.id)
                             scope.launch {
                                 val res = snackbarHostState.showSnackbar(
@@ -428,8 +437,8 @@ fun AlarmsTab(
                                     duration = SnackbarDuration.Short
                                 )
                                 if (res == SnackbarResult.ActionPerformed) {
-                                    app.alarmRepository.upsertAlarm(alarm)
-                                    if (alarm.enabled) app.alarmScheduler.scheduleAlarm(alarm)
+                                    app.alarmRepository.upsertAlarm(alarm.copy(snoozedUntilMillis = null))
+                                    if (alarm.enabled) app.alarmScheduler.scheduleAlarm(alarm.copy(snoozedUntilMillis = null))
                                 }
                             }
                         }
@@ -444,6 +453,7 @@ fun AlarmsTab(
             initialAlarm = target,
             isEditing = isEditingExisting,
             onSave = { saved ->
+                app.clearSnoozeTriggerAndNotification(saved.id)
                 app.alarmRepository.upsertAlarm(saved)
                 val trigger = app.alarmScheduler.scheduleAlarm(saved)
                 editingAlarm = null

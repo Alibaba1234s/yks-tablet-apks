@@ -62,7 +62,8 @@ data class ActiveRingingSession(
     val currentProblem: MathProblem? = null,
     val isTestMode: Boolean = false,
     val isSnoozeTrigger: Boolean = false,
-    val queuedAlarmIds: List<Int> = emptyList()
+    val queuedAlarmIds: List<Int> = emptyList(),
+    val coalescedAlarmIds: List<Int> = emptyList()
 )
 
 data class AppSettings(

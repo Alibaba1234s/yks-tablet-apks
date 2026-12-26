@@ -31,9 +31,13 @@ import com.sertalarm.app.SertAlarmApp
 import com.sertalarm.app.audio.AlarmSoundCatalog
 import com.sertalarm.app.audio.ResolvedAudioTarget
 import com.sertalarm.app.domain.AlarmQueuePolicy
+import com.sertalarm.app.domain.AlarmScheduleTransition
 import com.sertalarm.app.domain.AlarmSessionStateMachine
+import com.sertalarm.app.domain.ServiceRecoveryPolicy
+import com.sertalarm.app.domain.VolumeRampCalculator
 import com.sertalarm.app.model.ActiveRingingSession
 import com.sertalarm.app.model.AlarmItem
+import com.sertalarm.app.model.RingingStage
 import com.sertalarm.app.model.VibrationPattern
 import com.sertalarm.app.receiver.AlarmReceiver
 import com.sertalarm.app.scheduler.AlarmContract
@@ -65,6 +69,16 @@ class AlarmService : Service() {
             }
             ContextCompat.startForegroundService(context, intent)
         }
+
+        fun resurrectActiveAlarm(context: Context, alarmId: Int) {
+            val intent = Intent(context, AlarmService::class.java).apply {
+                action = ACTION_START_ALARM
+                putExtra(AlarmContract.EXTRA_ALARM_ID, alarmId)
+                putExtra(AlarmContract.EXTRA_IS_RESURRECT, true)
+                putExtra(AlarmContract.EXTRA_TRIGGER_MILLIS, System.currentTimeMillis())
+            }
+            ContextCompat.startForegroundService(context, intent)
+        }
     }
 
     private val handler = Handler(Looper.getMainLooper())
@@ -89,7 +103,8 @@ class AlarmService : Service() {
                 handleSafetyTimeout()
                 return
             }
-            enforceAlarmVolume()
+            enforceAlarmVolume(allowLowering = false)
+            applyMediaPlayerRampGain(now)
             if (!AlarmRingingActivity.isForegroundVisible) {
                 bringRingingUiToFront()
             }
@@ -100,9 +115,30 @@ class AlarmService : Service() {
     override fun onBind(intent: Intent?): IBinder? = null
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
-        val action = intent?.action ?: return START_NOT_STICKY
         val app = SertAlarmApp.from(this)
+        if (intent == null) {
+            // START_STICKY process-kill recovery: resume unresolved real alarm session immediately
+            val recoverId = ServiceRecoveryPolicy.alarmIdToResurrectOnNullIntent(
+                app.alarmRepository.activeSession.value
+            )
+            if (recoverId != null) {
+                val synthetic = Intent(this, AlarmService::class.java).apply {
+                    action = ACTION_START_ALARM
+                    putExtra(AlarmContract.EXTRA_ALARM_ID, recoverId)
+                    putExtra(AlarmContract.EXTRA_IS_RESURRECT, true)
+                    putExtra(
+                        AlarmContract.EXTRA_TRIGGER_MILLIS,
+                        app.alarmRepository.activeSession.value?.triggerMillis ?: System.currentTimeMillis()
+                    )
+                }
+                handleStartAlarm(app, synthetic)
+                return START_STICKY
+            }
+            stopSelf()
+            return START_NOT_STICKY
+        }
 
+        val action = intent.action ?: return START_NOT_STICKY
         when (action) {
             ACTION_START_ALARM -> handleStartAlarm(app, intent)
             ACTION_ENTER_SOLVING -> handleEnterSolving(app)
@@ -130,21 +166,29 @@ class AlarmService : Service() {
 
         val alarm = app.alarmRepository.findById(alarmId)
         if (alarm == null) {
+            // Fulfill Android 12-15 startForegroundService() contract even if alarm was deleted just before trigger
+            if (!isRingingActive) {
+                startForegroundWithType(buildMinimalFallbackNotification())
+            }
             stopSelfSafely()
             return
         }
 
-        // If another alarm is already ringing and this isn't a resurrection of the active one, queue it
         val existing = app.alarmRepository.activeSession.value
-        if (isRingingActive && existing != null && !isResurrect && !isTestMode) {
-            val updated = AlarmQueuePolicy.onIncomingAlarm(existing, alarmId, triggerMillis)
-            app.alarmRepository.saveActiveSession(updated)
-            return
+        if (isRingingActive && existing != null && !isResurrect) {
+            if (AlarmQueuePolicy.shouldPreemptActiveSession(existing, incomingIsTestMode = isTestMode)) {
+                // Real incoming alarm preempts active Test Et session immediately
+                stopAudioVibrationAndGuards()
+                app.alarmRepository.clearActiveSession()
+                isRingingActive = false
+            } else if (!isTestMode) {
+                val updated = AlarmQueuePolicy.onIncomingAlarm(existing, alarmId, triggerMillis)
+                app.alarmRepository.saveActiveSession(updated)
+                return
+            }
         }
 
-        // Cancel any previous snooze notification for this alarm
-        val nm = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-        nm.cancel(AlarmContract.NOTIF_ID_SNOOZE_BASE + alarmId)
+        app.clearSnoozeTriggerAndNotification(alarmId)
         app.alarmRepository.clearSnooze(alarmId)
         app.alarmScheduler.cancelResurrection(alarmId)
 
@@ -152,7 +196,6 @@ class AlarmService : Service() {
         val isUserUnlocked = isUserUnlockedSafe()
 
         val session: ActiveRingingSession = if (isResurrect && existing != null && existing.alarmId == alarmId) {
-            // Preserve Stage 2 / solved progress across process kill or reboot!
             existing
         } else {
             val resolved = AlarmSoundCatalog.resolvePlaybackTarget(
@@ -207,7 +250,6 @@ class AlarmService : Service() {
         val alarm = currentAlarm ?: app.alarmRepository.findById(session.alarmId) ?: return
         val stage2 = AlarmSessionStateMachine.enterSolvingStage(session, alarm)
         app.alarmRepository.saveActiveSession(stage2)
-        // Refresh notification so ongoing title reflects math challenge
         val nm = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
         nm.notify(AlarmContract.NOTIF_ID_ALARM_RINGING, buildRingingNotification(alarm, stage2))
     }
@@ -218,13 +260,29 @@ class AlarmService : Service() {
         val alarm = currentAlarm ?: app.alarmRepository.findById(session.alarmId)
 
         val (nextQueuedId, remainingQueue) = AlarmQueuePolicy.onActiveSnoozed(session)
+        val coalescedIds = session.coalescedAlarmIds
         stopAudioVibrationAndGuards()
 
         if (alarm != null && !session.isTestMode) {
             val snoozeUntil = System.currentTimeMillis() + alarm.snoozeMinutes * 60_000L
-            app.alarmRepository.setSnooze(alarm.id, snoozeUntil)
-            app.alarmScheduler.scheduleSnooze(alarm, snoozeUntil)
-            postSnoozeNotification(alarm, snoozeUntil)
+            val transition = AlarmScheduleTransition.onAlarmSnoozed(alarm, snoozeUntil)
+            if (transition.cancelResurrection) {
+                app.alarmScheduler.cancelResurrection(alarm.id)
+            }
+            app.alarmRepository.upsertAlarm(transition.updatedAlarm)
+            app.alarmScheduler.scheduleSnooze(transition.updatedAlarm, snoozeUntil)
+            if (transition.scheduleNextRegularOccurrence) {
+                app.alarmScheduler.scheduleAlarm(transition.updatedAlarm)
+            }
+            postSnoozeNotification(transition.updatedAlarm, snoozeUntil)
+        } else if (alarm != null) {
+            app.alarmScheduler.cancelResurrection(alarm.id)
+        }
+
+        // Coalesced same-minute backup alarms don't re-ring now, but repeating ones stay scheduled for next occurrence
+        for (coalescedId in coalescedIds) {
+            val backup = app.alarmRepository.findById(coalescedId) ?: continue
+            finalizeAlarmScheduleAfterDismiss(app, backup)
         }
 
         app.alarmRepository.clearActiveSession()
@@ -285,6 +343,7 @@ class AlarmService : Service() {
         val app = SertAlarmApp.from(this)
         val session = app.alarmRepository.activeSession.value
         val alarm = currentAlarm ?: session?.let { app.alarmRepository.findById(it.alarmId) }
+        val secondaryIds = session?.let { AlarmQueuePolicy.allSecondaryAlarmIds(it) } ?: emptyList()
 
         stopAudioVibrationAndGuards()
         app.alarmRepository.clearActiveSession()
@@ -298,12 +357,16 @@ class AlarmService : Service() {
                 body = "${formatTime(alarm.hour, alarm.minute)} ${alarm.label.ifBlank { "alarmı" }} zaman aşımına uğradı."
             )
         }
+        for (secId in secondaryIds) {
+            val secAlarm = app.alarmRepository.findById(secId) ?: continue
+            finalizeAlarmScheduleAfterDismiss(app, secAlarm)
+        }
         stopSelfSafely()
     }
 
     private fun finalizeAlarmScheduleAfterDismiss(app: SertAlarmApp, alarm: AlarmItem) {
         app.alarmScheduler.cancelResurrection(alarm.id)
-        app.alarmScheduler.cancelSnooze(alarm.id)
+        app.clearSnoozeTriggerAndNotification(alarm.id)
         app.alarmRepository.clearSnooze(alarm.id)
         if (alarm.repeatDays.isEmpty()) {
             app.alarmRepository.toggleAlarm(alarm.id, false)
@@ -327,12 +390,13 @@ class AlarmService : Service() {
         targetVolumeIndex = ((maxVol * alarm.volumePercent) / 100f).toInt().coerceIn(1, maxVol)
         rampStartMillis = System.currentTimeMillis()
         rampDurationMs = alarm.gradualRampSeconds * 1_000L
-        enforceAlarmVolume()
+        // Set exact configured target volume (supports sub-100% slider; restored on dismiss)
+        enforceAlarmVolume(allowLowering = true)
 
         if (volumeObserver == null) {
             val observer = object : ContentObserver(handler) {
                 override fun onChange(selfChange: Boolean) {
-                    if (isRingingActive) enforceAlarmVolume()
+                    if (isRingingActive) enforceAlarmVolume(allowLowering = false)
                 }
             }
             runCatching {
@@ -386,6 +450,7 @@ class AlarmService : Service() {
         }
 
         mediaPlayer = player
+        applyMediaPlayerRampGain(System.currentTimeMillis())
         runCatching { player.start() }
     }
 
@@ -395,20 +460,24 @@ class AlarmService : Service() {
         afd.use { player.setDataSource(it.fileDescriptor, it.startOffset, it.length) }
     }
 
-    private fun enforceAlarmVolume() {
+    private fun enforceAlarmVolume(allowLowering: Boolean) {
+        if (targetVolumeIndex <= 0) return
         val am = getSystemService(Context.AUDIO_SERVICE) as AudioManager
-        val desired = if (rampDurationMs > 0L) {
-            val elapsed = (System.currentTimeMillis() - rampStartMillis).coerceAtLeast(0L)
-            val progress = (elapsed.toFloat() / rampDurationMs.toFloat()).coerceIn(0.25f, 1f)
-            (targetVolumeIndex * progress).toInt().coerceIn(1, targetVolumeIndex)
-        } else {
-            targetVolumeIndex
-        }
-        if (desired > 0 && am.getStreamVolume(AudioManager.STREAM_ALARM) < desired) {
+        val current = am.getStreamVolume(AudioManager.STREAM_ALARM)
+        val shouldSet = if (allowLowering) current != targetVolumeIndex else current < targetVolumeIndex
+        if (shouldSet) {
             runCatching {
-                am.setStreamVolume(AudioManager.STREAM_ALARM, desired, 0)
+                am.setStreamVolume(AudioManager.STREAM_ALARM, targetVolumeIndex, 0)
             }
         }
+    }
+
+    private fun applyMediaPlayerRampGain(nowMillis: Long) {
+        val gain = VolumeRampCalculator.computePlayerGain(
+            elapsedMs = nowMillis - rampStartMillis,
+            rampDurationMs = rampDurationMs
+        )
+        runCatching { mediaPlayer?.setVolume(gain, gain) }
     }
 
     private fun restoreAlarmVolume() {
@@ -510,6 +579,15 @@ class AlarmService : Service() {
         runCatching { startActivity(intent) }
     }
 
+    private fun buildMinimalFallbackNotification(): Notification {
+        return NotificationCompat.Builder(this, AlarmContract.CHANNEL_ALARM_CRITICAL)
+            .setSmallIcon(android.R.drawable.ic_lock_idle_alarm)
+            .setContentTitle("Sert Alarm")
+            .setContentText("Alarm kapatılıyor...")
+            .setCategory(NotificationCompat.CATEGORY_ALARM)
+            .build()
+    }
+
     private fun buildRingingNotification(alarm: AlarmItem, session: ActiveRingingSession): Notification {
         val fullScreenIntent = Intent(this, AlarmRingingActivity::class.java).apply {
             flags = Intent.FLAG_ACTIVITY_NEW_TASK or
@@ -524,10 +602,10 @@ class AlarmService : Service() {
         )
         val timeText = formatTime(alarm.hour, alarm.minute)
         val title = if (alarm.label.isNotBlank()) "$timeText · ${alarm.label}" else "$timeText · Sert Alarm"
-        val body = if (session.stage.name == "SOLVING") {
+        val body = if (session.stage == RingingStage.SOLVING) {
             "Matematik sorusunu çöz (${session.solvedQuestions + 1}/${session.totalQuestions})"
         } else {
-            "Kapatmak için işlemi çözün veya 5 dk erteleyin"
+            "Kapatmak için işlemi çözün veya ${alarm.snoozeMinutes} dk erteleyin"
         }
 
         return NotificationCompat.Builder(this, AlarmContract.CHANNEL_ALARM_CRITICAL)
@@ -595,15 +673,11 @@ class AlarmService : Service() {
     }
 
     private fun stopAudioOnly() {
-        runCatching {
-            loudnessEnhancer?.enabled = false
-            loudnessEnhancer?.release()
-        }
+        runCatching { loudnessEnhancer?.enabled = false }
+        runCatching { loudnessEnhancer?.release() }
         loudnessEnhancer = null
-        runCatching {
-            mediaPlayer?.stop()
-            mediaPlayer?.release()
-        }
+        runCatching { mediaPlayer?.stop() }
+        runCatching { mediaPlayer?.release() }
         mediaPlayer = null
     }
 

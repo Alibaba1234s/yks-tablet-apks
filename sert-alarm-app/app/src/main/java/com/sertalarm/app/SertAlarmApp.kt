@@ -32,6 +32,8 @@ class SertAlarmApp : Application() {
         private set
     lateinit var timerScheduler: TimerScheduler
         private set
+    val stopwatchStateHolder: com.sertalarm.app.data.StopwatchStateHolder =
+        com.sertalarm.app.data.StopwatchStateHolder()
 
     override fun onCreate() {
         super.onCreate()
@@ -45,6 +47,24 @@ class SertAlarmApp : Application() {
         alarmScheduler = AlarmScheduler(deviceProtectedContext)
         timerScheduler = TimerScheduler(deviceProtectedContext)
         ensureNotificationChannels()
+    }
+
+    fun clearSnoozeTriggerAndNotification(alarmId: Int) {
+        alarmScheduler.cancelSnooze(alarmId)
+        val nm = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+        nm.cancel(AlarmContract.NOTIF_ID_SNOOZE_BASE + alarmId)
+    }
+
+    fun cancelSnoozeEarly(alarmId: Int) {
+        clearSnoozeTriggerAndNotification(alarmId)
+        val alarm = alarmRepository.findById(alarmId) ?: return
+        val transition = com.sertalarm.app.domain.AlarmScheduleTransition.onSnoozeCancelledEarly(alarm)
+        alarmRepository.upsertAlarm(transition.updatedAlarm)
+        if (transition.rescheduleRegular) {
+            alarmScheduler.scheduleAlarm(transition.updatedAlarm)
+        } else if (transition.cancelRegular) {
+            alarmScheduler.cancelAlarm(alarmId)
+        }
     }
 
     private fun ensureNotificationChannels() {
