@@ -1,18 +1,18 @@
-# YKS Tablet Uygulamaları (Huawei MatePad 11.5)
+# YKS Tablet & Telefon Uygulamaları (Huawei MatePad 11.5 & Tecno Spark 10 Pro)
 
-Huawei MatePad 11.5 (Google Play Servisleri olmadan / HarmonyOS uyumlu) için derlenmiş **2 ayrı imzalı Android APK** uygulaması:
+Hem **Huawei MatePad 11.5** (HarmonyOS / GMS'siz tablet) hem de **Tecno Spark 10 Pro** (6.8" 1080×2460 FHD+ delikli ekranlı Android telefon) için uyumlu **2 ayrı imzalı Android APK**:
 
-## 1. YKS Programım (`YKS-Programim-v1.0.apk` · `com.yksprogramim.app`)
-- Canlı [`yksprogramim.ali-kenar2008.workers.dev`](https://yksprogramim.ali-kenar2008.workers.dev) (1. versiyon) sitesini tam yetkili yerel Android kabuğu içinde çalıştırır.
+## 1. YKS Programım v1.1 (`YKS-Programim-v1.1.apk` · `com.yksprogramim.app`)
+- Canlı [`yksprogramim.ali-kenar2008.workers.dev`](https://yksprogramim.ali-kenar2008.workers.dev) (1. versiyon) sitesini tam yetkili yerel Android uygulaması olarak çalıştırır.
 - E-posta/şifre ile kalıcı Firebase oturumu ve mevcut ders programınla bulut senkronizasyonu.
-- Soru fotoğrafı / profil görseli yükleme (kamera + galeri), dosya/yedek dışa aktarma (`Downloads`), zamanlayıcı bildirimleri, ses/AudioContext, tam ekran video ve M-Pencil çizim desteği.
+- Kamera/galeri soru & profil fotoğrafı yükleme, yedek dışa aktarma, bildirimler, ses, tam ekran video.
+- **v1.1 Yeniliği:** Tecno Spark 10 Pro delikli ekran (`displayCutout`) koruması, sabit `textZoom=100` ve hem telefon hem tablet ekran yoğunluklarına tam uyum.
 
-## 2. YKS Özetler — TYT + AYT v2.0 (`YKS-Ozetler-TYT-AYT-v2.0.apk` · `com.yksozet.app`)
-- **Tam siyah (`#000000`) sade tasarım**, ferah tipografi ve MatePad 11.5 geniş ekranına özel **kategorili ağaç menü** (Alan → Ders → Numaralı Konu).
-- **29 Gerçek Tıbbi & Üniversite Kaynak Görseli (Çevrimdışı):** Blausen Medical 3D Atlas, OpenStax Anatomy & Physiology, Campbell Biology ve Wikimedia Türkçe Tıp Atlası görselleri + Türkçe MEB terim anahtarları ve %300'e kadar yakınlaştırılabilir tam ekran lightbox.
-- **Tüm TYT ve AYT dersleri (19 ders, 64 konu):** Biyoloji, Fizik, Kimya, Matematik, Geometri, Türkçe, Edebiyat, Tarih 1-2, Coğrafya 1-2, Felsefe Grubu ve Din Kültürü.
-- Anlık arama, okundu/favori takibi, ayrı Görsel Atlas galerisi ve %100 çevrimdışı çalışma.
-
-## Huawei MatePad 11.5 Kurulum
-1. Bu reponun **Releases** bölümünden iki `.apk` dosyasını tabletine indir.
-2. İndirilen `.apk` dosyasına dokun; gerekirse **Harici Kaynaklardan Uygulama Yüklemeye İzin Ver** seçeneğini onayla ve **Yükle** de.
+## 2. YKS Özetler — TYT + AYT v3.0 (`YKS-Ozetler-TYT-AYT-v3.0.apk` · `com.yksozet.app`)
+- **29 Gerçek Tıbbi & Üniversite Kaynak Görseli (%100 Türkçe Etiketli):** Blausen Medical 3D Atlas, OpenStax Anatomy & Physiology, Campbell Biology ve Wikimedia Tıp Atlası görsellerinin tamamındaki İngilizce yazılar Türkçeye çevrildi + %350'ye kadar yakınlaştırma.
+- **Büyük & Belirgin Başlıklar + Özelleştirilebilir Ayarlar (`⚙️`):**
+  - **Tema Seçimi:** Tam Siyah (`#000000`) veya Saf Beyaz (`#FFFFFF`) — Android durum & gezinme çubuğu da canlı güncellenir.
+  - **Başlık Rengi:** 8 hazır renk paleti + özel renk seçici (`<input type="color">`).
+  - **Yazı Boyutu:** `13px – 24px` aralığında ayarlanabilir.
+- **Kategorili Ağaç Menü & Çift Cihaz Uyumu:** MatePad 11.5'te sol ağaç menü + ferah okuma ekranı; Tecno Spark 10 Pro'da çekmece menü + tek sütun dokunmatik mobil düzen.
+- **19 Ders (10 TYT + 9 AYT), 64 Kapsamlı Konu** · %100 çevrimdışı.
