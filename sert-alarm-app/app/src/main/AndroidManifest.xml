@@ -22,6 +22,40 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.SertAlarm">
 
+        <activity
+            android:name=".ui.ringing.AlarmRingingActivity"
+            android:directBootAware="true"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:launchMode="singleInstance"
+            android:showOnLockScreen="true"
+            android:showWhenLocked="true"
+            android:taskAffinity="com.sertalarm.app.ringing"
+            android:turnScreenOn="true" />
+
+        <activity
+            android:name=".ui.ringing.TimerRingingActivity"
+            android:directBootAware="true"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:launchMode="singleInstance"
+            android:showOnLockScreen="true"
+            android:showWhenLocked="true"
+            android:taskAffinity="com.sertalarm.app.timer_ringing"
+            android:turnScreenOn="true" />
+
+        <service
+            android:name=".service.AlarmService"
+            android:directBootAware="true"
+            android:exported="false"
+            android:foregroundServiceType="mediaPlayback" />
+
+        <service
+            android:name=".service.TimerService"
+            android:directBootAware="true"
+            android:exported="false"
+            android:foregroundServiceType="mediaPlayback" />
+
         <receiver
             android:name=".receiver.AlarmReceiver"
             android:directBootAware="true"

@@ -1,12 +1,12 @@
 package com.sertalarm.app.receiver
 
 import android.content.BroadcastReceiver
-import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import androidx.core.content.ContextCompat
 import com.sertalarm.app.SertAlarmApp
 import com.sertalarm.app.scheduler.AlarmContract
+import com.sertalarm.app.service.AlarmService
 
 class BootReceiver : BroadcastReceiver() {
 
@@ -25,12 +25,10 @@ class BootReceiver : BroadcastReceiver() {
         app.alarmScheduler.rescheduleAll(app.alarmRepository.alarms.value)
         app.timerScheduler.rescheduleAll(app.timerRepository.timers.value)
 
-        // If device rebooted mid-alarm before user solved math, resurrect active session
         val activeSession = app.alarmRepository.activeSession.value
         if (activeSession != null && !activeSession.isTestMode) {
-            val serviceIntent = Intent().apply {
-                component = ComponentName(context.packageName, AlarmContract.ALARM_SERVICE_CLASS)
-                this.action = AlarmContract.ACTION_START_ALARM
+            val serviceIntent = Intent(context, AlarmService::class.java).apply {
+                this.action = AlarmService.ACTION_START_ALARM
                 putExtra(AlarmContract.EXTRA_ALARM_ID, activeSession.alarmId)
                 putExtra(AlarmContract.EXTRA_IS_RESURRECT, true)
                 putExtra(AlarmContract.EXTRA_TRIGGER_MILLIS, activeSession.triggerMillis)

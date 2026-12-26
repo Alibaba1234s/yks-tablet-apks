@@ -2,12 +2,12 @@ package com.sertalarm.app.receiver
 
 import android.app.NotificationManager
 import android.content.BroadcastReceiver
-import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import androidx.core.content.ContextCompat
 import com.sertalarm.app.SertAlarmApp
 import com.sertalarm.app.scheduler.AlarmContract
+import com.sertalarm.app.service.AlarmService
 
 class AlarmReceiver : BroadcastReceiver() {
 
@@ -26,9 +26,8 @@ class AlarmReceiver : BroadcastReceiver() {
             return
         }
 
-        val serviceIntent = Intent().apply {
-            component = ComponentName(context.packageName, AlarmContract.ALARM_SERVICE_CLASS)
-            this.action = AlarmContract.ACTION_START_ALARM
+        val serviceIntent = Intent(context, AlarmService::class.java).apply {
+            this.action = AlarmService.ACTION_START_ALARM
             putExtra(AlarmContract.EXTRA_ALARM_ID, alarmId)
             putExtra(
                 AlarmContract.EXTRA_IS_SNOOZE,
