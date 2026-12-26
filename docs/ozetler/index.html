@@ -1,0 +1,1575 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="black">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<link rel="manifest" href="manifest.json" />
+<meta name="theme-color" content="#000000" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<link rel="icon" href="icon-192.png" />
+<link rel="apple-touch-icon" href="icon-192.png" />
+<title>YKS Özetler — TYT &amp; AYT</title>
+<style>
+  :root {
+    --bg: #000000;
+    --surface: #0c0c10;
+    --surface-2: #15151c;
+    --surface-3: #1e1e27;
+    --border: #252530;
+    --border-soft: #1a1a22;
+    --text: #fafafa;
+    --text-soft: #e8e8ed;
+    --text-muted: #a1a1aa;
+    --heading-color: #10b981;
+    --heading-tint: rgba(16, 185, 129, 0.16);
+    --ok: #22c55e;
+    --ok-bg: rgba(34, 197, 94, 0.15);
+    --warn: #f87171;
+    --warn-bg: rgba(248, 113, 113, 0.13);
+    --info: #38bdf8;
+    --info-bg: rgba(56, 189, 248, 0.13);
+    --gold: #f59e0b;
+    --gold-bg: rgba(245, 158, 11, 0.15);
+    --font-size: 16px;
+    --body-weight: 500;
+    --bold-weight: 700;
+  }
+
+  [data-theme="white"] {
+    --bg: #ffffff;
+    --surface: #f8fafc;
+    --surface-2: #f1f5f9;
+    --surface-3: #e2e8f0;
+    --border: #cbd5e1;
+    --border-soft: #e2e8f0;
+    --text: #0f172a;
+    --text-soft: #1e293b;
+    --text-muted: #475569;
+    --ok: #15803d;
+    --ok-bg: #dcfce7;
+    --warn: #dc2626;
+    --warn-bg: #fef2f2;
+    --info: #0284c7;
+    --info-bg: #f0f9ff;
+    --gold: #b45309;
+    --gold-bg: #fef3c7;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
+  html, body {
+    margin: 0; padding: 0; height: 100%; overflow: hidden;
+    background: var(--bg); color: var(--text);
+    font-family: "Roboto", "Noto Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-weight: var(--body-weight);
+    text-rendering: optimizeLegibility;
+  }
+
+  button, input { font-family: inherit; }
+
+  .app-shell { display: flex; height: 100vh; width: 100vw; overflow: hidden; background: var(--bg); }
+
+  /* ===== SIDEBAR: Categorized Tree ===== */
+  .sidebar {
+    width: 316px; min-width: 316px; height: 100%;
+    background: var(--surface); border-right: 1px solid var(--border);
+    display: flex; flex-direction: column;
+    transition: margin-left 0.2s ease, transform 0.2s ease;
+    z-index: 30;
+  }
+  .sidebar.collapsed { margin-left: -316px; }
+
+  .sb-top { padding: 15px 14px 12px; border-bottom: 1px solid var(--border); }
+  .brand-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 11px; gap: 8px; }
+  .brand-title { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; color: var(--heading-color); }
+  .progress-pill {
+    font-size: 11.5px; font-weight: 700; color: var(--heading-color);
+    background: var(--heading-tint); padding: 4px 10px; border-radius: 999px;
+  }
+
+  .exam-switch {
+    display: grid; grid-template-columns: 1fr 1fr 1.35fr; gap: 4px;
+    background: var(--bg); padding: 4px; border-radius: 10px; border: 1px solid var(--border);
+    margin-bottom: 10px;
+  }
+  .exam-btn {
+    border: none; background: transparent; color: var(--text-muted);
+    min-height: 36px; padding: 7px 4px; border-radius: 7px;
+    font-size: 12.5px; font-weight: 700; cursor: pointer;
+    line-height: 1.2;
+  }
+  .exam-btn.active { background: var(--heading-color); color: #ffffff; font-weight: 800; }
+
+  .search-input {
+    width: 100%; padding: 10px 12px; border-radius: 9px;
+    border: 1px solid var(--border); background: var(--bg); color: var(--text);
+    font-size: 13.5px; font-weight: var(--body-weight); outline: none;
+  }
+  .search-input:focus { border-color: var(--heading-color); }
+  .search-input::placeholder { color: var(--text-muted); }
+
+  .tree-scroll { flex: 1; overflow-y: auto; padding: 12px 10px 20px; }
+
+  .cat-block { margin-bottom: 18px; }
+  .cat-label {
+    font-size: 11.5px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--heading-color); padding: 4px 10px 8px; display: flex; align-items: center; gap: 8px;
+  }
+  .cat-label::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+
+  .subj-group { margin-bottom: 5px; }
+  .subj-row {
+    width: 100%; border: none; background: transparent; color: var(--text);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 11px; border-radius: 10px; cursor: pointer; text-align: left;
+    font-size: 14.5px; font-weight: 700;
+  }
+  .subj-row:hover { background: var(--surface-2); }
+  .subj-row.open { background: var(--surface-2); }
+  .subj-row.past-active {
+    background: var(--heading-tint); border: 1px solid var(--heading-color); color: var(--text);
+  }
+  .subj-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .subj-dot { width: 9px; height: 9px; border-radius: 999px; flex-shrink: 0; }
+  .subj-right { display: flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 700; color: var(--text-muted); flex-shrink: 0; }
+  .chev { font-size: 14px; transition: transform 0.15s; }
+  .subj-row.open .chev { transform: rotate(90deg); color: var(--heading-color); }
+
+  .topic-branch {
+    margin: 4px 0 8px 18px; padding-left: 10px;
+    border-left: 2px solid var(--border);
+    display: flex; flex-direction: column; gap: 4px;
+  }
+  .topic-row {
+    display: flex; align-items: flex-start; gap: 8px;
+    padding: 9px 10px; border-radius: 9px; cursor: pointer;
+    color: var(--text-soft); font-size: 13.5px; font-weight: var(--body-weight); line-height: 1.42;
+  }
+  .topic-row:hover { background: var(--surface-2); color: var(--text); }
+  .topic-row.active {
+    background: var(--heading-tint); color: var(--text); font-weight: 700;
+    border: 1px solid var(--heading-color);
+  }
+  .topic-num { font-size: 11px; font-family: monospace; font-weight: 700; color: var(--text-muted); margin-top: 2px; flex-shrink: 0; }
+  .topic-row.active .topic-num { color: var(--heading-color); font-weight: 800; }
+  .topic-name { flex: 1; }
+  .topic-icons { display: flex; gap: 4px; font-size: 11px; flex-shrink: 0; }
+
+  .sb-footer {
+    padding: 10px 12px; border-top: 1px solid var(--border);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+    background: var(--bg);
+  }
+  .footer-btn {
+    border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+    min-height: 38px; padding: 8px 6px; border-radius: 9px; font-size: 12.5px; font-weight: 700;
+    cursor: pointer; text-align: center;
+  }
+  .footer-btn.active { border-color: var(--heading-color); background: var(--heading-tint); color: var(--heading-color); }
+
+  /* ===== MAIN READER ===== */
+  .main-pane { flex: 1; display: flex; flex-direction: column; min-width: 0; height: 100%; background: var(--bg); }
+
+  .topbar {
+    min-height: 56px; padding: 6px 14px;
+    background: var(--bg); border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .tb-left, .tb-right { display: flex; align-items: center; gap: 6px; min-width: 0; }
+  .btn {
+    border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+    min-height: 38px; min-width: 38px; padding: 6px 11px; border-radius: 10px;
+    font-size: 13px; font-weight: 700; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    white-space: nowrap; line-height: 1.2;
+  }
+  .btn.active { background: var(--heading-color); color: #ffffff; border-color: var(--heading-color); }
+  .crumb {
+    font-size: 13.5px; font-weight: 700; color: var(--text-muted);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+
+  .reader-scroll { flex: 1; overflow-y: auto; padding: 28px 36px 88px; }
+  .article {
+    max-width: 880px; margin: 0 auto;
+    font-size: var(--font-size); font-weight: var(--body-weight); line-height: 1.78;
+  }
+
+  /* ===== BIG, UNMISTAKABLE HEADINGS ===== */
+  .hero { margin-bottom: 30px; padding-bottom: 22px; border-bottom: 2px solid var(--border); }
+  .hero-meta {
+    display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px;
+    font-size: 12px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase;
+  }
+  .meta-chip {
+    padding: 5px 11px; border-radius: 7px;
+    background: var(--heading-tint); color: var(--heading-color);
+  }
+  .meta-chip.muted { background: var(--surface-2); color: var(--text-muted); }
+  .meta-chip.gold { background: var(--gold-bg); color: var(--gold); }
+
+  .hero h1 {
+    margin: 0 0 12px;
+    font-size: 2.08em; line-height: 1.22; font-weight: 800;
+    letter-spacing: -0.02em; text-wrap: balance;
+    color: var(--heading-color);
+  }
+  .hero p { margin: 0; color: var(--text-soft); font-size: 1.02em; font-weight: var(--body-weight); line-height: 1.72; }
+
+  .back-past-btn {
+    margin-bottom: 14px; border: 1px solid var(--heading-color);
+    background: var(--heading-tint); color: var(--heading-color);
+    padding: 7px 13px; border-radius: 9px; font-size: 13px; font-weight: 700; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+
+  /* Section Headings: LARGE, BOLD, DISTINCT */
+  .section { margin-bottom: 36px; }
+  .section-title {
+    font-size: 1.38em;
+    line-height: 1.32;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+    color: var(--heading-color);
+    margin: 0 0 16px;
+    padding: 6px 0 10px 14px;
+    border-left: 4px solid var(--heading-color);
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* Note Cards: Clear Concept Sub-headings */
+  .note-stack { display: flex; flex-direction: column; gap: 14px; }
+  .note-item {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 14px; padding: 16px 20px;
+  }
+  .note-head {
+    font-weight: 800;
+    color: var(--heading-color);
+    font-size: 1.1em;
+    line-height: 1.35;
+    text-wrap: balance;
+    margin-bottom: 8px;
+    display: flex; align-items: center; gap: 9px;
+  }
+  .note-head::before {
+    content: ""; width: 8px; height: 8px; border-radius: 999px;
+    background: var(--heading-color); flex-shrink: 0;
+  }
+  .note-text { color: var(--text-soft); font-size: 0.98em; font-weight: var(--body-weight); line-height: 1.78; }
+  .note-sublines { display: flex; flex-direction: column; gap: 8px; margin-top: 6px; }
+  .note-subline { padding-left: 12px; border-left: 2px solid var(--border); color: var(--text-soft); font-weight: var(--body-weight); line-height: 1.74; }
+  .note-plain { color: var(--text-soft); font-weight: var(--body-weight); line-height: 1.78; }
+  .note-item strong { color: var(--text); font-weight: var(--bold-weight); }
+
+  /* Real Textbook & Formula Atlas Card */
+  .atlas-grid { display: flex; flex-direction: column; gap: 22px; margin: 22px 0 36px; }
+  .atlas-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 16px; overflow: hidden;
+  }
+  .atlas-header {
+    padding: 14px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .atlas-title-wrap { min-width: 0; }
+  .atlas-title { font-size: 1.06em; font-weight: 800; color: var(--heading-color); line-height: 1.35; }
+  .atlas-source { font-size: 12px; color: var(--text-muted); margin-top: 3px; font-weight: 700; }
+  .zoom-pill {
+    border: 1px solid var(--heading-color); background: var(--heading-tint); color: var(--heading-color);
+    min-height: 34px; padding: 6px 13px; border-radius: 9px; font-size: 12.5px; font-weight: 700;
+    cursor: pointer; white-space: nowrap;
+  }
+  .atlas-plate {
+    background: #ffffff; padding: 12px; display: flex; justify-content: center; cursor: zoom-in;
+  }
+  .atlas-plate img {
+    max-width: 100%; max-height: 500px; width: auto; height: auto; object-fit: contain; display: block;
+  }
+  .atlas-body { padding: 14px 18px 16px; }
+  .atlas-caption { margin: 0; font-size: 0.92em; font-weight: var(--body-weight); color: var(--text-soft); line-height: 1.65; }
+
+  /* Filter Pills (Atlas & Past Exams) */
+  .filter-bar {
+    display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px;
+  }
+  .filter-pill {
+    border: 1px solid var(--border); background: var(--surface-2); color: var(--text-soft);
+    min-height: 36px; padding: 6px 13px; border-radius: 999px;
+    font-size: 13px; font-weight: 700; cursor: pointer;
+  }
+  .filter-pill.active {
+    background: var(--heading-color); border-color: var(--heading-color); color: #ffffff; font-weight: 800;
+  }
+
+  /* Tables with Sticky First Column for Mobile Horizontal Scroll */
+  .table-box {
+    overflow-x: auto; -webkit-overflow-scrolling: touch;
+    border-radius: 13px; border: 1px solid var(--border); background: var(--surface);
+    position: relative;
+  }
+  table { width: 100%; min-width: 540px; border-collapse: separate; border-spacing: 0; font-size: 0.92em; line-height: 1.62; }
+  th {
+    background: var(--surface-2); color: var(--heading-color); text-align: left;
+    padding: 12px 13px; font-weight: 800; font-size: 1em; border-bottom: 1px solid var(--border);
+  }
+  td {
+    padding: 11px 13px; border-bottom: 1px solid var(--border-soft);
+    color: var(--text-soft); font-weight: var(--body-weight); vertical-align: top;
+  }
+  td:first-child, tbody th {
+    color: var(--text); font-weight: 700;
+    position: sticky; left: 0; z-index: 2;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+  }
+  thead th:first-child {
+    position: sticky; left: 0; z-index: 3;
+    background: var(--surface-2);
+    border-right: 1px solid var(--border);
+  }
+  tr:last-child td, tr:last-child tbody th { border-bottom: none; }
+
+  /* ===== PAST EXAMS (2020-2026) TABLE & QUIZ ===== */
+  .past-table { min-width: 650px; }
+  .past-table th.yr-col, .past-table td.yr-col {
+    text-align: center; padding: 10px 7px; white-space: nowrap; font-variant-numeric: tabular-nums;
+  }
+  .past-table td.yr-zero { color: var(--text-muted); opacity: 0.45; font-weight: 500; }
+  .past-table td.yr-hi { color: var(--heading-color); font-weight: 800; }
+  .past-table td.yr-total {
+    text-align: center; font-weight: 800; color: var(--text); background: var(--surface-2);
+    font-variant-numeric: tabular-nums;
+  }
+  .past-topic-cell {
+    min-width: 195px; max-width: 260px; cursor: pointer;
+  }
+  .past-topic-title { display: block; color: var(--text); font-weight: 700; line-height: 1.38; }
+  .past-badge {
+    display: inline-block; margin-top: 4px; padding: 2px 7px; border-radius: 6px;
+    font-size: 11px; font-weight: 800;
+  }
+  .past-badge.hot { background: var(--warn-bg); color: var(--warn); }
+  .past-badge.med { background: var(--gold-bg); color: var(--gold); }
+  .goto-btn {
+    border: 1px solid var(--heading-color); background: var(--heading-tint); color: var(--heading-color);
+    padding: 5px 10px; border-radius: 8px; font-size: 12px; font-weight: 700;
+    cursor: pointer; white-space: nowrap;
+  }
+
+  .quiz-head-bar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 10px; margin-bottom: 14px; padding: 12px 16px;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 13px;
+  }
+  .score-pills { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 13px; font-weight: 700; }
+  .score-chip { padding: 4px 10px; border-radius: 8px; }
+  .score-chip.ok { background: var(--ok-bg); color: var(--ok); }
+  .score-chip.bad { background: var(--warn-bg); color: var(--warn); }
+  .score-chip.neutral { background: var(--surface-2); color: var(--text-soft); }
+
+  .q-list { display: flex; flex-direction: column; gap: 18px; }
+  .q-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 15px; padding: 18px 20px;
+  }
+  .q-meta {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 8px; margin-bottom: 12px;
+  }
+  .q-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+  .q-year {
+    background: var(--heading-color); color: #ffffff;
+    padding: 3px 10px; border-radius: 7px; font-size: 12.5px; font-weight: 800;
+  }
+  .q-tag {
+    background: var(--surface-2); color: var(--text-soft); border: 1px solid var(--border);
+    padding: 3px 10px; border-radius: 7px; font-size: 12px; font-weight: 700;
+  }
+  .q-stem {
+    margin: 0 0 14px; font-size: 1.02em; font-weight: 600; color: var(--text); line-height: 1.72;
+  }
+  .q-opts { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+  .q-opt {
+    width: 100%; text-align: left;
+    border: 1.5px solid var(--border); background: var(--surface-2); color: var(--text);
+    padding: 11px 14px; border-radius: 11px;
+    font-size: 0.95em; font-weight: 600; line-height: 1.45; cursor: pointer;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .q-opt:hover { border-color: var(--heading-color); }
+  .q-opt.correct {
+    border-color: var(--ok); background: var(--ok-bg); color: var(--text); font-weight: 700;
+  }
+  .q-opt.wrong {
+    border-color: var(--warn); background: var(--warn-bg); color: var(--text); font-weight: 700;
+  }
+  .q-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .sol-toggle {
+    border: 1px solid var(--border); background: var(--surface-2); color: var(--heading-color);
+    min-height: 36px; padding: 6px 13px; border-radius: 9px;
+    font-size: 13px; font-weight: 700; cursor: pointer;
+  }
+  .q-sol-box {
+    margin-top: 12px; padding: 13px 15px; border-radius: 11px;
+    background: var(--info-bg); border: 1px solid var(--border); border-left: 4px solid var(--info);
+    color: var(--text); font-size: 0.95em; font-weight: var(--body-weight); line-height: 1.72;
+  }
+  .q-sol-box strong { color: var(--info); font-weight: 800; }
+
+  /* Callout */
+  .callout {
+    margin: 24px 0; padding: 16px 20px; border-radius: 14px;
+    background: var(--surface); border: 1px solid var(--border);
+    border-left: 4px solid var(--heading-color);
+  }
+  .callout.warn { border-left-color: var(--warn); background: var(--warn-bg); }
+  .callout.info { border-left-color: var(--info); background: var(--info-bg); }
+  .callout-title { font-size: 1.06em; font-weight: 800; color: var(--text); margin-bottom: 6px; }
+  .callout-body { font-size: 0.95em; font-weight: var(--body-weight); color: var(--text-soft); line-height: 1.74; }
+
+  /* Pager */
+  .pager {
+    display: flex; justify-content: space-between; gap: 12px;
+    margin-top: 38px; padding-top: 20px; border-top: 1px solid var(--border);
+  }
+  .pager-btn {
+    flex: 1; padding: 14px 16px; border-radius: 13px; border: 1px solid var(--border);
+    background: var(--surface); color: var(--text); cursor: pointer; text-align: left;
+  }
+  .pager-btn.next { text-align: right; }
+  .pager-btn small { display: block; font-size: 12px; font-weight: 700; color: var(--text-muted); margin-bottom: 4px; }
+  .pager-btn span { font-size: 14.5px; font-weight: 800; color: var(--heading-color); }
+
+  /* Settings Modal */
+  .modal-bg {
+    position: fixed; inset: 0; background: rgba(0, 0, 0, 0.72);
+    z-index: 90; display: none; align-items: center; justify-content: center; padding: 16px;
+  }
+  .modal-bg.open { display: flex; }
+  .modal-card {
+    width: 100%; max-width: 450px; max-height: 92vh; overflow-y: auto;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+  }
+  .modal-head {
+    padding: 15px 20px; border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .modal-head h3 { margin: 0; font-size: 18px; font-weight: 800; color: var(--text); }
+  .modal-body { padding: 18px 20px 22px; display: flex; flex-direction: column; gap: 18px; }
+  .setting-label { font-size: 12.5px; font-weight: 800; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 9px; }
+  .theme-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .weight-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+  .theme-opt {
+    min-height: 44px; padding: 10px 8px; border-radius: 12px; border: 2px solid var(--border);
+    background: var(--surface-2); color: var(--text); font-size: 13.5px; font-weight: 700;
+    cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .theme-opt.active { border-color: var(--heading-color); background: var(--heading-tint); color: var(--heading-color); font-weight: 800; }
+
+  .swatch-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; }
+  .swatch-btn {
+    border: 2px solid var(--border); border-radius: 12px; padding: 9px 6px;
+    background: var(--surface-2); color: var(--text); cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 700;
+  }
+  .swatch-btn.active { border-color: var(--heading-color); background: var(--heading-tint); }
+  .swatch-dot { width: 24px; height: 24px; border-radius: 999px; border: 2px solid rgba(255,255,255,0.25); }
+
+  .custom-color-row {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-top: 10px; padding: 10px 12px; border-radius: 11px;
+    background: var(--surface-2); border: 1px solid var(--border);
+    font-size: 13px; font-weight: 700;
+  }
+  .custom-color-row input[type="color"] {
+    width: 44px; height: 32px; border: none; background: transparent; cursor: pointer; padding: 0;
+  }
+
+  .font-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .font-val { font-size: 15px; font-weight: 800; color: var(--heading-color); min-width: 56px; text-align: center; }
+
+  /* Lightbox */
+  .lightbox {
+    position: fixed; inset: 0; background: #000000; z-index: 100;
+    display: none; flex-direction: column;
+  }
+  .lightbox.open { display: flex; }
+  .lb-bar {
+    padding: 12px 14px; display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 1px solid #22222a; gap: 8px; background: #0b0b0e;
+  }
+  .lb-title { font-size: 13.5px; font-weight: 700; color: #fff; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .lb-ctrls { display: flex; gap: 6px; }
+  .lb-btn {
+    border: 1px solid #2e2e38; background: #1c1c23; color: #fff;
+    min-height: 36px; padding: 6px 12px; border-radius: 8px; font-size: 13px; font-weight: 800; cursor: pointer;
+  }
+  .lb-stage {
+    flex: 1; overflow: auto; -webkit-overflow-scrolling: touch; padding: 14px;
+    display: flex; align-items: flex-start; justify-content: center; background: #000;
+  }
+  .lb-plate {
+    background: #ffffff; padding: 10px; border-radius: 12px; transition: width 0.15s ease;
+    width: 100%; max-width: 1180px;
+  }
+  .lb-plate img { width: 100%; height: auto; display: block; }
+  .lb-foot {
+    padding: 12px 16px; color: #e8e8ed; font-size: 13px; font-weight: 500; text-align: center;
+    border-top: 1px solid #22222a; background: #0b0b0e;
+  }
+
+  .backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.72); z-index: 25; }
+
+  /* ===== PHONE BREAKPOINT (Tecno Spark 10 Pro 1080x2460 / ~360-412px CSS) ===== */
+  @media (max-width: 760px) {
+    .sidebar {
+      position: fixed; left: 0; top: 0; bottom: 0; margin-left: 0 !important;
+      width: 87vw; min-width: 0; max-width: 326px;
+      transform: translateX(-100%);
+    }
+    .sidebar.mobile-open { transform: translateX(0); }
+    .backdrop.show { display: block; }
+    .topbar { min-height: 54px; padding: 6px 10px; }
+    .btn { min-height: 38px; min-width: 38px; padding: 6px 9px; font-size: 12.5px; }
+    .btn .hide-sm { display: none; }
+    .reader-scroll { padding: 18px 13px 74px; }
+    .hero h1 { font-size: 1.68em; }
+    .section-title { font-size: 1.24em; padding-left: 11px; }
+    .note-item { padding: 14px 15px; }
+    .note-head { font-size: 1.05em; }
+    .atlas-header { padding: 12px 14px; flex-wrap: wrap; }
+    .atlas-plate { padding: 6px; }
+    .atlas-plate img { max-height: 380px; }
+    .past-topic-cell { min-width: 155px; max-width: 195px; }
+    .q-card { padding: 15px 14px; }
+    .pager { flex-direction: column; }
+    .pager-btn.next { text-align: left; }
+  }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <div id="backdrop" class="backdrop"></div>
+  <aside id="sidebar" class="sidebar">
+    <div class="sb-top">
+      <div class="brand-row">
+        <div class="brand-title">YKS Özetler</div>
+        <div id="progressPill" class="progress-pill">0 / 0</div>
+      </div>
+      <div class="exam-switch">
+        <button class="exam-btn active" data-mode="AYT">AYT</button>
+        <button class="exam-btn" data-mode="TYT">TYT</button>
+        <button class="exam-btn" data-mode="PAST">🏆 Çıkmış</button>
+      </div>
+      <input id="searchInput" class="search-input" type="search" placeholder="Konu, formül, yıl ara..." />
+    </div>
+
+    <div id="treeScroll" class="tree-scroll"></div>
+
+    <div class="sb-footer">
+      <button id="atlasModeBtn" class="footer-btn">🖼️ Görsel Atlas</button>
+      <button id="favModeBtn" class="footer-btn">⭐ Favoriler</button>
+    </div>
+  </aside>
+
+  <main class="main-pane">
+    <header class="topbar">
+      <div class="tb-left">
+        <button id="menuBtn" class="btn" title="Menü">☰</button>
+        <div id="crumb" class="crumb">AYT › Biyoloji</div>
+      </div>
+      <div class="tb-right">
+        <button id="doneBtn" class="btn">✓ <span class="hide-sm">Okudum</span></button>
+        <button id="favBtn" class="btn" title="Favori">☆</button>
+        <button id="settingsBtn" class="btn" title="Ayarlar">⚙️ <span class="hide-sm">Ayarlar</span></button>
+      </div>
+    </header>
+    <div id="readerScroll" class="reader-scroll">
+      <article id="articleRoot" class="article"></article>
+    </div>
+  </main>
+</div>
+
+<!-- Settings Modal -->
+<div id="settingsModal" class="modal-bg">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3>⚙️ Görünüm Ayarları</h3>
+      <button id="closeSettingsBtn" class="btn">✕</button>
+    </div>
+    <div class="modal-body">
+      <div>
+        <div class="setting-label">Uygulama Teması</div>
+        <div class="theme-grid">
+          <button class="theme-opt" data-theme-pick="black">🌑 Tam Siyah</button>
+          <button class="theme-opt" data-theme-pick="white">☀️ Saf Beyaz</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="setting-label">Yazı Kalınlığı</div>
+        <div class="weight-grid">
+          <button class="theme-opt" data-weight-pick="400" style="font-weight:400">Normal</button>
+          <button class="theme-opt" data-weight-pick="500" style="font-weight:500">Orta ★</button>
+          <button class="theme-opt" data-weight-pick="600" style="font-weight:700">Kalın</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="setting-label">Başlık Rengi</div>
+        <div id="swatchGrid" class="swatch-grid"></div>
+        <label class="custom-color-row">
+          <span>🎨 Özel Başlık Rengi Seç</span>
+          <input id="customColorInput" type="color" value="#10b981" />
+        </label>
+      </div>
+
+      <div>
+        <div class="setting-label">Yazı Boyutu</div>
+        <div class="font-row">
+          <button id="fontMinusBtn" class="btn" style="flex:1">A− Küçült</button>
+          <span id="fontVal" class="font-val">16 px</span>
+          <button id="fontPlusBtn" class="btn" style="flex:1">A+ Büyüt</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Lightbox -->
+<div id="lightbox" class="lightbox">
+  <div class="lb-bar">
+    <div id="lbTitle" class="lb-title"></div>
+    <div class="lb-ctrls">
+      <button class="lb-btn" id="lbOut">−</button>
+      <button class="lb-btn" id="lbReset">100%</button>
+      <button class="lb-btn" id="lbIn">+</button>
+      <button class="lb-btn" id="lbClose">✕</button>
+    </div>
+  </div>
+  <div class="lb-stage"><div id="lbPlate" class="lb-plate"><img id="lbImg" alt="" /></div></div>
+  <div id="lbFoot" class="lb-foot"></div>
+</div>
+
+<script src="data/atlas_media.js"></script>
+<script src="data/tyt_fen.js"></script>
+<script src="data/tyt_mat_tr_sos.js"></script>
+<script src="data/ayt_bio.js"></script>
+<script src="data/ayt_phy_chem.js"></script>
+<script src="data/ayt_mat_geo.js"></script>
+<script src="data/ayt_ea_sozel.js"></script>
+<script src="data/cikmis_2020_2026.js"></script>
+
+<script>
+(function() {
+  const DATA = window.YKS_DATA || [];
+  const MEDIA = window.YKS_MEDIA || {};
+  const PAST = window.YKS_PAST || { years: [2026,2025,2024,2023,2022,2021,2020], note: '', subjects: [] };
+
+  const PRESET_COLORS = [
+    { id: "emerald", name: "Zümrüt", dark: "#10b981", light: "#059669" },
+    { id: "sky",     name: "Mavi",   dark: "#38bdf8", light: "#0284c7" },
+    { id: "amber",   name: "Altın",  dark: "#f59e0b", light: "#d97706" },
+    { id: "purple",  name: "Mor",    dark: "#c084fc", light: "#7c3aed" },
+    { id: "rose",    name: "Kırmızı",dark: "#fb7185", light: "#e11d48" },
+    { id: "orange",  name: "Turuncu",dark: "#fb923c", light: "#ea580c" },
+    { id: "cyan",    name: "Turkuaz",dark: "#22d3ee", light: "#0891b2" },
+    { id: "mono",    name: "Klasik", dark: "#ffffff", light: "#0f172a" }
+  ];
+
+  const ATLAS_CATS = [
+    { id: 'ALL',  label: 'Tümü',       prefix: '' },
+    { id: 'geo',  label: '📐 Geometri',  prefix: 'geo_' },
+    { id: 'math', label: '∫ Matematik', prefix: 'math_' },
+    { id: 'phy',  label: '⚛️ Fizik',     prefix: 'phy_' },
+    { id: 'chem', label: '🧪 Kimya',     prefix: 'chem_' },
+    { id: 'bio',  label: '🫀 Biyoloji',  prefix: 'bio_' },
+    { id: 'cog',  label: '🌍 Coğrafya',  prefix: 'cog_' }
+  ];
+
+  const ALL_TOPICS = [];
+  DATA.forEach(subj => {
+    subj.topics.forEach((t, i) => {
+      ALL_TOPICS.push({
+        ...t,
+        indexNum: String(i + 1).padStart(2, '0'),
+        subjectId: subj.id,
+        subjectName: subj.name,
+        subjectIcon: subj.icon,
+        subjectColor: subj.color,
+        category: subj.category || 'Dersler',
+        exam: subj.exam
+      });
+    });
+  });
+
+  const STORAGE_KEY = 'yks_ozetler_v4_state';
+  let state = {
+    exam: 'AYT',
+    view: 'TOPIC',          // 'TOPIC' | 'PAST' | 'ATLAS' | 'FAV'
+    openSubject: 'ayt-biyoloji',
+    topicId: 'ayt-bio-1',
+    pastSubjectId: 'past-tyt-mat',
+    pastYearFilter: 'ALL',
+    atlasCat: 'ALL',
+    returnToPast: false,
+    done: {},
+    fav: {},
+    pastAns: {},            // { "past-tyt-mat:0": 2 }
+    pastSolOpen: {},        // { "past-tyt-mat:0": true }
+    theme: 'black',         // 'black' | 'white'
+    headingPreset: 'emerald',
+    customHeading: '',
+    fontSize: 16,
+    fontWeight: 500         // 400 | 500 (default thicker!) | 600
+  };
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('yks_ozetler_v3_state') || '{}';
+    const saved = JSON.parse(raw);
+    state = {
+      ...state,
+      ...saved,
+      done: saved.done || {},
+      fav: saved.fav || {},
+      pastAns: saved.pastAns || {},
+      pastSolOpen: saved.pastSolOpen || {},
+      fontWeight: saved.fontWeight || 500
+    };
+  } catch (_) {}
+
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+  }
+
+  function hexToRgba(hex, alpha) {
+    const c = hex.replace('#', '');
+    if (c.length !== 6) return `rgba(16,185,129,${alpha})`;
+    const r = parseInt(c.slice(0,2), 16), g = parseInt(c.slice(2,4), 16), b = parseInt(c.slice(4,6), 16);
+    return `rgba(${r},${g},${b},${alpha})`;
+  }
+
+  function resolveHeadingColor() {
+    if (state.customHeading) return state.customHeading;
+    const preset = PRESET_COLORS.find(p => p.id === state.headingPreset) || PRESET_COLORS[0];
+    return state.theme === 'white' ? preset.light : preset.dark;
+  }
+
+  const sidebar = document.getElementById('sidebar');
+  const backdrop = document.getElementById('backdrop');
+  const treeScroll = document.getElementById('treeScroll');
+  const articleRoot = document.getElementById('articleRoot');
+  const readerScroll = document.getElementById('readerScroll');
+  const crumb = document.getElementById('crumb');
+  const searchInput = document.getElementById('searchInput');
+  const doneBtn = document.getElementById('doneBtn');
+  const favBtn = document.getElementById('favBtn');
+  const atlasModeBtn = document.getElementById('atlasModeBtn');
+  const favModeBtn = document.getElementById('favModeBtn');
+  const settingsModal = document.getElementById('settingsModal');
+  const swatchGrid = document.getElementById('swatchGrid');
+  const customColorInput = document.getElementById('customColorInput');
+  const fontVal = document.getElementById('fontVal');
+  const lightbox = document.getElementById('lightbox');
+  const lbTitle = document.getElementById('lbTitle');
+  const lbImg = document.getElementById('lbImg');
+  const lbPlate = document.getElementById('lbPlate');
+  const lbFoot = document.getElementById('lbFoot');
+  const lbReset = document.getElementById('lbReset');
+
+  let lbScale = 100;
+
+  function applyAppearance() {
+    const isLight = state.theme === 'white';
+    document.documentElement.setAttribute('data-theme', state.theme);
+    const hc = resolveHeadingColor();
+    document.documentElement.style.setProperty('--heading-color', hc);
+    document.documentElement.style.setProperty('--heading-tint', hexToRgba(hc, isLight ? 0.12 : 0.16));
+    document.documentElement.style.setProperty('--font-size', state.fontSize + 'px');
+    const bw = Number(state.fontWeight) || 500;
+    document.documentElement.style.setProperty('--body-weight', String(bw));
+    document.documentElement.style.setProperty('--bold-weight', bw >= 600 ? '800' : '700');
+    fontVal.textContent = state.fontSize + ' px';
+    customColorInput.value = hc;
+
+    if (window.AndroidTheme && window.AndroidTheme.setLightTheme) {
+      window.AndroidTheme.setLightTheme(isLight);
+    }
+
+    document.querySelectorAll('[data-theme-pick]').forEach(b => {
+      b.classList.toggle('active', b.dataset.themePick === state.theme);
+    });
+    document.querySelectorAll('[data-weight-pick]').forEach(b => {
+      b.classList.toggle('active', Number(b.dataset.weightPick) === bw);
+    });
+    renderSwatches();
+  }
+
+  function renderSwatches() {
+    swatchGrid.innerHTML = PRESET_COLORS.map(p => {
+      const c = state.theme === 'white' ? p.light : p.dark;
+      const act = !state.customHeading && state.headingPreset === p.id;
+      return `
+        <button class="swatch-btn ${act ? 'active' : ''}" data-preset="${p.id}">
+          <span class="swatch-dot" style="background:${c}"></span>
+          <span>${p.name}</span>
+        </button>
+      `;
+    }).join('');
+    swatchGrid.querySelectorAll('.swatch-btn').forEach(b => {
+      b.onclick = () => {
+        state.headingPreset = b.dataset.preset;
+        state.customHeading = '';
+        saveState();
+        applyAppearance();
+      };
+    });
+  }
+
+  function updateProgress() {
+    const doneCount = Object.values(state.done).filter(Boolean).length;
+    document.getElementById('progressPill').textContent = `${doneCount} / ${ALL_TOPICS.length}`;
+  }
+
+  function openTopicById(id, fromPast = false) {
+    const t = ALL_TOPICS.find(x => x.id === id);
+    if (!t) return;
+    state.view = 'TOPIC';
+    state.exam = t.exam;
+    state.openSubject = t.subjectId;
+    state.topicId = t.id;
+    state.returnToPast = !!fromPast;
+    saveState();
+    closeDrawer();
+    renderAll();
+    readerScroll.scrollTop = 0;
+  }
+
+  function renderAiryBullet(html) {
+    const m = html.match(/^<strong>([^<]+?):<\/strong>\s*(.*)$/i);
+    if (m) {
+      const heading = m[1].trim();
+      const rest = m[2].trim();
+      const parts = rest.split(/\s+·\s+/).filter(Boolean);
+      if (parts.length > 1) {
+        return `
+          <div class="note-item">
+            <div class="note-head">${heading}</div>
+            <div class="note-sublines">
+              ${parts.map(p => `<div class="note-subline">${p}</div>`).join('')}
+            </div>
+          </div>`;
+      }
+      return `
+        <div class="note-item">
+          <div class="note-head">${heading}</div>
+          <div class="note-text">${rest}</div>
+        </div>`;
+    }
+    return `<div class="note-item"><div class="note-plain">${html}</div></div>`;
+  }
+
+  function renderAtlasCard(key) {
+    const m = MEDIA[key];
+    if (!m) return '';
+    return `
+      <div class="atlas-card">
+        <div class="atlas-header">
+          <div class="atlas-title-wrap">
+            <div class="atlas-title">${m.title}</div>
+            <div class="atlas-source">${m.source}</div>
+          </div>
+          <button class="zoom-pill" data-zoom="${key}">🔍 Büyüt</button>
+        </div>
+        <div class="atlas-plate" data-zoom="${key}">
+          <img src="${m.src}" alt="${m.title}" loading="lazy" />
+        </div>
+        <div class="atlas-body">
+          <p class="atlas-caption">${m.caption}</p>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderSidebar() {
+    document.querySelectorAll('.exam-btn').forEach(b => {
+      const mode = b.dataset.mode;
+      const active = (mode === 'PAST' && state.view === 'PAST') ||
+                     (mode !== 'PAST' && state.view === 'TOPIC' && mode === state.exam);
+      b.classList.toggle('active', active);
+    });
+    atlasModeBtn.classList.toggle('active', state.view === 'ATLAS');
+    favModeBtn.classList.toggle('active', state.view === 'FAV');
+
+    const q = searchInput.value.trim().toLocaleLowerCase('tr');
+    if (q) {
+      const topicHits = ALL_TOPICS.filter(t => {
+        const hay = [t.exam, t.subjectName, t.title, t.summary,
+          ...(t.sections || []).map(s => (s.heading || '') + ' ' + (s.bullets || []).join(' '))
+        ].join(' ').toLocaleLowerCase('tr');
+        return hay.includes(q);
+      });
+      const pastHits = (PAST.subjects || []).filter(ps => {
+        const hay = [ps.exam, ps.name,
+          ...(ps.rows || []).map(r => r.topic),
+          ...(ps.questions || []).map(qq => qq.year + ' ' + qq.tag + ' ' + qq.q)
+        ].join(' ').toLocaleLowerCase('tr');
+        return hay.includes(q);
+      });
+
+      if (!topicHits.length && !pastHits.length) {
+        treeScroll.innerHTML = `<div style="padding:24px 12px;color:var(--text-muted);font-size:13px;text-align:center;">Sonuç bulunamadı.</div>`;
+        return;
+      }
+      let out = '';
+      if (pastHits.length) {
+        out += `<div class="cat-label">🏆 ÇIKMIŞLAR (2020–2026)</div>` +
+          pastHits.map(ps => `
+            <div class="topic-row ${state.view === 'PAST' && state.pastSubjectId === ps.id ? 'active' : ''}" data-past-pick="${ps.id}">
+              <span class="topic-num">${ps.exam}</span>
+              <span class="topic-name">${ps.icon} ${ps.name} (${ps.questions.length} soru)</span>
+            </div>
+          `).join('');
+      }
+      if (topicHits.length) {
+        out += `<div class="cat-label" style="margin-top:${pastHits.length ? 14 : 0}px">KONU ÖZETLERİ (${topicHits.length})</div>` +
+          topicHits.map(t => `
+            <div class="topic-row ${state.view === 'TOPIC' && t.id === state.topicId ? 'active' : ''}" data-pick="${t.id}">
+              <span class="topic-num">${t.exam}</span>
+              <span class="topic-name">${t.subjectName} · ${t.title}</span>
+            </div>
+          `).join('');
+      }
+      treeScroll.innerHTML = out;
+      bindTopicClicks();
+      bindPastClicks();
+      return;
+    }
+
+    if (state.view === 'FAV') {
+      const favs = ALL_TOPICS.filter(t => state.fav[t.id]);
+      if (!favs.length) {
+        treeScroll.innerHTML = `<div style="padding:24px 12px;color:var(--text-muted);font-size:13.5px;text-align:center;">Henüz favori konu eklemedin.<br/>Sağ üstteki ☆ ile kaydedebilirsin.</div>`;
+        return;
+      }
+      treeScroll.innerHTML = `<div class="cat-label">FAVORİLER (${favs.length})</div>` +
+        favs.map(t => `
+          <div class="topic-row ${t.id === state.topicId ? 'active' : ''}" data-pick="${t.id}">
+            <span class="topic-num">${t.exam}</span>
+            <span class="topic-name">${t.subjectName} · ${t.title}</span>
+          </div>
+        `).join('');
+      bindTopicClicks();
+      return;
+    }
+
+    if (state.view === 'PAST') {
+      const tytPast = PAST.subjects.filter(s => s.exam === 'TYT');
+      const aytPast = PAST.subjects.filter(s => s.exam === 'AYT');
+      const renderPastGroup = (label, list) => `
+        <div class="cat-block">
+          <div class="cat-label">${label}</div>
+          ${list.map(ps => {
+            const act = state.pastSubjectId === ps.id;
+            return `
+              <div class="subj-group">
+                <button class="subj-row ${act ? 'past-active' : ''}" data-past-pick="${ps.id}">
+                  <span class="subj-left">
+                    <span class="subj-dot" style="background:${ps.color}"></span>
+                    <span>${ps.icon} ${ps.name}</span>
+                  </span>
+                  <span class="subj-right">
+                    <span>${ps.questions.length} soru</span>
+                    <span class="chev">›</span>
+                  </span>
+                </button>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+      treeScroll.innerHTML =
+        renderPastGroup('TYT ÇIKMIŞLAR (2020–2026)', tytPast) +
+        renderPastGroup('AYT ÇIKMIŞLAR (2020–2026)', aytPast);
+      bindPastClicks();
+      return;
+    }
+
+    const examSubjects = DATA.filter(s => s.exam === state.exam);
+    const categories = [];
+    examSubjects.forEach(s => {
+      let cat = categories.find(c => c.name === s.category);
+      if (!cat) { cat = { name: s.category, subjects: [] }; categories.push(cat); }
+      cat.subjects.push(s);
+    });
+
+    treeScroll.innerHTML = categories.map(cat => `
+      <div class="cat-block">
+        <div class="cat-label">${cat.name}</div>
+        ${cat.subjects.map(subj => {
+          const isOpen = state.openSubject === subj.id;
+          return `
+            <div class="subj-group">
+              <button class="subj-row ${isOpen ? 'open' : ''}" data-subj="${subj.id}">
+                <span class="subj-left">
+                  <span class="subj-dot" style="background:${subj.color}"></span>
+                  <span>${subj.name}</span>
+                </span>
+                <span class="subj-right">
+                  <span>${subj.topics.length}</span>
+                  <span class="chev">›</span>
+                </span>
+              </button>
+              ${isOpen ? `
+                <div class="topic-branch">
+                  ${subj.topics.map((t, idx) => {
+                    const isAct = state.view === 'TOPIC' && state.topicId === t.id;
+                    const hasImg = t.diagrams && t.diagrams.length > 0;
+                    const isDone = !!state.done[t.id];
+                    return `
+                      <div class="topic-row ${isAct ? 'active' : ''}" data-pick="${t.id}">
+                        <span class="topic-num">${String(idx + 1).padStart(2, '0')}</span>
+                        <span class="topic-name">${t.title}</span>
+                        <span class="topic-icons">${hasImg ? '🖼️' : ''}${isDone ? '✓' : ''}</span>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }).join('')}
+      </div>
+    `).join('');
+
+    treeScroll.querySelectorAll('.subj-row[data-subj]').forEach(btn => {
+      btn.onclick = () => {
+        const sid = btn.dataset.subj;
+        state.openSubject = (state.openSubject === sid) ? '' : sid;
+        if (state.openSubject && state.view !== 'TOPIC') {
+          const first = ALL_TOPICS.find(t => t.subjectId === sid);
+          if (first) { state.view = 'TOPIC'; state.topicId = first.id; }
+        }
+        saveState();
+        renderAll();
+      };
+    });
+    bindTopicClicks();
+  }
+
+  function bindTopicClicks() {
+    treeScroll.querySelectorAll('[data-pick]').forEach(el => {
+      el.onclick = () => openTopicById(el.dataset.pick, false);
+    });
+  }
+
+  function bindPastClicks() {
+    treeScroll.querySelectorAll('[data-past-pick]').forEach(el => {
+      el.onclick = () => {
+        state.view = 'PAST';
+        state.pastSubjectId = el.dataset.pastPick;
+        state.pastYearFilter = 'ALL';
+        state.returnToPast = false;
+        saveState();
+        closeDrawer();
+        renderAll();
+        readerScroll.scrollTop = 0;
+      };
+    });
+  }
+
+  function openLightbox(key) {
+    const m = MEDIA[key];
+    if (!m) return;
+    lbScale = 100;
+    lbTitle.textContent = m.title;
+    lbImg.src = m.src;
+    lbPlate.style.width = '100%';
+    lbReset.textContent = '100%';
+    lbFoot.textContent = m.caption;
+    lightbox.classList.add('open');
+  }
+
+  function bindZooms() {
+    articleRoot.querySelectorAll('[data-zoom]').forEach(el => {
+      el.onclick = () => openLightbox(el.dataset.zoom);
+    });
+  }
+
+  function renderAtlasGallery() {
+    const allKeys = Object.keys(MEDIA);
+    const activeCat = ATLAS_CATS.find(c => c.id === state.atlasCat) || ATLAS_CATS[0];
+    const filtered = activeCat.prefix ? allKeys.filter(k => k.startsWith(activeCat.prefix)) : allKeys;
+
+    crumb.textContent = `🖼️ Görsel Atlas (${allKeys.length})`;
+    doneBtn.style.display = 'none';
+    favBtn.style.display = 'none';
+
+    const pillsHtml = ATLAS_CATS.map(c => {
+      const cnt = c.prefix ? allKeys.filter(k => k.startsWith(c.prefix)).length : allKeys.length;
+      return `<button class="filter-pill ${c.id === activeCat.id ? 'active' : ''}" data-atlas-cat="${c.id}">${c.label} (${cnt})</button>`;
+    }).join('');
+
+    articleRoot.innerHTML = `
+      <div class="hero">
+        <div class="hero-meta">
+          <span class="meta-chip">${allKeys.length} Türkçe Şekil &amp; Formül Atlası</span>
+          <span class="meta-chip muted">%100 Çevrimdışı</span>
+        </div>
+        <h1>Tüm Dersler Görsel &amp; Formül Atlası</h1>
+        <p>Geometri şekilli formül kartları, Matematik grafikleri, Fizik–Kimya–Coğrafya şemaları ve Biyoloji anatomi atlasları tek yerde. Herhangi bir görsele dokunarak %350'ye kadar yakınlaştırabilirsin.</p>
+      </div>
+      <div class="filter-bar">${pillsHtml}</div>
+      <div class="atlas-grid">
+        ${filtered.map(renderAtlasCard).join('')}
+      </div>
+    `;
+
+    articleRoot.querySelectorAll('[data-atlas-cat]').forEach(btn => {
+      btn.onclick = () => {
+        state.atlasCat = btn.dataset.atlasCat;
+        saveState();
+        renderAtlasGallery();
+      };
+    });
+    bindZooms();
+  }
+
+  function renderPastView() {
+    const subjects = PAST.subjects || [];
+    const subj = subjects.find(s => s.id === state.pastSubjectId) || subjects[0];
+    if (!subj) return;
+    state.pastSubjectId = subj.id;
+
+    crumb.textContent = `🏆 Çıkmışlar (2020–2026) › ${subj.name}`;
+    doneBtn.style.display = 'none';
+    favBtn.style.display = 'none';
+
+    const idx = subjects.findIndex(s => s.id === subj.id);
+    const prev = idx > 0 ? subjects[idx - 1] : null;
+    const next = idx < subjects.length - 1 ? subjects[idx + 1] : null;
+
+    const years = PAST.years || [2026,2025,2024,2023,2022,2021,2020];
+    const rowsHtml = (subj.rows || []).map(r => {
+      const total = r.counts.reduce((a, b) => a + b, 0);
+      const activeYears = r.counts.filter(c => c > 0).length;
+      const badge = (activeYears >= 6 || total >= 12)
+        ? `<span class="past-badge hot">🔥 Banko (${total})</span>`
+        : (total >= 7 ? `<span class="past-badge med">⭐ Yüksek (${total})</span>` : '');
+      const cells = r.counts.map(c => {
+        const cls = c === 0 ? 'yr-col yr-zero' : (c >= 3 ? 'yr-col yr-hi' : 'yr-col');
+        return `<td class="${cls}">${c === 0 ? '·' : c}</td>`;
+      }).join('');
+      return `
+        <tr>
+          <th class="past-topic-cell" data-goto="${r.link}">
+            <span class="past-topic-title">${r.topic}</span>
+            ${badge}
+          </th>
+          ${cells}
+          <td class="yr-total">${total}</td>
+          <td style="text-align:center;vertical-align:middle;">
+            <button class="goto-btn" data-goto="${r.link}">📖 Özet →</button>
+          </td>
+        </tr>
+      `;
+    }).join('');
+
+    // Question stats & year filters
+    const allQs = subj.questions || [];
+    const availYears = [...new Set(allQs.map(q => q.year))].sort((a, b) => b - a);
+    if (state.pastYearFilter !== 'ALL' && !availYears.includes(Number(state.pastYearFilter))) {
+      state.pastYearFilter = 'ALL';
+    }
+
+    let okCount = 0, badCount = 0;
+    allQs.forEach((qq, qi) => {
+      const key = `${subj.id}:${qi}`;
+      if (state.pastAns[key] !== undefined) {
+        if (state.pastAns[key] === qq.ans) okCount++; else badCount++;
+      }
+    });
+
+    const yearPills = [
+      `<button class="filter-pill ${state.pastYearFilter === 'ALL' ? 'active' : ''}" data-yr="ALL">Tümü (${allQs.length})</button>`,
+      ...availYears.map(y => `<button class="filter-pill ${String(state.pastYearFilter) === String(y) ? 'active' : ''}" data-yr="${y}">${y}</button>`)
+    ].join('');
+
+    const visibleQs = allQs
+      .map((qq, qi) => ({ qq, qi }))
+      .filter(({ qq }) => state.pastYearFilter === 'ALL' || String(qq.year) === String(state.pastYearFilter));
+
+    const qsHtml = visibleQs.map(({ qq, qi }) => {
+      const key = `${subj.id}:${qi}`;
+      const picked = state.pastAns[key];
+      const answered = picked !== undefined;
+      const solOpen = !!state.pastSolOpen[key];
+
+      const optsHtml = qq.opts.map((opt, oi) => {
+        let cls = 'q-opt';
+        let mark = '';
+        if (answered) {
+          if (oi === qq.ans) { cls += ' correct'; mark = '✓ Doğru'; }
+          else if (oi === picked) { cls += ' wrong'; mark = '✕ Yanlış'; }
+        }
+        return `<button class="${cls}" data-qkey="${key}" data-oi="${oi}"><span>${opt}</span>${mark ? `<span style="font-size:12px;white-space:nowrap">${mark}</span>` : ''}</button>`;
+      }).join('');
+
+      return `
+        <div class="q-card">
+          <div class="q-meta">
+            <div class="q-tags">
+              <span class="q-year">${qq.year}</span>
+              <span class="q-tag">${qq.tag}</span>
+            </div>
+            <button class="goto-btn" data-goto="${qq.link}">📖 Konu Özeti →</button>
+          </div>
+          <p class="q-stem">${qq.q}</p>
+          <div class="q-opts">${optsHtml}</div>
+          <div class="q-actions">
+            <button class="sol-toggle" data-sol="${key}">${solOpen ? '🙈 Çözümü Gizle' : '💡 Adım Adım Çözümü Göster'}</button>
+          </div>
+          ${solOpen ? `<div class="q-sol-box"><strong>Çözüm:</strong> ${qq.sol}</div>` : ''}
+        </div>
+      `;
+    }).join('');
+
+    articleRoot.innerHTML = `
+      <div class="hero">
+        <div class="hero-meta">
+          <span class="meta-chip">🏆 2020–2026 ÖSYM Analizi</span>
+          <span class="meta-chip gold">${subj.totalPerYear}</span>
+          <span class="meta-chip muted">${allQs.length} Çözümlü Soru</span>
+        </div>
+        <h1>${subj.icon} ${subj.name} — Çıkmış Konular &amp; Sorular</h1>
+        <p>Son 7 yılın (2020–2026) ÖSYM soru dağılım tablosu ve çıkmış konu kalıplarına birebir uygun çözümlü pratik sorular. Tablodaki herhangi bir konuya dokunarak doğrudan özetine geçebilirsin.</p>
+      </div>
+
+      <div class="callout info">
+        <div class="callout-title">📌 Müfredat Notu (* Yıldızlı Konular)</div>
+        <div class="callout-body">${PAST.note}</div>
+      </div>
+
+      <section class="section">
+        <h2 class="section-title">📊 2020–2026 Yıllara Göre Soru Dağılımı</h2>
+        <div class="table-box">
+          <table class="past-table">
+            <thead>
+              <tr>
+                <th>Konu (Özet için dokun)</th>
+                ${years.map(y => `<th class="yr-col">'${String(y).slice(2)}</th>`).join('')}
+                <th class="yr-col">Top.</th>
+                <th class="yr-col">Özet</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">✍️ Çıkmış Konu Odaklı Çözümlü Sorular (2020–2026)</h2>
+        <div class="quiz-head-bar">
+          <div class="score-pills">
+            <span class="score-chip ok">✓ Doğru: ${okCount}</span>
+            <span class="score-chip bad">✕ Yanlış: ${badCount}</span>
+            <span class="score-chip neutral">Çözülen: ${okCount + badCount} / ${allQs.length}</span>
+          </div>
+          ${(okCount + badCount > 0) ? `<button class="btn" id="resetPastBtn">🔄 Sıfırla</button>` : ''}
+        </div>
+        <div class="filter-bar">${yearPills}</div>
+        <div class="q-list">${qsHtml}</div>
+      </section>
+
+      <div class="pager">
+        ${prev ? `<button class="pager-btn" id="prevPastBtn"><small>← Önceki Çıkmış Ders</small><span>${prev.icon} ${prev.name}</span></button>` : '<div></div>'}
+        ${next ? `<button class="pager-btn next" id="nextPastBtn"><small>Sonraki Çıkmış Ders →</small><span>${next.icon} ${next.name}</span></button>` : '<div></div>'}
+      </div>
+    `;
+
+    // Bind jump-to-summary clicks
+    articleRoot.querySelectorAll('[data-goto]').forEach(el => {
+      el.onclick = () => openTopicById(el.dataset.goto, true);
+    });
+
+    // Bind year filters
+    articleRoot.querySelectorAll('[data-yr]').forEach(btn => {
+      btn.onclick = () => {
+        state.pastYearFilter = btn.dataset.yr;
+        saveState();
+        renderPastView();
+      };
+    });
+
+    // Bind answer option clicks
+    articleRoot.querySelectorAll('[data-qkey]').forEach(btn => {
+      btn.onclick = () => {
+        const key = btn.dataset.qkey;
+        const oi = Number(btn.dataset.oi);
+        state.pastAns[key] = oi;
+        state.pastSolOpen[key] = true;
+        saveState();
+        const pos = readerScroll.scrollTop;
+        renderPastView();
+        readerScroll.scrollTop = pos;
+      };
+    });
+
+    // Bind solution toggles
+    articleRoot.querySelectorAll('[data-sol]').forEach(btn => {
+      btn.onclick = () => {
+        const key = btn.dataset.sol;
+        state.pastSolOpen[key] = !state.pastSolOpen[key];
+        saveState();
+        const pos = readerScroll.scrollTop;
+        renderPastView();
+        readerScroll.scrollTop = pos;
+      };
+    });
+
+    const resetBtn = document.getElementById('resetPastBtn');
+    if (resetBtn) {
+      resetBtn.onclick = () => {
+        allQs.forEach((_, qi) => {
+          const key = `${subj.id}:${qi}`;
+          delete state.pastAns[key];
+          delete state.pastSolOpen[key];
+        });
+        saveState();
+        renderPastView();
+      };
+    }
+
+    const pb = document.getElementById('prevPastBtn');
+    const nb = document.getElementById('nextPastBtn');
+    if (pb && prev) pb.onclick = () => { state.pastSubjectId = prev.id; state.pastYearFilter = 'ALL'; saveState(); renderAll(); readerScroll.scrollTop = 0; };
+    if (nb && next) nb.onclick = () => { state.pastSubjectId = next.id; state.pastYearFilter = 'ALL'; saveState(); renderAll(); readerScroll.scrollTop = 0; };
+  }
+
+  function renderArticle() {
+    if (state.view === 'ATLAS') { renderAtlasGallery(); return; }
+    if (state.view === 'PAST') { renderPastView(); return; }
+
+    doneBtn.style.display = 'inline-flex';
+    favBtn.style.display = 'inline-flex';
+
+    const topic = ALL_TOPICS.find(t => t.id === state.topicId) || ALL_TOPICS[0];
+    if (!topic) return;
+    state.topicId = topic.id;
+
+    crumb.textContent = `${topic.exam} › ${topic.subjectName}`;
+    doneBtn.classList.toggle('active', !!state.done[topic.id]);
+    doneBtn.innerHTML = state.done[topic.id] ? '✓ <span class="hide-sm">Okundu</span>' : '✓ <span class="hide-sm">Okudum</span>';
+    favBtn.classList.toggle('active', !!state.fav[topic.id]);
+    favBtn.textContent = state.fav[topic.id] ? '★' : '☆';
+
+    const sameSubj = ALL_TOPICS.filter(t => t.subjectId === topic.subjectId);
+    const idx = sameSubj.findIndex(t => t.id === topic.id);
+    const prev = idx > 0 ? sameSubj[idx - 1] : null;
+    const next = idx < sameSubj.length - 1 ? sameSubj[idx + 1] : null;
+
+    const mediaHtml = (topic.diagrams && topic.diagrams.length)
+      ? `<div class="atlas-grid">${topic.diagrams.map(renderAtlasCard).join('')}</div>`
+      : '';
+
+    const sectionsHtml = (topic.sections || []).map(sec => {
+      let body = '';
+      if (sec.bullets) {
+        body += `<div class="note-stack">${sec.bullets.map(renderAiryBullet).join('')}</div>`;
+      }
+      if (sec.table) {
+        body += `
+          <div class="table-box" style="margin-top:${sec.bullets ? 14 : 0}px">
+            <table>
+              <thead><tr>${sec.table.headers.map(h => `<th>${h}</th>`).join('')}</tr></thead>
+              <tbody>${sec.table.rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody>
+            </table>
+          </div>
+        `;
+      }
+      return `
+        <section class="section">
+          <h2 class="section-title">${sec.heading}</h2>
+          ${body}
+        </section>
+      `;
+    }).join('');
+
+    const calloutHtml = topic.callout ? `
+      <div class="callout ${topic.callout.type || ''}">
+        <div class="callout-title">${topic.callout.title}</div>
+        <div class="callout-body">${topic.callout.text}</div>
+      </div>
+    ` : '';
+
+    articleRoot.innerHTML = `
+      ${state.returnToPast ? `<button class="back-past-btn" id="backToPastBtn">← 🏆 Çıkmış Konulara Dön</button>` : ''}
+      <div class="hero">
+        <div class="hero-meta">
+          <span class="meta-chip">${topic.exam} · ${topic.subjectName}</span>
+          ${topic.tag ? `<span class="meta-chip muted">${topic.tag}</span>` : ''}
+        </div>
+        <h1>${topic.title}</h1>
+        <p>${topic.summary}</p>
+      </div>
+      ${mediaHtml}
+      ${sectionsHtml}
+      ${calloutHtml}
+      <div class="pager">
+        ${prev ? `<button class="pager-btn" id="prevBtn"><small>← Önceki Konu</small><span>${prev.title}</span></button>` : '<div></div>'}
+        ${next ? `<button class="pager-btn next" id="nextBtn"><small>Sonraki Konu →</small><span>${next.title}</span></button>` : '<div></div>'}
+      </div>
+    `;
+
+    bindZooms();
+    const btp = document.getElementById('backToPastBtn');
+    if (btp) btp.onclick = () => { state.view = 'PAST'; state.returnToPast = false; saveState(); renderAll(); readerScroll.scrollTop = 0; };
+    const pb = document.getElementById('prevBtn');
+    const nb = document.getElementById('nextBtn');
+    if (pb && prev) pb.onclick = () => { state.topicId = prev.id; state.returnToPast = false; saveState(); renderAll(); readerScroll.scrollTop = 0; };
+    if (nb && next) nb.onclick = () => { state.topicId = next.id; state.returnToPast = false; saveState(); renderAll(); readerScroll.scrollTop = 0; };
+  }
+
+  function renderAll() {
+    applyAppearance();
+    updateProgress();
+    renderSidebar();
+    renderArticle();
+  }
+
+  function closeDrawer() {
+    sidebar.classList.remove('mobile-open');
+    backdrop.classList.remove('show');
+  }
+
+  // Events
+  document.querySelectorAll('.exam-btn').forEach(btn => {
+    btn.onclick = () => {
+      const mode = btn.dataset.mode;
+      searchInput.value = '';
+      state.returnToPast = false;
+      if (mode === 'PAST') {
+        state.view = 'PAST';
+        if (!state.pastSubjectId && PAST.subjects.length) state.pastSubjectId = PAST.subjects[0].id;
+      } else {
+        state.exam = mode;
+        state.view = 'TOPIC';
+        const firstSubj = DATA.find(s => s.exam === state.exam);
+        if (firstSubj) {
+          state.openSubject = firstSubj.id;
+          state.topicId = firstSubj.topics[0]?.id || state.topicId;
+        }
+      }
+      saveState();
+      renderAll();
+      readerScroll.scrollTop = 0;
+    };
+  });
+
+  atlasModeBtn.onclick = () => {
+    state.view = state.view === 'ATLAS' ? 'TOPIC' : 'ATLAS';
+    state.returnToPast = false;
+    saveState(); closeDrawer(); renderAll(); readerScroll.scrollTop = 0;
+  };
+  favModeBtn.onclick = () => {
+    state.view = state.view === 'FAV' ? 'TOPIC' : 'FAV';
+    saveState(); renderSidebar();
+  };
+  searchInput.addEventListener('input', () => renderSidebar());
+
+  document.getElementById('menuBtn').onclick = () => {
+    if (window.innerWidth <= 760) {
+      sidebar.classList.toggle('mobile-open');
+      backdrop.classList.toggle('show');
+    } else {
+      sidebar.classList.toggle('collapsed');
+    }
+  };
+  backdrop.onclick = closeDrawer;
+
+  doneBtn.onclick = () => { state.done[state.topicId] = !state.done[state.topicId]; saveState(); renderAll(); };
+  favBtn.onclick = () => { state.fav[state.topicId] = !state.fav[state.topicId]; saveState(); renderAll(); };
+
+  // Settings Modal Controls
+  document.getElementById('settingsBtn').onclick = () => settingsModal.classList.add('open');
+  document.getElementById('closeSettingsBtn').onclick = () => settingsModal.classList.remove('open');
+  settingsModal.onclick = (e) => { if (e.target === settingsModal) settingsModal.classList.remove('open'); };
+
+  document.querySelectorAll('[data-theme-pick]').forEach(btn => {
+    btn.onclick = () => {
+      state.theme = btn.dataset.themePick;
+      saveState();
+      applyAppearance();
+    };
+  });
+
+  document.querySelectorAll('[data-weight-pick]').forEach(btn => {
+    btn.onclick = () => {
+      state.fontWeight = Number(btn.dataset.weightPick) || 500;
+      saveState();
+      applyAppearance();
+    };
+  });
+
+  customColorInput.addEventListener('input', (e) => {
+    state.customHeading = e.target.value;
+    saveState();
+    applyAppearance();
+  });
+
+  document.getElementById('fontMinusBtn').onclick = () => { state.fontSize = Math.max(13, state.fontSize - 1); saveState(); applyAppearance(); };
+  document.getElementById('fontPlusBtn').onclick = () => { state.fontSize = Math.min(24, state.fontSize + 1); saveState(); applyAppearance(); };
+
+  function setScale(v) {
+    lbScale = Math.max(80, Math.min(350, v));
+    lbPlate.style.width = lbScale + '%';
+    lbReset.textContent = lbScale + '%';
+  }
+  document.getElementById('lbIn').onclick = () => setScale(lbScale + 40);
+  document.getElementById('lbOut').onclick = () => setScale(lbScale - 40);
+  lbReset.onclick = () => setScale(100);
+  document.getElementById('lbClose').onclick = () => lightbox.classList.remove('open');
+
+  window.__handleAndroidBack = function() {
+    if (lightbox.classList.contains('open')) { lightbox.classList.remove('open'); return true; }
+    if (settingsModal.classList.contains('open')) { settingsModal.classList.remove('open'); return true; }
+    if (sidebar.classList.contains('mobile-open')) { closeDrawer(); return true; }
+    if (state.view === 'TOPIC' && state.returnToPast) {
+      state.view = 'PAST'; state.returnToPast = false; saveState(); renderAll(); readerScroll.scrollTop = 0; return true;
+    }
+    if (state.view === 'ATLAS' || state.view === 'PAST' || state.view === 'FAV') {
+      state.view = 'TOPIC'; saveState(); renderAll(); return true;
+    }
+    return false;
+  };
+
+  renderAll();
+})();
+</script>
+
+<button id="pwaInstallBtn" style="display:none;position:fixed;right:14px;bottom:16px;z-index:85;border:none;background:#10b981;color:#fff;font-family:inherit;font-size:13.5px;font-weight:800;padding:11px 16px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,0.45);cursor:pointer;">📲 Ana Ekrana Yükle</button>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+}
+let deferredPrompt = null;
+const pwaBtn = document.getElementById('pwaInstallBtn');
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+  if (pwaBtn) pwaBtn.style.display = 'inline-flex';
+});
+if (pwaBtn) {
+  pwaBtn.onclick = async () => {
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt();
+    await deferredPrompt.userChoice;
+    deferredPrompt = null;
+    pwaBtn.style.display = 'none';
+  };
+}
+</script>
+</body>
+</html>
