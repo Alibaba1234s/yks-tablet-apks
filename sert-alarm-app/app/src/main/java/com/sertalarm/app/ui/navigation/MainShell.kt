@@ -34,8 +34,11 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
 import com.sertalarm.app.ui.alarms.AlarmsTab
 import com.sertalarm.app.ui.settings.SettingsSheet
+import com.sertalarm.app.ui.stopwatch.StopwatchTab
 import com.sertalarm.app.ui.theme.AmberAccent
 import com.sertalarm.app.ui.theme.LocalSertColors
+import com.sertalarm.app.ui.timer.TimerTab
+import com.sertalarm.app.ui.worldclock.WorldClockTab
 
 enum class ClockTab(val title: String, val icon: ImageVector) {
     ALARMS("Alarmlar", Icons.Rounded.Alarm),
@@ -46,9 +49,9 @@ enum class ClockTab(val title: String, val icon: ImageVector) {
 
 @Composable
 fun MainShell(
-    worldClockContent: @Composable () -> Unit = { PlaceholderTab("Dünya Saati") },
-    timerContent: @Composable () -> Unit = { PlaceholderTab("Zamanlayıcı") },
-    stopwatchContent: @Composable () -> Unit = { PlaceholderTab("Kronometre") }
+    worldClockContent: @Composable () -> Unit = { WorldClockTab() },
+    timerContent: @Composable () -> Unit = { TimerTab() },
+    stopwatchContent: @Composable () -> Unit = { StopwatchTab() }
 ) {
     var selectedTab by rememberSaveable { mutableStateOf(ClockTab.ALARMS) }
     var showSettings by remember { mutableStateOf(false) }
