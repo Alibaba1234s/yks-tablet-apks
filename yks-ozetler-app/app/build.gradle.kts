@@ -11,8 +11,8 @@ android {
         applicationId = "com.yksozet.app"
         minSdk = 24
         targetSdk = 35
-        versionCode = 3
-        versionName = "3.0.0"
+        versionCode = 4
+        versionName = "3.1.0"
     }
 
     signingConfigs {
@@ -21,18 +21,37 @@ android {
             storePassword = System.getenv("YKS_STORE_PASS") ?: "yksrelease2026"
             keyAlias = "yksrelease"
             keyPassword = System.getenv("YKS_KEY_PASS") ?: "yksrelease2026"
-            enableV1Signing = true
+            enableV1Signing = false
             enableV2Signing = true
+            enableV3Signing = true
         }
     }
 
     buildTypes {
         release {
-            isMinifyEnabled = false
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro"
+            )
             signingConfig = signingConfigs.getByName("release")
         }
         debug {
             applicationIdSuffix = ".debug"
+        }
+    }
+
+    packaging {
+        resources {
+            excludes += setOf(
+                "META-INF/*.version",
+                "META-INF/com/android/build/**",
+                "META-INF/version-control-info.textproto",
+                "META-INF/services/kotlinx.coroutines.*",
+                "kotlin/**",
+                "DebugProbesKt.bin"
+            )
         }
     }
 
