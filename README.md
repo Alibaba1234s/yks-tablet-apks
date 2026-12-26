@@ -8,7 +8,9 @@ Hem **Huawei MatePad 11.5** (HarmonyOS / GMS'siz tablet) hem de **Tecno Spark 10
 - Kamera/galeri soru & profil fotoğrafı yükleme, yedek dışa aktarma, bildirimler, ses, tam ekran video.
 - **v1.1 Yeniliği:** Tecno Spark 10 Pro delikli ekran (`displayCutout`) koruması, sabit `textZoom=100` ve hem telefon hem tablet ekran yoğunluklarına tam uyum.
 
-## 2. YKS Özetler — TYT + AYT v4.1 (`YKS-Ozetler-TYT-AYT-v4.1.apk` · `com.yksozet.app`)
+## 2. YKS Özetler — TYT + AYT v4.2 (`YKS-Ozetler-TYT-AYT-v4.2.apk` · `com.yksozet.app2`)
+- **v4.2 Yenilikleri:** Çevrimdışı Inter / Literata yazı tipleri, sade renkler, telefona sığan çıkmış konular tablosu, bölüm kısayolları ve okuma çizgisi.
+- **Eski sürümle birlikte kurulur:** v4.2 yeni bir anahtarla imzalandı. "YKS Özetler Yeni" adıyla v4.1'in (`com.yksozet.app`) yanına kurulur; eski uygulamadaki okundu işaretleri ve favoriler silinmez, yeni uygulamaya otomatik taşınmaz.
 - **56 Türkçe Görsel & Formül Atlası (%100 Çevrimdışı, %350 Yakınlaştırma):**
   - **8 Şekilli Geometri Formül Levhası:** Üçgenler/Öklid, Açıortay/Kenarortay/Muhteşem Üçlü, Benzerlik/Alan, Çokgenler/Özel Dörtgenler, Çember/Daire, Katı Cisimler, Doğru Analitiği, Çember Analitiği & Dönüşümler — her birinde şeklin yanında **📐 Formül Kartı**.
   - **19 Çok-Dersli Grafik & Şema Atlası:** Matematik (Parabol, Birim Çember/Trigonometri, Logaritma/Diziler, Limit/Türev, İntegral), Fizik (Hareket Grafikleri, Basınç/Kaldırma, Devre/Aynalar, Tork/Makineler, EM/Çembersel/BHH, Dalga/Modern Fizik), Kimya (Bağlar/Hâl Değişimi, VSEPR/Hibritleşme, Entalpi/Hız/Denge, Organik Harita), Coğrafya (İzohips/Yağış/Piramitler, Türkiye Projeleri & Madenler) ve Biyoloji (Menstrual Döngü, Besin Piramidi & Azot Döngüsü).

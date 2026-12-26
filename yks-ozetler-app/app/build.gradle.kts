@@ -1,6 +1,14 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
+}
+
+// Signing key and password stay outside the repo. Override the location with YKS_SIGNING_PROPS.
+val signingProps = Properties().apply {
+    val f = file(System.getenv("YKS_SIGNING_PROPS") ?: "${System.getProperty("user.home")}/YKS-Imza-Anahtari/signing.properties")
+    if (f.exists()) f.inputStream().use { load(it) }
 }
 
 android {
@@ -8,19 +16,21 @@ android {
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.yksozet.app"
+        // v4.2+ uses a new key, so it needs its own id: it installs next to com.yksozet.app (v4.1 and older)
+        // and leaves that app's saved progress untouched.
+        applicationId = "com.yksozet.app2"
         minSdk = 24
         targetSdk = 35
-        versionCode = 6
-        versionName = "4.1.0"
+        versionCode = 7
+        versionName = "4.2.0"
     }
 
     signingConfigs {
         create("release") {
-            storeFile = file("../../keystore/yks-release.jks")
-            storePassword = System.getenv("YKS_STORE_PASS") ?: "yksrelease2026"
-            keyAlias = "yksrelease"
-            keyPassword = System.getenv("YKS_KEY_PASS") ?: "yksrelease2026"
+            signingProps.getProperty("storeFile")?.let { storeFile = file(it) }
+            storePassword = signingProps.getProperty("storePassword")
+            keyAlias = signingProps.getProperty("keyAlias")
+            keyPassword = signingProps.getProperty("keyPassword")
             enableV1Signing = false
             enableV2Signing = true
             enableV3Signing = true
